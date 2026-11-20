@@ -155,6 +155,10 @@ The accessories installed on this printer, with their type, the date they were p
 
 **Remove** asks for the removal date. The accessory stays in its history with that date. Both need **Write**.
 
+### Maintenance history
+
+Every record logged for this printer is listed here, newest first: **Date**, **Done by**, **Cost**, **Usage then** (print hours and prints at that date) and **Notes**. **Done by** is empty for records made before 6.2.0 and for imported ones. See [Maintenance history](Maintenance#maintenance-history) for editing and deleting a record.
+
 ### Notes
 
 Free notes, for example `X axis clicking, part ordered`.
@@ -234,7 +238,7 @@ Which printers can report status depends on the source. Klipper printers report 
 | What you see | What to do |
 |---|---|
 | **Couldn't load printers. Is the server running?** | Check that the app is running, then reload the page |
-| **This printer doesn't exist.** | It was deleted. Go back to the list |
+| **This doesn't exist, or you can't open it.** | It was deleted. Go back to the list |
 | **Another printer already has this number.** | Pick another number, or look in **Show archived** |
 | A printer says **Synced only** and you want live status | Add a source on your network. See [Sources and sync](Sources-and-Sync) |
 | A print is not charged to a spool | It waits in **Filament to review**. Load the right spool in the slot |
