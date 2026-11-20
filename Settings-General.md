@@ -226,5 +226,5 @@ When your install can't update itself (Docker, a source copy), the card shows th
 - [Configuration](Configuration)
 - [Backups and restore](Backups-and-Restore)
 - [Updates](Updates)
-- [Server and remote access](Server-and-Remote-Access)
+- [Public access](Public-Access)
 - [Hub setup](Hub-Setup)
