@@ -37,23 +37,23 @@ Turn on **Start at login** in the **General** card of **Settings**. It runs `pnp
 
 ## On a NAS or a machine with no desktop
 
-Use this when a NAS has Node 22 but no Docker, has an ARM processor, or when a server has no desktop. If the NAS has Docker on an Intel or AMD processor, [Docker](Docker#on-a-nas) is easier.
+Use this when a NAS has Node 22 but no Docker, or when a server has no desktop. If the NAS has Docker, on an Intel, AMD or ARM processor, [Docker](Docker#on-a-nas) is easier. An ARM64 computer with a desktop, such as a Raspberry Pi, doesn't need this: use [Install on Linux](Install-on-Linux).
 
 1. Install Node 22 on the machine, with its own package tool or from <https://nodejs.org>. `node -v` must print `v22.x`.
 2. Follow [Install and start](#install-and-start) over SSH. You need Git and a terminal.
 3. Start the app so other devices can reach it:
 
 ```bash
-HOST=0.0.0.0 APP_ALLOWED_HOSTS=192.168.1.20 pnpm start
+HOST=0.0.0.0 pnpm start
 ```
 
-Use the machine's own address in `APP_ALLOWED_HOSTS`. It is needed until the first admin exists, and takes a bare name or IP only. See [Use from another device](Use-From-Another-Device).
+From your PC, open `http://<machine-address>:4300`: the **Create the admin account** page opens and asks for the setup token the terminal printed. See [First run](First-Run).
 
 4. Make the app start by itself when the machine boots. A NAS's task scheduler, or a service on a Linux server, can run `pnpm start` in the app's folder at boot. **Start at login** needs a desktop sign-in, so it doesn't help here.
 
 - The app runs as the user who starts it, and has that user's access to files and folders.
 - `pnpm start` restarts itself after an update, so **Update** in **Settings → About & updates** works, for a copy with no local changes.
-- ARM is not tested by us. Slicing isn't available on ARM, because Bambu Lab has no Linux ARM slicer. Another computer can slice for it through a hub, see [Hub setup](Hub-Setup).
+- The ARM64 archive is tested by us on an ARM runner, but this route is not tested on a NAS. Slicing isn't available on ARM, because Bambu Lab has no Linux ARM slicer. Another computer can slice for it through a hub, see [Hub setup](Hub-Setup).
 - The app can't watch a share that the machine mounts from somewhere else (SMB, NFS), see [Network shares and live updates](Project-Folders#network-shares-and-live-updates). Keep the data folder on the machine's own disk too.
 
 ## Where your data is kept
@@ -65,6 +65,8 @@ Use the machine's own address in `APP_ALLOWED_HOSTS`. It is needed until the fir
 | Linux | `$XDG_DATA_HOME/3d-maker-suite`, or `~/.local/share/3d-maker-suite` |
 
 Set `APP_DATA_DIR` to use another folder.
+
+To uninstall, stop the app and delete the folder you cloned, and the data folder if you want your data gone too. **Uninstall…** in **Settings → About & updates** shows these steps with this machine's data folder, see [Move or uninstall](Move-or-Uninstall#source-install).
 
 ## Updating
 

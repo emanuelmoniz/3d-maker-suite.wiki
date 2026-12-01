@@ -47,9 +47,13 @@ Click **Create account**. You are signed in as an admin.
 
 ### The setup token
 
-On the computer that runs the app, no token is needed. From another device, the page says **This device isn't on the server itself. Enter the setup token from the server's console.** and shows the **Setup token** field. The server prints the token when it starts, until the first account exists. In Docker, run `docker logs`. See [First run](First-Run#find-the-setup-token) for where to look.
+On the computer that runs the app, no token is needed, except in Docker. From another device, every page opens this one until the first account exists, and it says **This device isn't on the server itself. Enter the setup token from the server's console.** and shows the **Setup token** field. The server prints the token when it starts, until the first account exists. In Docker, run `docker logs`. See [First run](First-Run#find-the-setup-token) for where to look.
 
 If an admin already exists, the page says **An admin account already exists.** and shows **Go to sign in**.
+
+### Restore from a backup
+
+Below the form, **Restore from a backup** lists the backups in the data folder's `backups` folder, with **Upload a backup** to add one. **Restore** on a backup, then **Restore and restart**, replaces the empty install with the backup, and the sign-in page opens: sign in with an account from the backup. From another device it needs the **Setup token** too; until it is entered, the section says **Enter the setup token above to see the backups.** The section is gone once an account exists. See [First run](First-Run#restore-a-backup-instead).
 
 ## Common tasks
 

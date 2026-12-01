@@ -84,7 +84,7 @@ For people with **Server and updates**. This card sets where the app listens, an
 |---|---|---|---|
 | **Host** | The address the app listens on. `127.0.0.1` is this computer only. `0.0.0.0` is every device on your network | No | `0.0.0.0` |
 | **Port** | The port, 1 to 65535 | No | `4300` |
-| **Public address** | The address that links in alert emails and ntfy messages open, see below | No | `https://3d.example.com` |
+| **Public address** | The address other devices reach this app at: links in alert emails and ntfy messages open it, and paired connectors use it. See below | No | `https://3d.example.com` |
 
 Under **Host** and **Port**, a line says what is in use and where it comes from: **In use: {value} ({source})**. The source is **command-line flag**, **environment variable**, **saved setting** or **default**. Leave a box empty to use the default.
 
@@ -97,13 +97,17 @@ Pick one of three choices:
 
 | Choice | What it does |
 |---|---|
-| **Automatic** | Links use the host and port above, or this computer's first network address |
-| **Internal IP** | An address of this computer on your network, for links opened from home or the office. Pick it from the list, or type it in Docker |
-| **Domain or external IP** | The address you reach the app at from outside, such as behind a reverse proxy. Start it with `http://` or `https://` |
+| **Automatic** | Links use the host and port above, or this computer's first network address. Virtual adapters (WSL, Hyper-V, Docker, VPN) come last, so it is the real network's address |
+| **Internal IP** | An address of this computer on your network, for links opened from home or the office. Pick it from the list (virtual adapters are at the end), or type it in Docker. Picking this choice saves the first address in the list at once |
+| **Domain or other address** | Any other address that reaches the app: a domain, an external IP, a reverse proxy or another port. Start it with `http://` or `https://`. It is saved when you leave the box |
 
 A typed address has the button **Use this address**, which fills in the address you are using right now. An address that doesn't start with `http://` or `https://` shows **Enter an address that starts with http:// or https://.**
 
 The line under the choices says what an alert links to, for example **Alerts link to {address}. Applies at once, no restart.** With **Automatic** and no address found, it says **Alerts carry no link.** If the `APP_PUBLIC_URL` variable is set, the choices are locked and the line says **Set by the APP_PUBLIC_URL environment variable**.
+
+The Public address is saved in the database, so a backup carries it to a new machine. **Host** and **Port** stay with this machine and a restore leaves them as they are.
+
+With the hub on, paired connectors are told a new Public address, and switch to it once the hub answers there. Without a Public address, a new **Port** is told the same way, with each connector's own address. A line under the choices says so. See [When the address changes](Hub-Setup#when-the-address-changes).
 
 **Test** asks the server to open the address, and **Open address** opens it in a new tab. The test says one of:
 
@@ -123,7 +127,7 @@ The test runs from the server, and a home router often can't reach its own exter
 
 Two buttons at the top right of the page, for people with **Server and updates**.
 
-- **Restart server** restarts the app and reloads the page when it is back. It reads the saved host and port, and comes back at the new address if they changed. If it doesn't answer within about 30 seconds, the page tells you.
+- **Restart server** restarts the app and reloads the page when it is back. It reads the saved host and port, and comes back at the new address if they changed. If it doesn't answer within about a minute, the page tells you; in Docker it shows `docker compose up -d`.
 - **Stop server** asks **Stop the server?** and warns that every open tab loses its connection. Start the app again from the desktop or Start-menu shortcut.
 
 ## This server
@@ -148,7 +152,7 @@ For people with **Backups**. It makes, downloads, uploads and restores backups, 
 | **Back up automatically every night** | A backup at 03:00 | On |
 | **Automatic backups to keep** | How many automatic backups stay, 1 to 100 | 7 |
 
-Buttons: **Back up now**, **Upload a backup**. Each backup in the list shows its date, size, **Automatic** and **Includes file versions** where they apply, with **Download**, **Restore** (Admin only) and **Delete**. **Restore** asks **Restore this backup?** and then **Backup ready. Restart the app to finish restoring.** Your data from before is kept in a pre-restore folder.
+Buttons: **Back up now**, **Upload a backup**. Each backup in the list shows its date, size, **Automatic** and **Includes file versions** where they apply, with **Download**, **Restore** (Admin only) and **Delete**. **Restore** asks **Restore this backup?**, and **Restore and restart** restarts the app at once. Your data from before is kept for 7 days. Host and port stay as they are on this machine, and slicers installed from the app are installed again after the restart. After it, the card says **Restored from backup X (made on date)** and **The data from before the restore is kept until** a date, with **Undo restore** (Admin only), which asks **Undo the restore?** and restarts with **Undo and restart**. See [Undo a restore](Backups-and-Restore#undo-a-restore). While a restore waits for a start, every Settings tab shows **A restore is waiting** with **Restart now** and **Cancel restore**.
 
 The full guide, including restoring on a new install, is [Backups and restore](Backups-and-Restore). Exporting your data to files is on the **Data** tab, not on this card.
 
@@ -162,9 +166,10 @@ For people with **Server and updates**. It shows **Version {x}**, the update cha
 | **Check now** | Looks for a new version right away. The app also checks once a day |
 | **Update to {version}** | Shown when your install can update itself. Confirm, and the app backs up, installs and restarts |
 | **What's new** | The release notes of the new version |
-| **Roll back** | In **Update history**, goes back to the version before an update and restores its backup |
+| **Roll back** | In **Update history**, goes back to the version before an update and restores its backup. In Docker it prepares the backup and shows the image tag and command to run, with **Cancel rollback** |
+| **Uninstall…** | Admin only. An installed app removes itself: **Download a backup**, **Also delete my data (can't be undone)** (off by default), then **Uninstall**. Docker and source installs show the commands and steps instead. See [Move or uninstall](Move-or-Uninstall#uninstall) |
 
-When your install can't update itself (Docker, a source copy), the card shows the commands to run instead. The full guide is [Updates](Updates). The banner **Version {x} is available** in the app links straight to this card.
+**Update history** also lists Docker and manual updates: a new version backs up the data before it changes the database. When your install can't update itself (Docker, a source copy), the card shows the commands to run instead. The full guide is [Updates](Updates). The banner **Version {x} is available** in the app links straight to this card.
 
 ## Common tasks
 
@@ -189,7 +194,7 @@ When your install can't update itself (Docker, a source copy), the card shows th
 
 ### Make alert links open the right address
 
-1. In **Network**, under **Public address**, pick **Internal IP** or **Domain or external IP**.
+1. In **Network**, under **Public address**, pick **Internal IP** or **Domain or other address**.
 2. Pick or type the address, then press **Test**.
 3. Press **Open address** to check it from your device.
 

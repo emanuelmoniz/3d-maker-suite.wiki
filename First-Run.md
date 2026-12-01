@@ -1,6 +1,6 @@
 # First run
 
-What to do the first time you open 3D Maker Suite: create the admin account, then set up the basics.
+What to do the first time you open 3D Maker Suite: create the admin account, or restore a backup from another install, then set up the basics.
 
 ## Who can use it
 
@@ -13,11 +13,12 @@ Whoever starts the app first. Until the first account exists, anyone who can ope
 
 ## Create the admin account
 
-1. Open the app. On the computer that runs it, go to <http://localhost:4300>. In Docker, open the same address on the server itself.
-2. The **Create the admin account** page opens. On the server itself it asks for no token.
-3. From another device, it also asks for the **Setup token**. Find the token in the app's console, see [Find the setup token](#find-the-setup-token).
-4. Fill in the fields below and click **Create account**.
-5. You are signed in as an admin. Further accounts are added later in **Settings**.
+1. Open the app.
+   - **On the computer that runs it**, go to <http://localhost:4300>. The app opens straight away, with no accounts: nobody has to sign in yet. Go to **Settings → Users** and click **Create the first admin** (or open <http://localhost:4300/setup>). The **Create the admin account** page asks for no token there.
+   - **From another device** (a NAS, a server with no screen, Docker), open the server's address, for example `http://192.168.1.20:4300`. Any page opens **Create the admin account**. No `APP_ALLOWED_HOSTS` is needed.
+2. From another device, and in Docker on the server itself too, the page also asks for the **Setup token**. Find it in the app's console, see [Find the setup token](#find-the-setup-token).
+3. Fill in the fields below and click **Create account**.
+4. You are signed in as an admin. Further accounts are added later in **Settings**.
 
 | Field | Required | What it means | Example |
 |---|---|---|---|
@@ -26,6 +27,19 @@ Whoever starts the app first. Until the first account exists, anyone who can ope
 | **Password** | Yes | At least 8 characters | a long phrase |
 | **Repeat the password** | Yes | Must match | |
 | **Setup token** | Only from another device | Proves you control the server | `Zk3p...` |
+
+## Restore a backup instead
+
+Moving from another install? The same page has **Restore from a backup** below the form. Use it instead of creating an account: the backup brings its own accounts.
+
+1. Open the app as for [Create the admin account](#create-the-admin-account). From another device, enter the **Setup token** at the top first.
+2. Under **Restore from a backup**, pick the backup:
+   - It is listed if its `.zip` is in the `backups` folder of the data folder. In Docker, copy it into that folder of the data volume, then reload the page.
+   - Or click **Upload a backup** and choose the `.zip`. A bar shows the upload. There is no size limit other than the server's free disk space.
+3. Click **Restore** on it, then **Restore and restart**.
+4. The page is covered while the app restarts with the backup's data. The sign-in page opens next: sign in with an account from the backup.
+
+A backup made by a newer version is refused, and so is an upload larger than the free disk space. See [Backups and restore](Backups-and-Restore#restore-on-a-new-or-empty-install).
 
 ## Find the setup token
 
@@ -40,7 +54,9 @@ The app prints the token in its console each time it starts, until the first acc
 
 The line reads `No users yet. To create the first admin from another device, use this setup token: ...`.
 
-A request addressed to `localhost` from the server itself never needs the token. A request through a public name behind a reverse proxy always does, see [Public access](Public-Access#first-admin-through-the-public-name).
+A request addressed to `localhost` from the server itself doesn't need the token, except in Docker: its port mapping makes the request come from the container's network, so the page asks for it there too. A request through a public name behind a reverse proxy always needs it, see [Public access](Public-Access#first-admin-through-the-public-name).
+
+Until the first admin exists, another device can open only this page, the guide and what the page needs. Everything else waits for the account.
 
 ## The first things to set up
 
@@ -61,14 +77,16 @@ A short order that works for most people:
 
 ## Problems and fixes
 
-- **The page asks for a setup token on the server itself.** You opened it with the machine's network address or a name. Use <http://localhost:4300>, or enter the token.
-- **`403 forbidden_host` from another device.** Add the address you type in the browser to `APP_ALLOWED_HOSTS`, see [Use from another device](Use-From-Another-Device#problems-and-fixes).
+- **The page asks for a setup token on the server itself.** You opened it with the machine's network address or a name, or the app runs in Docker. Enter the token, or use <http://localhost:4300> outside Docker.
+- **The page doesn't open from another device at all.** Check the host is `0.0.0.0` and the firewall, see [Use from another device](Use-From-Another-Device#problems-and-fixes).
 - **I can't find the token.** It only prints while no account exists. Restart the app and read the console again.
-- **An admin account already exists.** Someone created it before you. Go to the sign-in page.
+- **An admin account already exists.** Someone created it before you, or a backup was restored. Go to the sign-in page.
+- **"There isn't enough free disk space on the server for this backup."** Free space on the disk of the data folder, or copy the backup into `backups` by hand.
 
 ## Related pages
 
 - [Use from another device](Use-From-Another-Device)
+- [Backups and restore](Backups-and-Restore)
 - [Configuration](Configuration)
 - [Docker](Docker)
 - [Public access](Public-Access)

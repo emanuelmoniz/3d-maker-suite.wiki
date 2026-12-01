@@ -32,14 +32,24 @@ The log is stored with your data, so a backup includes it. Passwords, tokens and
 - **The app stops at start with `Invalid port`, `Invalid APP_ALLOWED_HOSTS entry` or a similar message.** Fix the value the message names. See [Configuration](Configuration#problems-and-fixes).
 - **The page is blank after an update.** Reload with `Ctrl+F5` (`Cmd+Shift+R` on macOS).
 - **The Docker container keeps restarting.** Run `docker compose logs app` and read the last lines. See [Docker](Docker#problems-and-fixes).
+- **"This database was used by a newer version (X)" or "3D Maker Suite can't start".** An older version was started on data a newer one already changed. Start version X or later; in Docker, set the image tag the message names. See [Updates](Updates#an-older-version-wont-open-newer-data).
 - **macOS says the app "can't be opened".** See [Warnings](Install-on-macOS#warnings-you-will-see).
 
 ## Reaching the app from another device
 
 - **The page doesn't open from a phone or another computer.** Check the network, that the host is `0.0.0.0`, and the firewall. See [Use from another device](Use-From-Another-Device#problems-and-fixes).
-- **`403 forbidden_host`.** The app doesn't know the address you typed. Add it to `APP_ALLOWED_HOSTS` and restart.
 - **Everybody is locked out after a few wrong passwords.** Behind a reverse proxy, set `APP_TRUST_PROXY`. See [Public access](Public-Access#problems-and-fixes).
 - **It worked yesterday and not today.** The computer's address changed. Give it a fixed address.
+
+### This address isn't allowed
+
+The page says **This address isn't allowed** (an API call answers `403 forbidden_host`). The app only answers its API at addresses it knows, so a web page somewhere else can't use it. This happens when nobody has to sign in (accounts are off) and you opened the app by a name or address other than `localhost`, or behind a reverse proxy with a name the app doesn't know. Do one of these:
+
+- On the computer that runs the app, open it at <http://localhost:4300> (or its port).
+- Behind a reverse proxy, add the proxy's name to `APP_ALLOWED_HOSTS` and restart. See [Public access](Public-Access).
+- To use it from other devices, turn on accounts in **Settings → Users**, or set `APP_PASSWORD`. See [Use from another device](Use-From-Another-Device).
+
+Before the first admin account exists, you don't get this page: every address opens **Create the admin account**, which asks for the setup token. See [First run](First-Run).
 
 ## Signing in
 
@@ -56,6 +66,7 @@ The log is stored with your data, so a backup includes it. Passwords, tokens and
 - **The update failed and the app went back.** Read the step named in the message, then the **Logs**. See [Updates](Updates#problems-and-fixes).
 - **"The app's folder has local changes."** A source copy with edited files can't switch version. Undo the changes, or update by hand.
 - **A restore didn't happen.** It applies on the next start. Restart the app. See [Backups and restore](Backups-and-Restore#problems-and-fixes).
+- **"Made by X. This app is Y. Update the app first."** The backup comes from a newer version. Update the app, then restore it.
 - **Saved logins ask to be set up again after a restore.** The backup was made without its key. Add the integration again.
 - **Project files are missing after a restore.** Backups don't hold project files. Mount the folders again and use **Change project folder…**.
 

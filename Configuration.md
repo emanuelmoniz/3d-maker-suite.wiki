@@ -43,7 +43,7 @@ pnpm --filter @3d-maker-suite/server start -- --port 4400 --host 0.0.0.0
 | `APP_DATA_DIR` | See [Where your data is kept](#where-your-data-is-kept) (`/data` in Docker) | The folder for the database, thumbnails, backups and `secret.key` |
 | `APP_PASSWORD` | Not set | One shared password, asked as HTTP Basic sign-in with any user name. Used only until the first account exists, or while **User accounts** is off. See [Use from another device](Use-From-Another-Device) |
 | `APP_ALLOWED_HOSTS` | Not set | Public host names that a reverse proxy forwards, separated by commas. Bare names or IPs only: no `http://`, port, path or wildcard. IPv6 goes in brackets. Matches are exact. Only read at start |
-| `APP_PUBLIC_URL` | Not set | The address that links in alert emails and ntfy messages point to, for example `https://3d.example.com`. Must start with `http://` or `https://`. A trailing slash is dropped. It wins over **Public address** in **Settings → Network**, which then shows as fixed |
+| `APP_PUBLIC_URL` | Not set | The address that links in alert emails and ntfy messages point to, for example `https://3d.example.com`. Must start with `http://` or `https://`. A trailing slash is dropped. It wins over **Public address** in **Settings → Network**, which then shows as fixed. With the hub on, connectors are told it at their next connect and switch to it once it answers |
 | `APP_TRUST_PROXY` | Not set | The IPs or CIDR ranges of your reverse proxies, separated by commas, for example `127.0.0.1` or `172.16.0.0/12`. The app then reads the client's address from `X-Forwarded-For`. Addresses only, not `true` or a number |
 | `APP_MOCK_INTEGRATION` | Not set | `1` adds a fake integration, to try **Integrations** without an account |
 | `APP_INSTALL` | Not set | Set by the install: `docker` in the Docker image, `bundle` in the installed app. In Docker, **Settings** shows `docker compose pull` instead of an **Update** button |
@@ -73,7 +73,7 @@ If `APP_DATA_DIR` isn't set, the folder is:
 | Linux | `$XDG_DATA_HOME/3d-maker-suite`, or `~/.local/share/3d-maker-suite` |
 | Docker | `/data`, the volume or folder you mount |
 
-The folder holds the database, thumbnails, backups, the saved host, port and public address (`config.json`), and `secret.key`, which protects saved logins. Keep it private.
+The folder holds the database, thumbnails, backups, the saved host and port (`config.json`, with a copy of the public address), and `secret.key`, which protects saved logins. Keep it private.
 
 Keep the data folder on the machine's own disk, never on a network share. The database doesn't work reliably over a network file system.
 
@@ -81,7 +81,7 @@ Keep the data folder on the machine's own disk, never on a network share. The da
 
 Everything else is a setting in the app, stored in the database. It is not an environment variable, and it moves with a backup.
 
-- **Settings → Network:** host, port and public address. **Restart server** and **Stop server** are at the top right of **Settings**.
+- **Settings → Network:** public address. Host and port are saved there too, but in `config.json`, because they belong to the machine: they don't move with a backup. `config.json` also keeps a copy of the public address, so an older version (before 6.3.0) still finds it after a rollback, and restoring a backup from before 6.3.0 keeps this machine's address. **Restart server** and **Stop server** are at the top right of **Settings**.
 - **Settings → General:** date and time format, tags, **User accounts**, **Hub** and **Start at login**.
 - **Settings → Branding:** the app name, logo and favicon.
 - **Settings → About & updates:** the update channel, **Stable** or **Dev**. Stable is the default.
