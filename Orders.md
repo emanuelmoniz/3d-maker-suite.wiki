@@ -6,6 +6,8 @@ Work you agreed to do for a client: the list of orders, the order form, and an o
 
 An order records what you will charge (**Price**), which projects it covers and who it is for. Prints you link to it add up to its cost, so the page shows your **Margin**. An order never changes a project, a print or a spool.
 
+Orders are part of the Accounting module. An admin can hide it with the [Accounting switch](Settings-General#accounting); the data is kept.
+
 ## Who can use it
 
 The right is **Quotes, orders and clients** (it covers quotes and clients too).
@@ -54,7 +56,7 @@ The same table, with its own filter, also shows on a [client's page](Clients#cli
 | Field | What it means | Required | Example |
 |---|---|---|---|
 | **Number** | The order's number. Leave it empty for the next free number. Another order may already have it, even an archived one: then you see **Another order has this number. It may be archived.** | No | `7` |
-| **Quote** | The quote this order comes from, or **No quote**. Picking one fills what is still empty: its client, its project and its total as the price | No | `001-Dragon` |
+| **Quote** | The quote this order comes from, or **No quote**. Picking one fills what is still empty, its client and its total (tax included) as the price, and adds its projects | No | `2026/001` |
 | **Client** | **No client** or one of your clients. **New client** adds one without leaving the form | No | `Ana Pereira` |
 | **Projects** | The projects the order covers. At least one. Pick one from **Add a project**, and remove one with the **×** on its chip. Adding a print of another project to the order adds that project too | Yes | `Dragon` |
 | **Price** | What you charge, in your currency | Yes | `24.21` |
@@ -69,7 +71,7 @@ The same table, with its own filter, also shows on a [client's page](Clients#cli
 
 ### Start from a quote
 
-Open a quote and press **Create order**. The form opens with the quote picked, and its client, its project and its total already filled in. Change anything, then press **Save**. See [A saved quote's page](Quotes#a-saved-quotes-page).
+Open a quote and press **Create order**. The form opens with the quote picked, its client and its total (tax included) already filled in, and every project of the quote added. Change anything, then press **Save**. See [A saved quote's page](Quotes#a-saved-quotes-page).
 
 ## Order details
 

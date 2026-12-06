@@ -52,12 +52,18 @@ One integration is one printer, so add one per Bambu printer. To link it to anot
 
 A hub on a server can't reach a printer in your workshop. A computer on the printer's network reads it through its connector. Under **Reached from**, pick that computer. It needs **Reach printers** switched on, on its page, whose **Set up in Integrations** opens this form with the computer already picked. **Test** and saving go through that computer, so it must be online. See [Integrations](Integrations#reach-through-a-computer) and [Connector setup](Connector-Setup).
 
+To move a printer you already added, press **⋯**, then **Edit**, pick another **Reached from** and press **Save changes**. Saving a move doesn't ask the printer anything, as long as **Printer** stays the same: the old place closes its connection and the new one connects. If the new place can't connect, the printer shows **Offline**, and you can move it back the same way.
+
+A Bambu printer takes only a few connections at once. While the old place holds one, **Test** from the new place may say the printer takes no more connections. Save anyway. A computer that has lost the hub keeps reading its printer until it hears of the move, so connect it to the hub again, or stop its connector.
+
 ## With Bambu Cloud, or alone
 
-- **With a Bambu Cloud account** that has the same printer, the two are **one printer** in the app, matched by serial. Bambu LAN gives the live status, Bambu Cloud the history. Each print is recorded once, whichever source sees it first. A print sent through the cloud carries the cloud's task id, and any other print is matched by its start time.
+- **With a Bambu Cloud account** that has the same printer, the two are **one printer** in the app, matched by serial. Bambu LAN gives the live status, Bambu Cloud the history. Each print is recorded once, whichever source sees it first. A print sent through the cloud carries the cloud's task id, and any other print is matched by its start time. A print Bambu LAN recorded as **Unknown** takes its outcome from the cloud at its next sync; if it succeeded, its grams stop being estimates.
 - **Alone**, with no Bambu Cloud account or a printer that isn't on the cloud, Bambu LAN brings in the printer, its AMS, its live status and its prints by itself. There is no history then: a print that ends while the app isn't running is missed. Keep the app running (a server, a NAS) to catch every print.
 
 To stop recording this printer's prints while its live status goes on, switch off **Record prints** on its line in **Prints → Settings → Sources**. The **Prints sources** button on its block opens the line. See [Prints settings](Prints-Settings#record-prints). A Bambu Cloud account with the same printer still brings its prints in, until you switch off that account's line too.
+
+To choose which of this printer's prints raise an alert (finished, failed, cancelled or unknown), **Edit** that line and tick the boxes under **Alerts**. See [Alerts for a printer's prints](Sources-and-Sync#alerts-for-a-printers-prints).
 
 ## What it reads
 
@@ -65,24 +71,38 @@ The printer pushes each change over its local connection, and the app shows it w
 
 | What | How |
 |---|---|
-| **Live status** | State, progress, time left, layer, nozzle and bed temperatures (and the chamber where the printer has a sensor), and every AMS slot and the spool on the back with its material, colour and RFID tag |
-| **Prints** | The title, plate, start and outcome. A print stopped on the screen or in the app is **cancelled**. Any other stop is **failed**, with the printer's error code, such as `0300-8001`, which Bambu's wiki explains |
+| **Live status** | State, progress, time left, layer, nozzle and bed temperatures (and the chamber where the printer has a sensor), every AMS slot and the spool on the back with its material, colour and RFID tag, and each AMS's [humidity and temperature](#ams-humidity-and-temperature) |
+| **Prints** | The title, plate, start and outcome. A print stopped on the screen or in the app is **cancelled**. Any other stop is **failed**, with the printer's error code, such as `0300-8001`, which Bambu's wiki explains. A print the app didn't see end is **Unknown**: see [With the next print already running](#grams) |
 | **Grams** | The printer reports none. See [Grams](#grams) |
 | **Spools** | A Bambu spool's RFID tag is learned by the app's spool the first time that slot is charged to it. After that, a print from that spool charges it for sure |
 | **Loaded spools** | See [Loaded spools](#loaded-spools) |
+| **Accessories** | Each time it connects, the printer lists its parts. The app keeps the ones the printer shows as its own units, such as an AMS, with their serial number and firmware. Its boards and toolhead are left out. An AMS that isn't an accessory on that printer yet raises an alert with **Add**. See [Accessories the printer reports](Accessories#accessories-the-printer-reports). Checked on a real A1 with an AMS 2 Pro and an AMS Lite |
+
+### AMS humidity and temperature
+
+| Unit | What the app shows |
+|---|---|
+| **AMS 2 Pro**, **AMS HT** | Humidity as a percentage, and the temperature |
+| **AMS** | The printer's humidity level, **1 of 5** (wet) to **5 of 5** (dry), and the temperature |
+| **AMS Lite** | Nothing: it has no sensor |
+
+They are in the [live status](Printers#live-status), on the dashboard and the printer's page. What the **AMS 2 Pro** and the **AMS Lite** send is checked on a real A1. The **AMS** and the **AMS HT** are not checked on real hardware.
 
 ### Grams
 
 The app reads the print's 3MF from the printer and takes the slicer's grams per filament, on the AMS slot each filament was printed from. A cancelled or failed print gets those grams times the share of the layers it reached, marked **estimated**.
 
 - **When it reads the file.** Once the printer has all of it: a print sent through the cloud is still downloading to the printer when it starts. If the file isn't there yet, the app tries again 10 s, 30 s and 1 minute later, then every 5 minutes while the print runs, and once more when it ends.
+- **After a restart.** A print that ended while the app (or the connector) wasn't running still gets its grams: the app was following it, so it reads the file when it connects again. The printer shows **Offline** for the few seconds that takes. A printer that has sat finished since an earlier print isn't read again.
+- **With the next print already running.** If the app is back only after the next print has started, the earlier print's outcome is **Unknown**: the printer keeps no record of how it ended. It still gets its grams from its own file, as long as the note the printer keeps beside the file is still that print's (printing the same file again replaces it). The grams are the file's whole total, marked **estimated**, and they wait in [Filament review](Filament-Review) under every level: set what was really used, and [correct the outcome](Prints#a-print-with-an-unknown-outcome). The next print is followed meanwhile, so the earlier one shows up about a minute later. If the app had last seen it at 100%, it is recorded as **Success**. A print that both started and ended while the app was off is never seen.
+- **Prints with several colours after a restart.** The app takes each colour's slot from the note the printer keeps beside the file. A print started from the SD card may have no note: if its grams can't be put on a slot for sure, they wait in [Filament review](Filament-Review).
 - **How long it takes.** While the printer prints it sends the file slowly, about 180 KB a second, so a 10 MB file takes about a minute. Only the first read that works counts.
 - **When it can't read it.** The grams come from the project's plate, then from the same print in [Bambu Cloud](Bambu-Cloud#print-history-and-spools) if you have that source too, at its next sync. Failing both, the slot waits in [Filament review](Filament-Review) as **Unknown** grams, never as 0 g.
 - **Why it couldn't.** The log says so once per print: **bambu job file not read** and the reason. That is `not_found` with the paths it looked in, `refused` (the access code), `unreachable`, or `unplaced` (the file has grams the app couldn't put on a slot). On a connector the line is in the connector's own log, and the hub's [Logs](Logs) say it too.
 
 ### Loaded spools
 
-The printer says what is in each tray, also when idle, so the app loads the spools itself. It picks the tagged spool, or the only spool of that material and colour. Where several fit, it suggests one for you to accept. A tray that goes empty unloads the spool the printer loaded there. The spool on the back is the slot **External spool**, and an AMS HT is a **Single-slot unit**. See [Loaded spools](Printers#loaded-spools).
+The printer says what is in each tray, also when idle, so the app loads the spools itself. It picks the tagged spool, or the only spool of that material and colour. Where several fit, it suggests one for you to accept. A tray that goes empty unloads the spool the printer loaded there. **Read from printer** on that card, or **Sync** on **Filament**, asks the printer for a full report at once, directly or through a connector. The spool on the back is the slot **External spool**, and an AMS HT is a **Single-slot unit**. See [Loaded spools](Printers#loaded-spools).
 
 ## Common tasks
 
@@ -116,9 +136,10 @@ The printer says what is in each tray, also when idle, so the app loads the spoo
 |---|---|
 | **Sign-in required. Check the credentials.** | The access code is wrong, or the printer made a new one. It does that when LAN Only mode is switched and on a reset. Copy it again from the screen |
 | **The vendor service can't be reached.** | Check the IP on the printer's screen and that the server's computer reaches it. In Docker, use the IP and a network the printer can be reached from |
+| **The printer answered but takes no more connections.** | A Bambu printer takes only a few at once, and others hold them: Bambu Studio, another app, or another computer or server running 3D Maker Suite. Close one, then try again. If you are only moving the printer to another computer, **Save changes** works without it, see [Hub on another network](#hub-on-another-network) |
 | **The printer's announcement wasn't heard, so it can't be found by its serial number.** | You gave the serial alone, and the server or connector doesn't get the printer's announcement: a container on a bridged network, another subnet, or a firewall. Enter the printer's IP |
 | **Offline** on the dashboard | The printer is off or out of reach. A printer that goes away during a print raises a **Printer offline** alert |
-| No grams on a print, or **grams unknown** | The print's file couldn't be read: see the **bambu job file not read** line in the [Logs](Logs) for why. A print started from the SD card may have no file the app can find. The grams come from the project's plate or the Bambu Cloud print at its next sync. To fill an older print, run a Bambu Cloud sync over its dates. Otherwise type them in [Filament review](Filament-Review) |
+| No grams on a print, or **grams unknown** | The print's file couldn't be read: see the **bambu job file not read** line in the [Logs](Logs) for why. A print started from the SD card may have no file the app can find. The grams come from the project's plate or the Bambu Cloud print at its next sync. To fill an older print, run a Bambu Cloud sync over its dates. To correct a wrong print, open Bambu Cloud's **Review and import a period…** over its date: see [Correct a Bambu LAN print from the cloud](Bambu-Cloud#print-history-and-spools). Otherwise type them in [Filament review](Filament-Review) |
 | **Enter the printer's IP or its serial number.** | Fill in one of them |
 
 ## Related pages

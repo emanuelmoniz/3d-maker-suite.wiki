@@ -12,7 +12,8 @@ The **Printers** page has three tabs: **Printers**, **Accessories** and **Mainte
 |---|---|
 | See the list and a printer's page | **Printers** with **Read** |
 | Install or remove an accessory on a printer | **Printers** with **Write** |
-| Add, edit, archive, restore or delete a printer. Correct usage, set photos, loaded spools and notes | **Printers** with **Manage** |
+| Load, accept or clear a spool in a slot, or **Read from printer** | **Printers** with **Read** and the **Load spools into printers** right |
+| Add, edit, archive, restore or delete a printer. Correct usage, set photos and notes | **Printers** with **Manage** |
 | Press **Sync** | The **Run syncs** right, and a source with **Printers** on **Auto** |
 | See where a printer is read from, with an **Edit in Integrations** link | **Integrations** |
 
@@ -46,7 +47,7 @@ With no printers yet, the page says **No printers yet** and shows the same butto
 | **Tags** | The printer's tags, when tags are on |
 | **Prints** | How many prints are logged on it, with corrections |
 | **Print time** | Total print time |
-| **Success rate** | Share of finished prints that succeeded |
+| **Success rate** | Share of prints that succeeded, of those whose outcome is [known](Prints#a-print-with-an-unknown-outcome) |
 | **Power** | Typical power in watts |
 | The last column | **Archive** or **Restore** for the row, and the selection checkbox |
 
@@ -109,13 +110,14 @@ The page is a stack of cards, in this order.
 
 ### Live status
 
-Shown when a source reports what the printer is doing. It is the same card as on the [Dashboard](Dashboard#the-widgets).
+Shown when a source reports what the printer is doing. It is the same card as on the [Dashboard](Dashboard#the-widgets). On a wide screen the printer is on the left and its spool units are on the right, one below the other. On a phone they are all one below the other. An [accessory's page](Accessories#live-status) shows the same card for the printer it is on.
 
 - The state: **Offline**, **Idle**, **Preparing**, **Printing**, **Paused**, **Finished**, **Cancelled** or **Failed**.
 - A stack of layers that fills from the bottom as the print goes on. It follows the layers when the printer counts them, and the percent if not.
 - The job's title, the time left and when it will be done. For a failed print, the reason.
 - **Nozzle**, **Bed** and **Chamber** temperatures, with the target after the slash.
-- A chip per **Filament** slot, with its colour and material. A slot that feeds the print has a coloured border.
+- A chip per **Filament** slot, with its colour and material. When a spool is loaded in the slot (see [Loaded spools](#loaded-spools)), the chip shows that spool's name, which opens it, and what is left, for example **493 g left**. A slot that feeds the print has a coloured border. A spool outside any spool unit, such as the spool on the back of a Bambu printer, is under the printer.
+- A section per spool unit (an AMS), each one on its own, with its spools. It is named after its [accessory](Accessories) with that serial number, and the name opens it, for example **02-AMS Pro 2**. A unit that isn't an accessory yet shows the name the printer gives it, such as **AMS 2 Pro**, or **Unit 1**, **Unit 2**, or **Single-slot unit 1** for an AMS HT. A unit that measures its inside shows **Humidity** and **Temperature**. Humidity is a percentage, or, from a unit that gives none, a level such as **4 of 5 (5 is driest)**. These are the values of the moment: the app keeps no history of them and raises no alert.
 - **Through** and a machine name when the printer is reached through a [connector](Connector-Setup).
 
 An offline printer says **Not answering. Its last print is kept until it is back.** When its machine is offline, it says **Can't be reached: the connector on … is offline.** A print that ends meanwhile is recorded when the machine is back.
@@ -132,18 +134,19 @@ Where this printer is read from, one block per source. Nothing here can be edite
 
 ### Usage
 
-The numbers for the printer: **Prints**, **Print time**, **Energy** and **Success rate**, with how many succeeded, failed and were cancelled. A date range above them changes the period. Energy uses **Typical power (W)** for prints with no measurement.
+The numbers for the printer: **Prints**, **Print time**, **Energy** and **Success rate**, with how many succeeded, failed and were cancelled, and how many have an [unknown outcome](Prints#a-print-with-an-unknown-outcome), left out of the rate. A date range above them changes the period. Energy uses **Typical power (W)** for prints with no measurement.
 
 ### Loaded spools
 
 For each filament slot, the spool loaded in it. A new print on a slot uses up the spool loaded in it. If the printer reports another material for the slot, the print waits in **Filament to review**.
 
-- Pick a spool in a slot, **Clear** it, or add **Another slot** for a printer with no slot list.
+- Pick a spool in a slot (the list shows each spool's color), **Clear** it, or add **Another slot** for a printer with no slot list.
 - A printer that reads its slots loads the matching spool itself. The slot then says **Loaded by the printer**.
 - When several spools fit, the slot says **Probably …**, and **Accept** loads it as your choice.
 - A spool you picked stays until the printer reads another spool's tag in that slot.
+- **Read from printer** asks the printer to report its slots again, for example after you edit your spools. It shows for a printer read by [Bambu LAN](Bambu-LAN), on your network or through a connector. The card then says **Read just now** and the slots are matched again. A printer that is off says **The printer is offline, so it couldn't be read.** A slot you cleared stays empty until the printer reads something else in it.
 
-Slots are named as the printer numbers them: **Slot 1** and up, **Single-slot unit 1** and up for a unit with one slot, and **External spool** for the spool outside any unit. Setting a loaded spool needs **Manage**. This card is not shown on an archived printer.
+Slots are named as the printer numbers them: **Slot 1** and up, **Single-slot unit 1** and up for a unit with one slot, and **External spool** for the spool outside any unit. Setting a loaded spool and reading the printer need the **Load spools into printers** right, see [Roles](Roles#modules). Without it, the card shows the loaded spools read-only. This card is not shown on an archived printer.
 
 ### Accessories
 
@@ -154,6 +157,8 @@ The accessories installed on this printer, with their type, the date they were p
 3. Press **Add**.
 
 **Remove** asks for the removal date. The accessory stays in its history with that date. Both need **Write**.
+
+A printer that reports its parts, such as a [Bambu LAN](Bambu-LAN) printer's AMS, suggests the ones that aren't on it yet with an alert. See [Accessories the printer reports](Accessories#accessories-the-printer-reports).
 
 ### Maintenance history
 
@@ -223,7 +228,8 @@ Which printers can report status depends on the source. Klipper printers report 
 ## Related settings
 
 - **Printers → Settings**: the default printer and the printer states. See [Printers settings](Printers-Settings).
-- [Quotes settings](Quotes-Settings): the lifetime and the default for **Count in costs** and **Include maintenance in costs**.
+- [Quotes settings](Quotes-Settings): the default for **Count in costs** and **Include maintenance in costs**.
+- [Printers settings](Printers-Settings#general): the default lifetime.
 - **Prints → Settings**: the review level for everyone.
 
 ## Limits and tips

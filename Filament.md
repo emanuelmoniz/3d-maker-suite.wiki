@@ -13,6 +13,7 @@ A spool is one roll of filament you own. It knows its material, colour, price an
 | See the list and a spool's page | **Filament** with **Read** |
 | Add or edit a spool, adjust its weight, forget its tag, unlink it, archive, restore or delete it | **Filament** with **Write** |
 | Change the Filament settings | **Filament** with **Manage** |
+| Load a spool in a printer's slot, or have **Sync** read the printers' slots | The **Load spools into printers** right, see [Printers](Printers#loaded-spools) |
 
 Works the same with or without a hub.
 
@@ -26,7 +27,7 @@ Works the same with or without a hub.
 
 Open **Filament**. With no spools, the page says **No spools yet** and **Add the spools you own: a material is all a spool needs.**
 
-The **Add spool** button opens [the add form](#add-or-edit-a-spool). A sync button next to it fetches spools from your sources. The gear opens [Filament settings](Filament-Settings).
+The **Add spool** button opens [the add form](#add-or-edit-a-spool). A **Sync** button next to it fetches spools from your sources, and then asks every printer that can be read ([Bambu LAN](Bambu-LAN)) to report its slots again, as [Read from printer](Printers#loaded-spools) does. It says how many printers it read, and how many it couldn't because they are offline or refused. The button is there with a spool source on **Auto** that your role may sync, or with such a printer and the right to load spools. The gear opens [Filament settings](Filament-Settings).
 
 The list starts on the spools in play: the **Status** filter is set to **New** and **In use**. Clear the filter to see **Empty** spools too.
 
@@ -59,6 +60,7 @@ Press a column header to sort. The list is sorted by **Remaining** at first. **F
 | **Brand** | The filament brand. **Add brand** next to it adds one | No | `Bambu Lab` |
 | **Material** | The material. **Add material** next to it adds one | Yes | `PLA` |
 | **Name** | The filament line. Leave it empty for the material alone | No | `PLA Basic` |
+| **Filament preset** | The slicer preset you print this spool with. The list shows the presets of the spool's material, grouped by slicer. **Automatic** (empty) lets the [slice setup](Projects#print-setup) find one from the brand, material and name, as it always did, and the hint under the field names what it finds. A preset you pick is offered first for this spool in the slice setup. Changing the material empties it, and deleting the preset sets it back to **Automatic** | No | `Bambu PLA Matte` |
 | **Color** | The colour, picked on a colour chooser. It starts grey | Yes | Red |
 | **Color name** | What you call the colour | No | `Jade White` |
 | **Initial weight (g)** | The filament on a full spool. It starts at `1000`. Leave it empty if you don't know it yet: nothing is taken from the spool until you set it. Once you set it, it can't be emptied again | No | `1000` |
@@ -96,6 +98,7 @@ The card is called **Spool details**, with an **Archived** label when it is arch
 | Row | What it shows |
 |---|---|
 | **Number**, **Brand**, **Material**, **Name**, **Color name**, **Color** | The values from the form. The colour is its hex code |
+| **Filament preset** | The preset picked in the form, linked to its page, or **Automatic** |
 | **Remaining** | The weight left of the initial weight, for example `640 g of 1000 g` |
 | **Empty spool weight**, **Price paid**, **Location**, **Purchased**, **Opened** | The values from the form |
 | **Loaded in** | The printer and slot the spool is in, for example `Workshop A1 · Slot 1`. It opens that printer. **Not set** when it is not loaded |

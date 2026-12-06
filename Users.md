@@ -88,6 +88,8 @@ Below the fields, the page lists every right of the [role form](Roles#what-every
 - Pick another step, or **Allow** or **Deny** for an on and off right, to change it for this person alone. The row shows **Changed**, and **The role has** with what the role gives.
 - Pick **Same as role** again to follow the role.
 
+For example, **Load spools into printers** set to **Allow** lets one Viewer load and clear spools in printers, or **Deny** keeps one Editor from it. A user who had their own **Printers and accessories** step before version 6.4.0 got this right set to match it: **Allow** at **Write** or **Manage**, **Deny** below.
+
 For someone in the **Admin** role the page says **Admins have every permission. The only thing to change is whether they edit files on other people's workstations.**
 
 ### My alerts
@@ -141,7 +143,7 @@ They are signed out at once. **Enable** brings the account back.
 
 - [Roles](Roles) holds the sets of rights a user gets.
 - [Settings](Settings-General#user-accounts) turns accounts on and off.
-- [Alerts settings](Alerts-Settings) holds the mail and ntfy servers that **Notify** uses.
+- [Emails](Emails) and [Alerts settings](Alerts-Settings) hold the mail and ntfy servers that **Notify** uses.
 
 ## Limits and tips
 

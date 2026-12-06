@@ -13,7 +13,7 @@ Open it with the gear button at the top right of **Prints**. It has two tabs, **
 | Open **General** and change it | **Prints** with **Manage** |
 | Open **Sources** | **Prints** with **Manage**, or the **Run syncs** or **Review imports** right on a source that feeds prints |
 
-Someone who has only the sync or review right sees the gear open **Sources** and no **General** tab. Changes save as you leave a field. There is no save button.
+Someone who has only the sync or review right sees the gear open **Sources** and no **General** tab. Changes wait for **Save** at the bottom of the page, see [Save your changes](Settings-General#save-your-changes).
 
 ## General
 
@@ -32,7 +32,7 @@ The card is called **Review of automatic prints**. It says that prints recorded 
 
 | Field | What it means | Required | Example |
 |---|---|---|---|
-| **Review of automatic prints** | **Never**: a slot with no sure spool isn't tracked. **When unsure**: it waits in [Filament review](Filament-Review). **Always**: every slot waits | Yes | **When unsure** |
+| **Review of automatic prints** | **Never**: a slot with no sure spool isn't tracked (a print with an [unknown outcome](Prints#a-print-with-an-unknown-outcome) still waits). **When unsure**: it waits in [Filament review](Filament-Review). **Always**: every slot waits | Yes | **When unsure** |
 
 A source or a printer can set its own level, which wins over this one. The table of what each level does is on [Filament review](Filament-Review#review-level).
 
@@ -67,6 +67,7 @@ A printer on your network has its own line, **Record prints from** the printer's
 |---|---|
 | **Review of automatic prints** | This source's review level. **Use the default** follows the General tab. It shows the level in effect and where it comes from |
 | **Track usage** | On: the filament of its prints is taken from your spools. Off: the prints and their filament are saved, and the spools' weights don't change |
+| **Alerts** | Which alerts the line raises. For a printer's prints: finished, failed, and cancelled or unknown. See [Alerts for a printer's prints](Sources-and-Sync#alerts-for-a-printers-prints) |
 
 ## Common tasks
 
@@ -74,7 +75,7 @@ A printer on your network has its own line, **Record prints from** the printer's
 
 1. Open **Prints**, then the gear.
 2. Under **Failure reasons**, add a line, for example `Bed adhesion`.
-3. Click outside the field. It is saved.
+3. Press **Save**.
 
 ### Make fewer slots wait for review
 

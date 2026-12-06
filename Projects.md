@@ -84,7 +84,7 @@ The filters are kept in the address, so you can bookmark a filtered list.
 
 ![The edit project form](images/wiki-project-edit.png)
 
-**Save** keeps your changes. **Cancel** goes back. If a save fails, the form says **Couldn't save the project. Check the folder path and the link.**
+**Save** keeps your changes. **Cancel** goes back and drops them. Leaving another way with unsaved changes asks **Leave without saving?** first, see [Save your changes](Settings-General#save-your-changes). If a save fails, the form says **Couldn't save the project. Check the folder path and the link.**
 
 When you edit, only the fields you changed count as edited. Those are kept when the folder is scanned again. A field you never touched keeps following the folder.
 
@@ -233,7 +233,7 @@ The prints of this project, as a table like the one on the **Prints** page. It o
 
 ### Saved quotes and Orders
 
-The quotes and orders that include this project, as tables like the ones on the **Quotes** and **Orders** pages. A section only shows when the project has any.
+The quotes and orders that include this project, as tables like the ones on the **Quotes** and **Orders** pages. A section only shows when the project has any, and neither shows with [Accounting](Settings-General#accounting) off.
 
 ### Files
 
@@ -306,11 +306,20 @@ Print setup tells the app how to slice the project, so it can show print time, w
 | **Slicer** | The slicer for plates that have none of their own. Only shown when more than one slicer is connected. **Default slicer** follows the default. A slicer that lacks a preset a plate needs is marked **(doesn't fit 2 plates' presets)** | No | |
 | **Slice again when the file changes** | **As the project folder says**, **On** or **Off**. When the 3MF changes, the app slices the plates it sliced again. If the change adds or removes plates or filament slots, you get an alert instead | No | **On** |
 
-These two save the moment you change them.
+These two save with the project's **Save**, like the rest of the setup. **Slice** saves them first too.
+
+![The print setup, with a file and its plate open](images/wiki-print-setup.png)
 
 ### Plates
 
-Each `.3mf` file is a block with a checkbox and **2 of 4 plates**. Tick the file for every plate, or tick plates one by one. A plate shows its picture and name, and under it its status:
+Each `.3mf` file is a card with its plates inside, and each plate is a card of its own. Cards start closed, except those of a file or plate that changed or is gone. Press a card's header to open or close it, or use **Expand all** and **Collapse all** above the files.
+
+Only a checkbox picks plates:
+
+- A file's checkbox ticks all its plates, or unticks them all. When only some are ticked it shows a dash, and a click ticks all of them.
+- A plate's checkbox ticks that plate alone.
+
+A file's header says **2 of 4 plates**, and shows a warning mark when one of its plates changed or is gone. A plate's header shows its picture and name. When the plate is ticked, it also shows its printer, the colors of its filament slots and its status:
 
 - **Needs slicing**, **Waiting to slice** or **Slicing…**.
 - The last result, for example `1 h 12 min · 38 g`.
@@ -318,7 +327,9 @@ Each `.3mf` file is a block with a checkbox and **2 of 4 plates**. Tick the file
 - **Waiting for the slice worker: its device is offline. It slices when the device is back.**
 - The reason a slice failed, for example **Plate 2 has no objects in this file. Add some in the slicer and save, or remove the plate.**
 
-A ticked plate has a column of lines, top to bottom, as in the slicer. Changing one resets the lines below it:
+When you rename or delete a `.3mf`, its saved plates stay until you save (an offline device must not lose its setup). The card says, for example, **2 plates of files no longer in the folder are removed when you save.** **Save** and **Slice** then drop them and keep the rest.
+
+An open, ticked plate has a column of lines, top to bottom, as in the slicer. Changing one resets the lines below it:
 
 | Line | What it means |
 |---|---|
@@ -326,13 +337,47 @@ A ticked plate has a column of lines, top to bottom, as in the slicer. Changing 
 | **Printer** | Which of your printers the plate is sliced for. Printers made for the file are listed first, under **Made for this file**, then **Your other printers** |
 | **Printer preset** | The slicer's preset for the printer. **As saved in the file** when the file's printer matches |
 | **Process preset** | The print settings. **As saved in the file**, **Default** (the printer's default), or a preset. The file's own changes, such as supports, still go on top |
-| **Slot 1 · PLA** | One line per filament slot. A filament **Preset**, and the **Spool** to take it from, or **No spool**. A spool of another material shows a hint, with **Use** to switch to the best match, and **Keep** to leave it |
+| **Slot 1 · PLA** | One line per filament slot, with the file's color in a square. When a spool is picked, its color shows beside it (file → spool), so a wrong pick shows at once. A filament **Preset**, and the **Spool** to take it from, or **No spool**. Each spool in the list shows its color. The presets that fit the spool are listed first, under **For this spool**: the spool's own [Filament preset](Filament#fields) when it has one of this slicer, else those of its brand, material and name. A spool whose own preset isn't on the slot shows a hint to switch to it. A spool of another material shows a hint, with **Use** to switch to the best match, and **Keep** to leave it |
 
 A filament that isn't a preset of the slicer slices as the file's own filament. Its price still counts.
 
+Under the lines, each plate has its own [Production cost](#production-cost).
+
+### Production cost
+
+What a plate's estimated cost counts, under the plate's lines and in [Defaults for all plates](#defaults-for-all-plates). It shows to people who can see quotes and costs. Each switch starts as [Quotes settings](Quotes-Settings#printers) and the printer say, and each lifetime from the printer and its accessories. Nothing changes until you change it.
+
+| Line | What it means |
+|---|---|
+| **Printer wear** | On: the printer's purchase price over **Lifetime** hours counts. **Lifetime** starts at the printer's own lifetime, else **Printer lifetime** of [Printers settings](Printers-Settings#general) |
+| **Accessory wear** | On: each accessory on the plate's printer now has a line with its name and its lifetime hours, starting at its own lifetime, else **Accessory lifetime**. An accessory whose own **Count in costs** is **Off** stays out. With no accessory on the printer: **No accessories on this printer.** |
+| **Maintenance cost** | On: what you logged on the maintenance of the printer and its accessories counts, per hour of runtime |
+| **Energy** | On: the printer's power draw times the print time, at your energy price |
+
+- On a phone, the hours go under their switch.
+- A hint says when a printer or an accessory has no purchase price, or no lifetime, so there is no wear.
+- Changing a plate's printer fills in the new printer's hours, except hours you typed. Hours typed for an accessory that isn't on the new printer are dropped.
+- The options save with the setup, and a [quote](Quotes#print-setup) made from the project brings them along.
+- They change only estimates: the project's production cost and quotes. The cost of prints you recorded stays as the settings say.
+
 ### Defaults for all plates
 
-Shown when a plate is ticked. Set the **Slicer**, **Printer**, **Printer preset** and **Process preset** once, then press **Apply to 4 plates**. Each plate can still be changed after.
+Shown when a plate is ticked. Set the **Slicer**, **Printer**, **Printer preset**, **Process preset**, **Spool selection** and [Production cost](#production-cost) once, then press **Apply to 4 plates**. The production cost starts from the printer picked here. **Apply** puts the same printer, presets and production cost on every ticked plate. Each plate can still be changed after, for example plate 2 on another printer with its own hours.
+
+**Spool selection** says what **Apply** does with the spool of every slot on every ticked plate:
+
+| Choice | What it does |
+|---|---|
+| **Keep as they are** | The default. The spools stay as they are |
+| **Exact color and material** | Each slot gets a spool of exactly the slot's color and of its filament profile |
+| **Approximate color, exact material** | Each slot gets the spool of its filament profile whose color is closest to the slot's color |
+| **Approximate color and material** | Each slot gets the closest spool there is: of its filament profile first, else of its material (for example any PLA), else any; among those, the closest color |
+| **Specific spool** | Every slot gets the spool picked in the list below |
+| **Clear spools** | Every slot is left with **No spool** |
+
+A slot's filament profile is the **Preset** picked for it, else the file's own, so **PLA Matte** and **PLA Basic** are different. A spool is of that profile when its brand and name are the profile's (a spool with no name counts as its material alone), or when the profile is the [Filament preset](Filament#fields) kept on the spool. A **Generic** profile also takes spools with no brand. Of two spools equally close, the one in use comes before a new one. With the three match choices, a slot with no spool to match is left empty, and a line says how many, for example **2 slots have no spool to match and were left empty.**
+
+Only spools you can print from take part: in use or new, not empty or archived. The match doesn't look at how many grams are left. A spool sets the price, never the filament preset: the hints under a slot show as when you pick it by hand.
 
 ### Slice
 
@@ -346,7 +391,7 @@ Shown when a plate is ticked. Set the **Slicer**, **Printer**, **Printer preset*
 | **No default process preset for “Name”.** | Pick a process preset for the plate, or set one on the printer |
 | **The slicer failed:** and a reason | Read the reason. The server log has more |
 
-If you leave the page without pressing **Save**, a changed setup is not saved. **Save** saves the setup together with the other fields.
+If you leave the page without pressing **Save**, it asks **Leave without saving?** first, and a changed setup is not saved. **Save** saves the setup together with the other fields.
 
 ## Common tasks
 
@@ -383,9 +428,9 @@ If you leave the page without pressing **Save**, a changed setup is not saved. *
 ### See what a print costs before you print
 
 1. On the edit page, open **Print setup**, and tick the plates one print takes.
-2. Pick the printer, and the spool for each filament slot.
+2. Open each plate, and pick the printer and the spool for each filament slot. To fill every slot at once, use **Spool selection** under [Defaults for all plates](#defaults-for-all-plates).
 3. Press **Slice**.
-4. Go back to the project. **Production cost of one print** has the time, the material and the cost.
+4. Go back to the project. **Production cost of one print** has the time, the material and the cost. When a plate's [Production cost](#production-cost) leaves an item out, a line says so, for example **Left out on some plates: energy.**
 
 ### Move a project's files to another folder
 

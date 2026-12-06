@@ -63,7 +63,7 @@ The page then says **Signed in. The printers are synced now.** Other settings on
 | **Spools** | The filament manager's spools, each with brand, material, name (`PLA Basic`), colour and colour name. No filament preset is made for them | **Filament → Settings → Sources**. Manual |
 | User presets | The machine, process and filament presets you saved in Bambu Studio, read from your account and never written back | **Catalog → Catalog settings → Sources**. Manual |
 
-The lines are explained once, on [Sources and sync](Sources-and-Sync). To sync one now, use **Sync now** in the **⋯** menu of the account's line. **Review and import** opens the review screen with what the account offers. Each sync reports its result as an alert: new and updated rows, rows waiting for review, or an error.
+The lines are explained once, on [Sources and sync](Sources-and-Sync). To sync one now, use **Sync now** in the **⋯** menu of the account's line. **Review and import** opens the review screen with what the account offers. Each sync reports its result as an alert: new and updated rows, rows waiting for review, or an error. A row Bambu Cloud lists that you don't want, such as a spool you can't delete there, is set to **Skip** in **Review and import**. It is remembered, so it stops waiting and is never imported by a sync.
 
 ### Print history and spools
 
@@ -72,6 +72,8 @@ Each slot of a print is matched to a spool by material and colour. A match count
 A print is linked to a project by its title when one matches.
 
 **With Bambu LAN too.** A print the [Bambu LAN](Bambu-LAN) source already recorded isn't imported again. When that print has slots without grams, because the printer's file couldn't be read, the sync fills them with the cloud's weight for the same AMS slot, shown as **from the cloud**. It never replaces grams that came from the printer, the job file or the project plate, nor grams you typed. A filled slot is matched to a spool again, also one that was **Not tracked**. To fill older prints, run a sync with a date range that covers them.
+
+**Correct a Bambu LAN print from the cloud.** A print recorded by Bambu LAN has the cloud's version of it too, and the two can disagree: the grams, the spool, the duration, the result or the title. **Review and import a period…** lists that print as a row on the print you have, set to **Skip**, with the cloud's values where they differ. Choose **Update** to take them: the cloud's grams show as **from the cloud**. The start time and the plate are not compared. Nothing changes until you choose **Update**, and a sync never applies these rows.
 
 ### User presets
 

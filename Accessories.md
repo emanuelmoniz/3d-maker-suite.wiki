@@ -66,8 +66,10 @@ Press a column header to sort. Most columns have a filter too. **State** is filt
 | **Warranty ends** | The date the warranty ends. Like a printer's, it raises a **Warranty ending** alert 30 days before (see [Alerts](Alerts)); the alert names the printer the accessory is on, and opens the accessory | No | `2028-03-14` |
 | **Warranty notes** | Where the receipt is, who to call | No | `Shop receipt in the drawer` |
 | **Tags** | Your own labels | No | `spare` |
+| **Printer** | Only when you add one. The printer it goes on, or **Not installed**. Later moves are in its [install history](#install-history) | No | `01-A1` |
+| **Installed on** | Only when you add one and pick a printer. The day it went on. It starts as today | Yes, with a printer | `2026-12-02` |
 
-The **Costs** group has three fields. Each one starts as **Default (…)**, which uses the value in [Quotes settings](Quotes-Settings). Pick another value to change it for this accessory only.
+The **Costs** group has three fields. Each one starts as **Default (…)**, which uses the value in [Quotes settings](Quotes-Settings), or in [Printers settings](Printers-Settings#accessories) for the lifetime. Pick another value to change it for this accessory only.
 
 | Field | What it means |
 |---|---|
@@ -83,6 +85,10 @@ If the number is taken, the form says **Another accessory already has this numbe
 
 Press an accessory's name to open its page. The title has its type and an **Archived** label if it is archived. The buttons at the top right are **Correct usage**, **Edit**, **Archive** (or **Restore**) and **Delete**, and need **Manage**. See [Archive and delete](Archive-and-Delete).
 
+### Live status
+
+Shown first while the accessory is on a printer that reports what it is doing, for example a [Bambu LAN](Bambu-LAN) printer. It is the same card as on the printer's page: the printer on the left, which opens its page, and its spool units on the right. See [Live status](Printers#live-status).
+
 ### Details
 
 The top card has the photo and the facts. It shows a **State** label and these rows:
@@ -91,6 +97,7 @@ The top card has the photo and the facts. It shows a **State** label and these r
 |---|---|
 | **On printer** | The printer it is on now, which opens that printer, or **Not installed** |
 | **Serial number** | Its serial number |
+| **Firmware** | Shown only while a printer reports this part by its serial number, for example an AMS on a [Bambu LAN](Bambu-LAN) printer |
 | **Prints** | The prints of the printers it was on, while it was on them, plus corrections |
 | **Print time** | The same for print time |
 | **Typical power** | Its power in watts |
@@ -158,8 +165,21 @@ The accessory stays in its history with that date. Prints the printer makes afte
 
 ### Move an accessory to another printer
 
-1. Take it off the first printer.
-2. Put it on the second one, with **Installed on** set to the day you moved it.
+1. On the accessory's page, press **Put on a printer**.
+2. Choose the new **Printer** and set **Installed on** to the day you moved it. The dialog says **It comes off … on the install day.**
+3. Leave **Removed on** empty and press **Add**. Its period on the first printer ends that day.
+
+## Accessories the printer reports
+
+Some printers report their parts with a serial number. A [Bambu LAN](Bambu-LAN) printer reports its AMS each time it connects. A part whose serial number isn't an accessory on that printer raises one **Accessory found on a printer** alert (see [Alerts](Alerts)). Nothing is created or installed until you press a button.
+
+| What the alert says | Button | What it does |
+|---|---|---|
+| **New accessory found: AMS Lite (serial …) on 01-A1** | **Add** | Opens [the add form](#add-or-edit-an-accessory) with **Name**, **Type**, **Serial number**, **Printer** and **Installed on** (today) filled in. Change what you want, then **Save** |
+| **… is on 01-A1, not on 02-P1S** | **Move** | Opens the accessory's page with the install dialog on the printer that reported it. Saving moves it |
+| **… is on 01-A1 but not installed there** | **Install** | The same, for an accessory that is on no printer |
+
+The alert closes by itself once the accessory is on that printer. **Dismiss** means it is never asked about again for that serial number. An archived accessory with that serial number is not suggested again; restore it to install it.
 
 ### Put an accessory out of use
 
@@ -169,7 +189,8 @@ The accessory stays in its history with that date. Prints the printer makes afte
 
 ## Related settings
 
-- [Quotes settings](Quotes-Settings) has the default lifetime, **Count in costs** and **Include maintenance in costs** for accessories.
+- [Quotes settings](Quotes-Settings) has the default **Count in costs** and **Include maintenance in costs** for accessories.
+- [Printers settings](Printers-Settings#accessories) has the default accessory lifetime.
 - The states are in [Printers settings](Printers-Settings#printers).
 - Maintenance tasks for accessories are on [Maintenance](Maintenance).
 

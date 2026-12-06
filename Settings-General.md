@@ -1,10 +1,10 @@
 # Settings
 
-The page for how the app looks and behaves for you, and for the server it runs on: language, units, theme, branding, network address, backups and updates.
+The page for how the app looks and behaves for you, and for the server it runs on: language, units, theme, app and company branding, network address, backups and updates.
 
 ![The Settings page](images/wiki-settings.png)
 
-Open **Settings** at the bottom of the menu. The page opens on its **General** tab, which holds the cards below. The other tabs (**Hub management**, **Integrations**, **Users**, **Roles**, **Data** and **Logs**) have their own pages, and each shows only if you have its right. At the top, the title shows **Server up time**, counting from when the app last started.
+Open **Settings** at the bottom of the menu. The page opens on its **General** tab, which holds the cards below. The other tabs (**Hub management**, **Integrations**, **Users**, **Roles**, **Accounting**, **Data** and **Logs**) have their own pages, and each shows only if you have its right. At the top, the title shows **Server up time**, counting from when the app last started.
 
 ## Who can use it
 
@@ -14,16 +14,28 @@ Everyone can open **Settings**. Which cards you see depends on your rights:
 |---|---|
 | **General** (language, units, date and time format), **Appearance**, **Data directory** | Nothing. These are yours |
 | **Tags**, **Start at login**, **Network**, **This server**, **About & updates**, **Restart server**, **Stop server** | **Server and updates** |
-| **User accounts** | The Admin role |
+| **User accounts**, **Accounting** | The Admin role |
 | **Hub** | **Manage the hub** |
-| **Branding** | **Branding** |
+| **App branding**, **Company branding** | **Branding** |
 | **Backup & export** | **Backups**. Only the Admin role restores a backup |
 
 With user accounts on, **Language**, **Units**, **Date format**, **Time format**, **Theme** and **Accent colour** belong to you alone. Everything else on the page is shared by everyone who uses this server. Without accounts, there is one set of settings and whoever opens the app has every right.
 
 ## Before you start
 
-Nothing. Changes save as you make them: a list saves when you pick, a text box when you click out of it. If one doesn't save, the page says **Couldn't save your last change.**
+Nothing. Your changes wait for **Save**, see [Save your changes](#save-your-changes).
+
+## Save your changes
+
+Every settings page and form in the app works the same way: change what you need, then press **Save** in the bar at the bottom of the page.
+
+- The bar says **No changes**, or **Unsaved changes** while something waits. Then it stays in view at the bottom of the screen, also on a phone.
+- **Save** sends every change on the page at once, and the bar says **Saved**. A field that is empty or out of range stops the save and says what it needs.
+- If a part can't be saved, it says so in its card and stays unsaved. The rest is saved. On this page the message is **Couldn't save your changes.**
+- Leaving the page with unsaved changes asks **Leave without saving?** **Leave** drops them, **Cancel** stays on the page. Closing the tab asks too.
+- A form for one item (a printer, a spool, a project) also has **Cancel**, which drops your changes and goes back without asking.
+
+Some controls still act at once, because they are actions, not settings: switches in the rows of a table, the theme and the accent, uploading or removing an image, and buttons such as **Back up now**, **Restart server** or **Test**.
 
 ## General
 
@@ -36,6 +48,7 @@ Nothing. Changes save as you make them: a list saves when you pick, a text box w
 | **Tags** | Turns tags on or off everywhere. Off hides them but keeps them. Turning it back on restores them | On |
 | **User accounts** | Turns sign-in on or off, see [User accounts](#user-accounts) | On |
 | **Hub** | Lets other computers join this server, see [Hub](#hub) | Off |
+| **Accounting** | Shows or hides quotes, orders and clients, see [Accounting](#accounting) | On |
 | **Start at login** | Starts the app when you sign in to this computer. Shown only when your install can do it: the installed app and `pnpm start`. It is hidden in Docker and in `pnpm dev` | On |
 | **Data directory** | The folder that holds your database, photos and backups. Read only | `C:\Users\you\AppData\Roaming\3d-maker-suite` |
 
@@ -43,8 +56,8 @@ Nothing. Changes save as you make them: a list saves when you pick, a text box w
 
 **User accounts** is a switch for the Admin role. It reads **Off: nobody signs in and the app works for a single user, as before accounts existed. Users and roles are kept, and turning this back on restores them; then everyone signs in again.**
 
-- Turning it **off** asks **Turn off user accounts?** Nobody needs to sign in any more, and everyone who reaches the app has full access. If this server has no `APP_PASSWORD`, the dialog adds that only this computer will reach the app. Confirm with **Turn off**, and the page reloads.
-- Turning it **on** sends everyone to the sign-in page. If no account exists yet, you create the admin first, see [Sign in](Sign-In#create-the-admin-account).
+- Turned **off**, **Save** asks **Turn off user accounts?** Nobody needs to sign in any more, and everyone who reaches the app has full access. If this server has no `APP_PASSWORD`, the dialog adds that only this computer will reach the app. Confirm with **Turn off**, and the page reloads. **Cancel** saves nothing else either.
+- Turned **on**, **Save** sends everyone to the sign-in page. If no account exists yet, you create the admin first, see [Sign in](Sign-In#create-the-admin-account).
 - It stays on while the hub is on. The line **Turn the hub off first: it needs user accounts.** says so.
 - It only shows once you are signed in, or while it is off.
 
@@ -53,6 +66,19 @@ Nothing. Changes save as you make them: a list saves when you pick, a text box w
 The **Hub** switch lets workstations, a NAS or a file server join this server with a small connector app, so project folders on those devices show up here. Off, nothing changes. The link **Latest release on GitHub** opens the connector download.
 
 The switch needs user accounts, because each device acts as a user. Without them it stays off and the page says **The hub needs user accounts**. It tells you to add an admin account first, or to turn on user accounts. See [Hub setup](Hub-Setup).
+
+### Accounting
+
+The **Accounting** switch is for the Admin role and is on by default. It reads **Quotes, orders and clients. Off hides them and keeps their data.**
+
+Turned off:
+
+- The menu loses its **Accounting** group (**Quotes**, **Orders** and **Clients**), and Settings loses its [Accounting tab](Accounting-Settings).
+- An address of those pages opens the dashboard and says **Accounting is off. An admin can turn it on in Settings.**
+- A project's page loses its **Saved quotes** and **Orders** sections, and a print loses its **Order**. A print that is in an order stays in it.
+- The link **Cost settings: currency, energy and wear** appears under the switch, for people who may change them. The currency, the energy price and the wear count in every print's cost, so [Quotes settings](Quotes-Settings) stays open.
+
+Nothing is deleted. Turn it on again and everything is back.
 
 ## Appearance
 
@@ -63,7 +89,7 @@ The switch needs user accounts, because each device acts as a user. Without them
 
 The theme and the accent are remembered in your browser, and saved to your account when you have one.
 
-## Branding
+## App branding
 
 For people with the **Branding** right. The card says **Applies to everyone who uses this server.**
 
@@ -75,6 +101,26 @@ For people with the **Branding** right. The card says **Applies to everyone who 
 | **Favicon** | The small icon in the browser tab. Same two buttons | No | A PNG |
 
 An image must be a PNG, JPEG or WebP of up to 5 MB. Otherwise the card says **Couldn't update the image. Use a PNG, JPEG or WebP up to 5 MB.** The sign-in page uses the same name and logo, so people see them before they sign in.
+
+## Company branding
+
+For people with the **Branding** right. Your company's details, shown at the top of every [quote document](Quotes#the-quote-document) and kept for emails. Every field is optional, and anyone who is signed in can read them.
+
+| Field | What it means | Required | Example |
+|---|---|---|---|
+| **Company name** | Up to 120 characters | No | `Sam's Prints Lda` |
+| **Address line 1** | Street and number, up to 200 characters | No | `Rua das Flores 1` |
+| **Address line 2** | The rest of the address, up to 200 characters | No | `2nd floor` |
+| **Postal code** | Up to 20 characters | No | `4000-000` |
+| **City** | Up to 100 characters | No | `Porto` |
+| **Country** | Up to 100 characters | No | `Portugal` |
+| **Email** | The company's email | No | `hello@example.com` |
+| **Phone** | The company's phone number | No | `+351 220 000 000` |
+| **Website** | The company's website | No | `www.example.com` |
+| **NIF** | The tax number | No | `500000000` |
+| **Company logo** | Separate from the app's logo. **Upload image** picks a file, **Remove image** takes it away | No | An SVG |
+
+The company logo must be a PNG, SVG or JPEG of up to 5 MB. On the quote document it fits a box at the top left; an SVG is drawn sharp at any size, but pictures linked from inside it are left out (pictures embedded in it are kept). Otherwise the card says **Couldn't update the image. Use a PNG, SVG or JPEG up to 5 MB.** The details and the logo are part of [backups](Backups-and-Restore).
 
 ## Network
 
@@ -98,18 +144,18 @@ Pick one of three choices:
 | Choice | What it does |
 |---|---|
 | **Automatic** | Links use the host and port above, or this computer's first network address. Virtual adapters (WSL, Hyper-V, Docker, VPN) come last, so it is the real network's address |
-| **Internal IP** | An address of this computer on your network, for links opened from home or the office. Pick it from the list (virtual adapters are at the end), or type it in Docker. Picking this choice saves the first address in the list at once |
-| **Domain or other address** | Any other address that reaches the app: a domain, an external IP, a reverse proxy or another port. Start it with `http://` or `https://`. It is saved when you leave the box |
+| **Internal IP** | An address of this computer on your network, for links opened from home or the office. Pick it from the list (virtual adapters are at the end), or type it in Docker. Picking this choice takes the first address in the list |
+| **Domain or other address** | Any other address that reaches the app: a domain, an external IP, a reverse proxy or another port. Start it with `http://` or `https://` |
 
-A typed address has the button **Use this address**, which fills in the address you are using right now. An address that doesn't start with `http://` or `https://` shows **Enter an address that starts with http:// or https://.**
+A typed address has the button **Use this address**, which fills in the address you are using right now. An address that doesn't start with `http://` or `https://` shows **Enter an address that starts with http:// or https://.**, and **Save** waits until it does.
 
-The line under the choices says what an alert links to, for example **Alerts link to {address}. Applies at once, no restart.** With **Automatic** and no address found, it says **Alerts carry no link.** If the `APP_PUBLIC_URL` variable is set, the choices are locked and the line says **Set by the APP_PUBLIC_URL environment variable**.
+The line under the choices says what an alert links to with what is saved, for example **Alerts link to {address}. Applies at once, no restart.** With **Automatic** and no address found, it says **Alerts carry no link.** If the `APP_PUBLIC_URL` variable is set, the choices are locked and the line says **Set by the APP_PUBLIC_URL environment variable**.
 
 The Public address is saved in the database, so a backup carries it to a new machine. **Host** and **Port** stay with this machine and a restore leaves them as they are.
 
 With the hub on, paired connectors are told a new Public address, and switch to it once the hub answers there. Without a Public address, a new **Port** is told the same way, with each connector's own address. A line under the choices says so. See [When the address changes](Hub-Setup#when-the-address-changes).
 
-**Test** asks the server to open the address, and **Open address** opens it in a new tab. The test says one of:
+**Test** asks the server to open the saved address, and **Open address** opens it in a new tab. The test says one of:
 
 | Result | What to do |
 |---|---|
@@ -178,16 +224,22 @@ For people with **Server and updates**. It shows **Version {x}**, the update cha
 1. Open **Settings**.
 2. In **General**, pick **Date format** and **Time format**.
 3. Pick **Imperial (oz, in)** in **Units** if you want it.
+4. Press **Save**.
 
 ### Use your own name and logo
 
-1. In **Branding**, type an **App name**.
-2. Press **Upload image** under **Logo**, and choose a PNG, JPEG or WebP of up to 5 MB.
+1. In **App branding**, type an **App name** and press **Save**.
+2. Press **Upload image** under **Logo**, and choose a PNG, JPEG or WebP of up to 5 MB. An image is stored as soon as you pick it.
 3. Do the same under **Favicon** for the browser tab.
+
+### Add your company's details
+
+1. In **Company branding**, fill in the fields, then press **Save**.
+2. Press **Upload image** under **Company logo**, and choose a PNG, SVG or JPEG of up to 5 MB. It is stored as soon as you pick it.
 
 ### Reach the app from another device
 
-1. In **Network**, set **Host** to `0.0.0.0` and press outside the box.
+1. In **Network**, set **Host** to `0.0.0.0` and press **Save**.
 2. Press **Restart server**.
 3. Read the addresses under **This server** and open one from the other device.
 4. Turn on **User accounts** so people sign in. See [Use from another device](Use-From-Another-Device).
@@ -195,7 +247,7 @@ For people with **Server and updates**. It shows **Version {x}**, the update cha
 ### Make alert links open the right address
 
 1. In **Network**, under **Public address**, pick **Internal IP** or **Domain or other address**.
-2. Pick or type the address, then press **Test**.
+2. Pick or type the address, press **Save**, then press **Test**.
 3. Press **Open address** to check it from your device.
 
 ## Related settings
@@ -215,13 +267,15 @@ For people with **Server and updates**. It shows **Version {x}**, the update cha
 
 | What you see | What to do |
 |---|---|
-| **Couldn't save your last change.** | Check the connection to the server, then try again |
+| **Couldn't save your changes.** | Check the connection to the server, then press **Save** again |
+| **Leave without saving?** | Something on the page isn't saved. **Cancel**, then **Save**, or **Leave** to drop it |
 | A card is missing | Your role lacks the right for it, see [Who can use it](#who-can-use-it) |
 | **Start at login** is missing | Your install can't do it, for example Docker or `pnpm dev` |
 | **Restart required** | Press **Restart server** |
 | The **Network** change has no effect | A flag or an environment variable overrides it. **In use** shows which |
 | **Turn the hub off first: it needs user accounts.** | Turn off **Hub**, then **User accounts** |
 | **Couldn't update the image. Use a PNG, JPEG or WebP up to 5 MB.** | Use a smaller image in one of those formats |
+| **Couldn't update the image. Use a PNG, SVG or JPEG up to 5 MB.** | The company logo takes no WebP. Use a smaller image in one of those formats |
 | **Could not reach GitHub to check for updates.** | Check the server's internet connection |
 
 ## Related pages

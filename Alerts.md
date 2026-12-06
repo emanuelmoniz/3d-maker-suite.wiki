@@ -29,7 +29,8 @@ Nothing. Alerts are raised by the app itself. The menu item shows a count of the
 | **Warranty ending** | A printer's or an accessory's warranty ends within 30 days (one alert each; an archived one raises none) | **Printers** read |
 | **Printer offline** | A printer stops answering during a print for over 2 minutes | **Printers** read |
 | **Printer unreachable** | The connector of a printer went offline during a print | **Printers** read |
-| **Print finished**, **Print failed** | One alert per print. A cancelled print raises none, and neither does imported history | **Prints** read |
+| **Accessory found on a printer** | A printer reports a part with a serial number, such as an AMS, that isn't an accessory on that printer yet. One alert per serial number. It says **New accessory found**, or that the accessory is on another printer or not installed. See [Accessories](Accessories#accessories-the-printer-reports) | **Printers** read |
+| **Print finished**, **Print failed**, **Print cancelled**, **Print ended unseen** | One alert per print a printer source tracks as it ends: a success, an error, a warning, and a warning for a print with an [unknown outcome](Prints#a-print-with-an-unknown-outcome). Imported history raises none. Each can be [switched off per printer source](Sources-and-Sync#alerts-for-a-printers-prints) | **Prints** read |
 | **Filament to review** | Filament slots wait for a spool. One alert with the count | **Prints** write |
 | **Sync needs review** | A sync left rows for you to check | **Review imports** |
 | **Sync finished**, **Sync failed** | A sync ended | **Run syncs** |
@@ -43,7 +44,7 @@ Nothing. Alerts are raised by the app itself. The menu item shows a count of the
 
 Most are **In app** by default. **Spool without price** and **Spool without open date** are **Off** by default. **Admin** gets every kind as **Notify**.
 
-A **condition** alert (a spool, maintenance, a warranty, printer offline, sync needs review, filament to review, connector outdated, deletes held) closes by itself for everyone when the cause is fixed. An **event** alert (a failed sync, a finished print) stays until each person dismisses it.
+A **condition** alert (a spool, maintenance, a warranty, printer offline, sync needs review, filament to review, connector outdated, deletes held) closes by itself for everyone when the cause is fixed. An **event** alert (a failed sync, a finished print) stays until each person dismisses it. **Accessory found on a printer** closes by itself once an accessory with that serial number is on that printer. Until then it stays until you dismiss it, and a dismissed one is never raised again for that serial number.
 
 ## Alerts list
 
@@ -96,6 +97,7 @@ Each alert offers the button that gets you to the fix, shown when you may use it
 | Print setup changed, Auto slice failed | **Open print setup** |
 | Sync conflict | **Open project** |
 | Filament to review | **Review filament** |
+| Accessory found on a printer | **Add** (needs **Printers** manage) for a new one, **Move** or **Install** (needs **Printers** write) for one you have |
 | Update available | **Open updates** |
 | Slicer update, Slicer not installed again | **Open integration** |
 | Connector outdated, sync paused | **Open Hub management** |
@@ -145,19 +147,21 @@ Click a heading to sort and use its filter to narrow the rows. Open a title to s
 
 ### Get alerts on your phone
 
-1. Set up a server for email or ntfy in [Alerts settings](Alerts-Settings) (an admin does this once).
+1. Set up the mail server in [Emails](Emails) or an ntfy server in [Alerts settings](Alerts-Settings) (an admin does this once).
 2. Open [My account](My-Account#my-delivery), and in **My delivery** add your address or ntfy topic.
 3. Set the kinds you want to **Notify**.
 
 ## Related settings
 
-- [Alerts settings](Alerts-Settings): when low spools and maintenance alerts start, and the email and ntfy servers.
+- [Alerts settings](Alerts-Settings): when low spools and maintenance alerts start, and the ntfy server.
+- [Emails](Emails): the mail server, and what an alert email says.
 - **Roles** in **Settings**: which kinds each role gets.
 - [My account](My-Account): your own choices and where your alerts are sent.
 
 ## Limits and tips
 
-- An alert is shown once per person and channel. A destination that fails is tried again later, and a failing one waits 15 minutes so it doesn't slow the others.
+- Email and ntfy get only new alerts: turning them on, adding a topic, switching a server on or setting a kind to **Notify** doesn't send the ones already open.
+- An alert is sent once per person and channel. A destination that fails is tried again later, and a failing one waits 15 minutes so it doesn't slow the others.
 - A disabled user, or one with a disabled role, gets nothing.
 - Without user accounts the page works for one person, and the global email and ntfy settings apply.
 

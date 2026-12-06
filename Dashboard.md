@@ -22,13 +22,13 @@ Each widget shows live data and, when it makes sense, a **View all** link to the
 
 | Widget | What it shows | Settings |
 |---|---|---|
-| **Live status** | One card per printer that reports what it is doing: state, progress, time left, temperatures and filament. Takes the full width. See [Printer details](Printers#live-status) | None |
+| **Live status** | One card per printer that reports what it is doing: state, progress, time left, temperatures, filament and what a spool unit (an AMS) measures inside. Takes the full width. See [Printer details](Printers#live-status) | None |
 | **Stat** | One number, such as the count of prints. Its small text says the period | **Metric**, **Period** |
 | **Chart over time** | Bars per day for the period. Takes the full width | **Metric**, **Period** |
 | **Printers** | Each printer with its state (**Working**, **Maintenance**, **Out of order**, **Retired**, or your own). The name opens the printer | None |
 | **Maintenance due** | Tasks that are coming up or overdue, with the printer or accessory. **View all** opens the Maintenance tab | **Rows shown** |
 | **Low spools** | Spools at or below the low-spool level, lowest first. **View all** opens Filament | **Rows shown** |
-| **Recent prints** | The latest prints with date and outcome (**Success**, **Failed**, **Cancelled**). **View all** opens Prints | **Rows shown** |
+| **Recent prints** | The latest prints with date and outcome (**Success**, **Failed**, **Cancelled**, **Unknown**). **View all** opens Prints | **Rows shown** |
 
 Choices in the settings:
 
@@ -51,9 +51,9 @@ When a widget has nothing to show, it says so in plain words, for example **No p
    - **Widget settings** (the gear) opens the settings of that widget. It is there only for widgets that have settings.
    - **Remove widget** takes the card off the page.
 3. To add one, choose it in **Widget to add**, then press **Add widget**. It goes at the end. You can add the same kind several times, for example one **Stat** for prints and another for cost.
-4. Press **Done**.
+4. Press **Save** to keep the new layout, or **Cancel** to drop the changes.
 
-Every change is saved at once. There is no save button.
+Nothing is stored until **Save**. Leaving the page with changes asks **Leave without saving?** first.
 
 **Reset layout** puts back the first layout.
 
@@ -66,17 +66,17 @@ The first layout is: **Live status**, four **Stat** cards (**Prints**, **Success
 1. Press **Customize**.
 2. Choose **Stat** in **Widget to add** and press **Add widget**.
 3. Open its **Widget settings**. Set **Metric** to **Total cost** and **Period** to **This month**.
-4. Press **Done**.
+4. Press **Save**.
 
 ### Hide the live printers
 
 1. Press **Customize**.
 2. On **Live status**, press **Remove widget**.
-3. Press **Done**. **Add widget** brings it back.
+3. Press **Save**. **Add widget** brings it back.
 
 ### Start over
 
-Press **Customize**, then **Reset layout**, then **Done**.
+Press **Customize**, then **Reset layout**, then **Save**.
 
 ## Related settings
 

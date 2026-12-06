@@ -47,6 +47,7 @@
 - [Orders](Orders)
 - [Orders settings](Orders-Settings)
 - [Clients](Clients)
+- [Accounting settings](Accounting-Settings)
 
 ### Insights
 
@@ -61,6 +62,7 @@
 - [Sign in](Sign-In)
 - [Users](Users)
 - [Roles](Roles)
+- [Emails](Emails)
 - [Import and export](Import-and-Export)
 - [Logs](Logs)
 - [Hub management](Hub-Management)

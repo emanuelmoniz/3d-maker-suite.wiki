@@ -61,10 +61,25 @@ Each line of a **Sources** tab is one data type from one source. Its **When** co
 
 Turning a line's switch off and on again brings back its usual setting.
 
+### Alerts for a printer's prints
+
+A printer source that follows its printer live ([Bambu LAN](Bambu-LAN), [Moonraker](Moonraker), [OctoPrint](OctoPrint), [PrusaLink](PrusaLink)) raises an alert as each print ends. **Edit** its line in **Prints → Settings → Sources** and tick what you want under **Alerts**. All are on to start with.
+
+| A print that ends | The alert | On a line with no schedule | On a line that also syncs a history (Moonraker) |
+|---|---|---|---|
+| Finished | **Print finished**, a success | **Finished** | **Success** |
+| Failed | **Print failed**, an error | **Failed** | **Error** |
+| Cancelled | **Print cancelled**, a warning | **Cancelled or unknown** | **Review** |
+| Gone before the app saw how it ended | **Print ended unseen**, a warning | **Cancelled or unknown** | **Review** |
+
+On a line that also syncs a history, the same boxes cover its syncs: a sync that imported something (**Success**), a failed sync (**Error**) and rows left for review (**Review**). A box you cleared there before also covers its prints.
+
+The boxes decide what is raised, for everyone. Which of the raised alerts a person gets is set on [Roles](Roles) and [My account](My-Account#my-alerts).
+
 ### Sync now, and the Sync button
 
 - **Sync now** is in the **⋯** menu of a line. It runs that line right now, whatever its schedule.
-- **Sync** sits next to **Add** on the Printers, Filament, Prints and Catalog pages. One click runs that page's data type now, in every source where it is on **Auto** and where your role may sync. Sources set to **Manual** or **Off** are left out. A page with no such source has no button.
+- **Sync** sits next to **Add** on the Printers, Filament, Prints and Catalog pages. One click runs that page's data type now, in every source where it is on **Auto** and where your role may sync. Sources set to **Manual** or **Off** are left out. A page with no such source has no button. On **Filament**, **Sync** also [reads the printers' slots again](Printers#loaded-spools), and is there for that alone too.
 - When all went well, a short line next to the button says **Synced: 12 rows written.** When exactly one source left rows to review, the review page opens. Otherwise a **Sync result** dialog lists each source and data type with what it did: rows written, rows that wait for review with a **Review** link, or why it failed. A source that is already syncing says so: try again in a moment.
 
 ### What to sync
@@ -85,7 +100,9 @@ Some rows need a decision from you, for example a spool that could match two of 
 - The line shows how many rows are waiting, for example **3 to review**.
 - Open **Review and import** in the line's **⋯** menu. Choose **Create**, **Update** or **Skip** for each row, then import.
 - Waiting rows can raise a **Sync needs review** alert.
-- Reviewing is not a sync. The next **Sync now** or automatic run carries on from the last sync, so a row you skipped can still come in later.
+- A print that another source of the same printer already recorded (Bambu Cloud's copy of a print Bambu LAN recorded) is listed on the print you have, set to **Skip**. **Update** corrects it from this source. It never counts as waiting.
+- A **new** row you set to **Skip** is remembered. It shows **You skipped this** in the next review, stops counting as waiting, and no sync creates it. To bring it back, choose **Create** on it in a review. When every new row is on **Skip**, use **Dismiss** to confirm.
+- Reviewing is not a sync. The next **Sync now** or automatic run carries on from the last sync, so a print you left out of a review can still come in later. Only a row you set to **Skip** is remembered.
 
 The app takes a backup before an import saves anything.
 

@@ -21,7 +21,7 @@ Know what the people in the role should do. It is easiest to start from the buil
 | Role | What it can do |
 |---|---|
 | **Viewer** | Reads every module: printers, maintenance, filament, projects, prints, quotes, orders, clients, stats and alerts |
-| **Editor** | Writes every module: spools, prints, projects, quotes, orders, clients and tags, plus maintenance done and accessory installs. Runs syncs and reviews imports where allowed |
+| **Editor** | Writes every module: spools, prints, projects, quotes, orders, clients and tags, plus maintenance done, accessory installs and the spools loaded in printers. Runs syncs and reviews imports where allowed |
 | **Admin** | Everything. It can't be changed, disabled or deleted |
 
 **Editor** and **Viewer** are ordinary roles. Rename them, change their rights, disable them, or delete them once nobody has them. The row shows **Built-in** next to the name of the three starting roles.
@@ -75,6 +75,7 @@ Every page checks its right, also when it's opened by its address or from a book
 | **Stats** | Not used | Not used. **Read** opens [Stats](Stats) |
 | **Catalog** | Deleting and restoring [Preset library](Catalog-Settings#preset-library) presets, and setting what computers send and receive | Adding, editing, archiving and deleting brands, models, materials and presets, and their import settings |
 
+- **Load spools into printers** is an on/off switch under **Printers and accessories**. It lets a person pick, accept or clear the spool in a printer's slot, and read the slots from the printer, see [Printers](Printers#loaded-spools), without **Manage**. It needs **Printers and accessories** at **Read**. Admin and Editor have it, Viewer doesn't. Roles made before version 6.4.0 got it where they had **Printers and accessories** at **Write** or **Manage**.
 - **Printers and accessories** need **Printers** at **Read**. The **Maintenance** tab needs **Maintenance** at **Read**, so a role can have one without the other.
 - With **Catalog** at **Read**, a person sees the brands, models, materials and slicer presets, their sources and the preset library. The printer, spool and print forms read brands, models, materials and presets with **Printers** or **Filament** at **Read** too, and presets are readable with **Projects** at **Read**.
 
@@ -82,7 +83,7 @@ Every page checks its right, also when it's opened by its address or from a book
 
 | Right | What it allows |
 |---|---|
-| **See everyone's projects** | Off: only the projects they own. The hint says **Off: only projects they own.** |
+| **See everyone's projects** | Off: only the projects they own. The hint says **Off: only projects they own.** They can't add a project they don't see to a quote, order or print. One already there, added by someone else, stays |
 | **Edit everyone's projects** | Needs **Projects** at **Write**. Off: only their own, and the others can be downloaded only |
 | **Edit files on other workstations** | Change and upload files in folders shared from someone else's computer |
 
@@ -118,8 +119,9 @@ Admin has all three. Editor and Viewer have none.
 | **Server and updates** | The address, restart and updates |
 | **Backups** | Make, download and delete backups. Only an admin restores one |
 | **Logs** | Read the logs and change what is logged, see [Logs](Logs) |
-| **Branding** | The app name, logo and icon for everyone |
-| **Alert settings** | Thresholds and the email and ntfy channels, see [Alerts settings](Alerts-Settings) |
+| **Branding** | The app name, logo and icon, and the company details and logo, for everyone |
+| **Alert settings** | Thresholds and the ntfy channel, see [Alerts settings](Alerts-Settings) |
+| **Emails** | The mail server (SMTP) and the email templates, see [Emails](Emails). Updating to 6.4.0 gives it to whoever had **Alert settings** |
 | **Users and roles** | Add and edit users and roles, never with more than they have themselves |
 
 ### My alerts
