@@ -37,13 +37,13 @@ The table is called **Saved quotes**:
 
 | Column | What it shows |
 |---|---|
-| **Quote** | The year and number, for example `2026/001`. Opens the quote. Sorts by year, then number, and filters by the text |
+| **Quote** | The year and number, for example `2026/001`. Opens the quote. Sorts by year, then number, and filters by the text. While the quote is valid (today is on or before its **Valid until**), an **Outdated** pill follows the number when a project [changed after the quote was saved](#a-saved-quotes-page) (hint: "Project changed after quote was issued") |
 | **Client** | The client, linked. Sorts and filters by client |
 | **Projects** | Every project of the quote, linked. Sorts by the first, and filters by project |
 | **Created** | The date. Filters by date |
 | **Prints** | How many prints the quote is for |
 | **Total** | What the client pays for all the prints, after discounts and with tax included, in your currency. A quote with tax shows **Net** under it |
-| **Sent** | The date it was last [sent by email](#send-a-quote), empty when never sent. Sorts by that date, and filters by **Sent** or **Not sent** |
+| **Status** | Where the quote stands, as a pill: **Open**, **Sent**, **Accepted**, **Canceled** or **Expired**; see [Quote status](#quote-status). Sorts in that order, and filters by one or more statuses |
 
 The list starts with the newest number first. Click a heading to sort. **Show archived**, archive, restore and delete work as on every list; see [Archive and delete](Archive-and-Delete). A quote can't be deleted while an order uses it. Archive it instead.
 
@@ -99,7 +99,7 @@ With a printer picked, a **Production cost** block under the printer works as a 
 |---|---|---|---|
 | **Labor (hours per print)** | Your time for one print | No | `0.5` |
 | **Labor rate per hour** | Starts at the default of the settings | No | `12.00` |
-| **Failure margin (%)** | Covers failed prints. Added on production cost plus labor | No | `5` |
+| **Failure margin (%)** | Covers failed prints. Added on production cost only, so a quote with nothing produced has none | No | `5` |
 | **Markup on production cost (%)** | Your profit. Added on production cost only | No | `30` |
 
 #### Discount
@@ -108,8 +108,10 @@ Under **Discount**, at the bottom of the **Pricing** card, a discount has two pa
 
 | Part | What the discount comes off |
 |---|---|
-| **Discount on production** | The production cost, the failure margin and the markup, over all the prints |
-| **Discount on labor** | The labor hours times the labor rate, over all the prints |
+| **Discount on production** | The production cost, the failure margin and the markup, over all the prints, and the [added lines](#quote-lines) of kind **Production** |
+| **Discount on labor** | The labor hours times the labor rate, over all the prints, and the added lines of kind **Labor** |
+
+An added line of kind **Other** never gets a discount.
 
 With a part on:
 
@@ -135,12 +137,13 @@ A client can have a [default discount](Clients#default-discount). Picking the cl
 
 ### Taxes
 
-The card shows while **Use taxes** is on in [Accounting settings](Accounting-Settings#taxes), and on a quote saved with a tax. It has two parts, each with its own switch. Both start off.
+The card shows while **Use taxes** is on in [Accounting settings](Accounting-Settings#taxes), and on a quote saved with a tax. It has three parts, each with its own switch. All start off.
 
 | Part | What the tax is charged on |
 |---|---|
-| **Tax on production** | The production cost, the failure margin and the markup, over all the prints |
-| **Tax on labor** | The labor hours times the labor rate, over all the prints |
+| **Tax on production** | The production cost, the failure margin and the markup, over all the prints, and the [added lines](#quote-lines) of kind **Production** |
+| **Tax on labor** | The labor hours times the labor rate, over all the prints, and the added lines of kind **Labor** |
+| **Tax on other** | The added lines of kind **Other** |
 
 With a part on:
 
@@ -181,7 +184,7 @@ The card is called **Price**:
 |---|---|
 | **Production cost** | The total cost above |
 | **Labor** | Hours times the labor rate |
-| **Failure margin** | The failure margin percent of production cost plus labor |
+| **Failure margin** | The failure margin percent of the production cost only |
 | **Markup** | The markup percent of the production cost only |
 | **Price per print** | The four lines added. With one print this is the total |
 | **Total for 3 prints** | The price per print times the number of prints |
@@ -201,12 +204,12 @@ With a tax on, the lines end like this instead:
 |---|---|
 | **Price for 3 prints** | The price per print times the number of prints. Left out with one print. With a discount, the discount lines above show instead |
 | **Net** | The price after discounts, without any tax |
-| **VAT (23%)** | One line per tax. Production and labor with the same tax are added up |
+| **VAT (23%)** | One line per tax. Production, labor and other with the same tax are added up |
 | **Total with tax** | **Net** plus the taxes: what the client pays |
 
 Taxes are worked out on the discounted prices.
 
-A tax added on top is the price times the percent ÷ 100. An included one is the price times the percent ÷ (100 + the percent), taken out of the price: at 23 %, `100.00` holds `18.70` of tax and `81.30` net. The failure margin and the markup count as production.
+A tax added on top is the price times the percent ÷ 100. An included one is the price times the percent ÷ (100 + the percent), taken out of the price: at 23 %, `100.00` holds `18.70` of tax and `81.30` net. The failure margin and the markup count as production. An added line counts as its kind.
 
 Every line is rounded to the smallest coin on its own, so the lines add up to the total you see.
 
@@ -217,9 +220,11 @@ With a typed price or labour in [Quote lines](#quote-lines), the card shows the 
 | Field | What it means | Required | Example |
 |---|---|---|---|
 | **Client** | **No client** or one of your clients. **New client** adds one without leaving the form. A client's [default discount](#a-clients-default-discount) fills in | No | `Ana Pereira` |
+| **Client reference** | The client's own reference for this quote, such as their order number, up to 120 characters. Templates can show it as `{{quote.clientReference}}` in the [document](#the-quote-document) and the [email](Emails#variables) | No | `PO-1042` |
 | **Valid until** | The last day the offer holds, in your date format. A new quote starts at today plus the **Validity (days)** of [Accounting settings](Accounting-Settings#quotes). A quote saved before this field shows that too, and keeps it on its next save | No | `2027-01-02` |
 | **Quote lines** | The quote's lines with their names and prices, prefilled with the calculated values. The last row is labour: its price is the total for the whole quote. Type over any of them, or **Add line** — see [Quote lines](#quote-lines) | No | `Table lamp` `50.00` |
-| **Document template** | The [document template](Accounting-Settings#document-templates) its PDF uses: **Default (…)** or another quote template. Shown when there is more than one | No | `US letter` |
+| **Status** | Only on a saved quote: **Open**, **Sent**, **Accepted**, **Canceled** or **Expired**. Pick one to set it by hand; it also moves by itself, see [Quote status](#quote-status) | No | `Accepted` |
+| **Document template** | The [document template](Documents#document-templates) its PDF uses: **Default (…)** or another quote template. Shown when there is more than one | No | `US letter` |
 | **Notes** | Anything you want to remember. They go on the [quote document](#the-quote-document) | No | `Matte finish` |
 
 A quote has no name. Saving a new one gives it the year and the next number of that year, such as `2026/001`; the numbers start again at `001` each year. The page's title shows it, and it can't be changed.
@@ -228,6 +233,22 @@ A quote has no name. Saving a new one gives it the year and the next number of t
 - On a saved quote the buttons are **Save changes** (**Changes saved.**) and **Save as new**, which keeps the old one and makes a copy with the current values and the next number.
 - **Couldn't save the quote.** means the server refused it. Try again.
 
+### Quote status
+
+Every quote has a status. A new quote is **Open** (or **Expired** when its **Valid until** has already passed). You can change it any time in the **Status** field and save. It also moves by itself:
+
+| What happens | The status becomes |
+|---|---|
+| You [send the quote by email](#send-a-quote) | **Sent**, when it was **Open**. A quote that is **Accepted** or **Canceled** keeps its status |
+| An order is made from the quote, with **Create order**, by picking the quote on an order, or by an [orders import](Import-and-Export) | **Accepted**, unless it is **Canceled**. Removing the order, or the quote from it, leaves the status as it is |
+| **Valid until** passes (checked every hour, and when the app starts) | **Expired**, when it was **Open** or **Sent**. **Accepted** and **Canceled** quotes never expire. A quote without **Valid until** never expires |
+| You change **Valid until** to today or later on an **Expired** quote | What it had earned: **Accepted** when an order uses it, else **Sent** when it was sent, else **Open** |
+| You change **Valid until** to a past day on an **Open** or **Sent** quote | **Expired**, at once |
+
+A status you pick yourself wins over these moves when you save: **Open** on a quote past its date stays **Open**, and the hourly check doesn't change it back. Changing the status alone doesn't make the [quote document](#the-quote-document) out of date.
+
+Quotes made before version 6.5 got a status from what had happened to them: **Accepted** when an order uses them, else **Expired** when **Valid until** had passed, else **Sent** when they were sent, else **Open**.
+
 ### Quote lines
 
 Between **Valid until** and **Notes**, the **Quote lines** block lists the quote's lines: one per project, one **Uploaded files** line when you added files, and any lines you added. Each row has a **name** and a **production price**, prefilled with the project's name and what the line is calculated to cost. The **labour** row below them has the same two fields: its name works like a project's, and its price is the labour total for the whole quote.
@@ -235,24 +256,45 @@ Between **Valid until** and **Notes**, the **Quote lines** block lists the quote
 - A field left as it is (or emptied) keeps the calculated value; a typed one is used instead, on the **Price** card and on the [document](#the-quote-document).
 - A typed price is the line's **final total**: the number of prints does not multiply it, and the line carries no failure margin or markup. The margin and the markup ride on the calculated lines only. The labour price works the same way for the whole quote.
 - **Discounts** still come off the typed prices, and **taxes** follow each target's settings: an included tax leaves the typed price as what the client pays, an added one goes on top.
+- Each added line has a **kind**, picked next to its price. It decides the discount and tax the line takes:
+
+  | Kind | Discount | Tax |
+  |---|---|---|
+  | **Production** (a new line starts here) | **Discount on production** | **Tax on production** |
+  | **Labor** | **Discount on labor** | **Tax on labor** |
+  | **Other** | None: the price is final | **Tax on other** |
+
+  An added line never carries a failure margin or markup, whatever its kind. The [document](#the-quote-document) can show the kind in a **Type** column.
 - A row you typed over shows a **reset** button that puts the calculated value back; on the labour row it clears the typed name too.
 - **Add line** adds a free line with a name and a price and no project or file, after the production lines. Every added line needs a name (**Every added line needs a name.**) until you type one or remove the line; its remove button takes it back.
 - The typed names and prices are saved with the quote, and a quote opened later shows them again. A quote made by [importing a file](Import-and-Export) has none.
 - A print priced by hand has no project rows here: its one production line stays calculated. Its labour and any added lines can still be typed.
+- Quotes saved before version 6.5 priced an added line as production. Updating made those lines **Other**, and gave the quote a **Tax on other** like its tax on production. The quote keeps the price it was saved with until you change its pricing; then the line is priced as **Other**. Change the kind back to **Production** to price it as before.
 
 ### A saved quote's page
 
 The header has **Create order**, and **Archive** and **Delete** with **Write**. **Create order** opens the new order with the quote already picked, its client and its total filled in, and every project of the quote added. See the Orders page.
 
-The list shows the total you saved. Opening a quote works its cost out again from today's prices and rates, so the page can differ from the list. Pressing **Save changes** saves the new numbers.
+Opening a saved quote shows the cost and price it was saved with, the same total as the list. While none of its projects changed, a line above **Production cost of one print** says **Prices as saved on** and the date, with an **Update** button.
+
+When one of the quote's projects changed after the quote was saved, a notice there names it: "Vase changed after this quote was saved." It has two buttons:
+
+- **Update** keeps the plates set on the quote, takes each project's newer slice where the plate is set up the same, and works the price out again with today's prices and rates. Plates added to the project since don't come along. Press **Save changes** to keep the new price.
+- **Keep** hides the notice for this visit and leaves the saved values. The quote stays outdated: the notice comes back the next time you open it, until you update it and save.
+
+A project counts as changed when the project itself changed (its name, number, description, files, or anything else on it), its tags changed, or its plate setup was saved again or sliced again. Spool prices, filament presets, material prices and printer or energy rates aren't checked: use **Update** on the **Prices as saved on** line to take them in. Uploaded files and a print typed in by hand never go out of date.
+
+Changing the labor, margin, markup, discounts, taxes or [quote lines](#quote-lines) prices the saved production cost again. Changing the plates, projects, files or the print typed in by hand works the whole price out again from today's data, as **Update** does. Saving without **Update** keeps a changed project marked.
+
+Saving also keeps, for each line, what the [document](#the-quote-document) can show about it: the project's name, number, description and tags as they are at that moment, and one print's plates, filament (grams, length, materials and colours), print time and production cost by part. A project renamed or changed later changes the document only after you save the quote again. A quote saved before version 6.5 shows its projects as they are now.
 
 ### The quote document
 
 ![A quote document](images/quote-document.png)
 
-Under the save buttons of a saved quote, **Quote document** makes a PDF to hand to the client. It is made from the quote as saved, in your language, date format and currency, and laid out by a [document template](Accounting-Settings#document-templates): its paper (A4 or Letter), title, colour and texts.
+Under the save buttons of a saved quote, **Quote document** makes a PDF to hand to the client. It is made from the quote as saved, in your language, date format and currency, and laid out by a [document template](Documents#document-templates): its paper (A4 or Letter), layout and sections.
 
-The quote uses the default template. When there is more than one quote template, the form has a **Document template** field: **Default (…)**, or one of the others. It is saved with the quote, so picking another one makes the document out of date until you generate it again. A quote whose template was removed uses the default.
+The quote uses the default template. When there is more than one quote template, the form has a **Document template** field: **Default (…)**, or one of the others. It is saved with the quote, so picking another one makes the document out of date until you generate it again. A quote whose template was removed uses the default. **Edit template**, under the field (or in its place when there is one template), opens the template the quote uses in [the template editor](Documents#the-editor), if your role has **Manage** on **Quotes, orders and clients**; leaving a quote with unsaved changes asks first.
 
 - **Generate document** makes it and downloads it. A new quote shows the button once it's saved.
 - **Download document** downloads it again. The line above says when it was made.
@@ -262,17 +304,17 @@ The quote uses the default template. When there is more than one quote template,
 - **Send quote** shows after **Generate again** once the document is up to date: see [Send a quote](#send-a-quote).
 - **Couldn't make the document.** means the server refused it. Try again.
 
-What the built-in template holds (yours can change the title, colour, logo and texts):
+What the built-in template holds (a template can change the paper, layout and colour; one made before version 6.5 also keeps its own title, logo size and texts):
 
 | Part | What it shows |
 |---|---|
-| Company, top left | Your company logo, then under it the template's company block (on the right with the **Branding on the right** layout). The built-in one has, from [Company branding](Settings-General#company-branding): the company name, the address lines, the postal code and city (`1000-001 Lisbon`), the country, the NIF (as **VAT**), then the email, phone and website. Empty fields are left out |
-| Client, right | The template's client block: the client's name and address (the two lines, postal code and city, and country), placed for the right window of a DL envelope (110 mm from the left, 50 mm from the top, 85 × 40 mm), so a folded printout can be posted as it is. With **Branding on the right**, on the left for a US #10 envelope's window. What doesn't fit in the window is cut. With **No client**, the template's **Generic client name** |
+| Company, top left | Your company logo, then under it the template's company block (right of the window with the **US envelope (#10)** layout). The built-in one has, from [Company branding](Settings-General#company-branding): the company name, the address lines, the postal code and city (`1000-001 Lisbon`), the country, the NIF (as **VAT**), then the email, phone and website. Empty fields are left out |
+| Client, right | The template's client block: the client's name and address (the two lines, postal code and city, and country), placed for the right window of a DL envelope (110 mm from the left, 50 mm from the top, 85 × 40 mm), so a folded printout can be posted as it is. With **US envelope (#10)**, on the left for a US #10 envelope's window; with **Blank**, at the top of the page, above the logo. What doesn't fit in the window is cut. With **No client**, the template's **Generic client name** |
 | **Quote** | The template's title, then on one line the **Number** (`2026/001`) on the left, the **Date** it was made in the middle and **Valid until** on the right margin |
-| **Client details** | The client's **VAT number**, **Email** and **Phone** (its mobile), on one line laid out the same way. Not shown with **No client**, or when the template turns it off |
+| **Client details** | The client's **VAT number**, **Email** and **Phone** (its mobile), on one line laid out the same way. Not shown with **No client**, or when a template made before version 6.5 turned it off |
 | Text above the lines | The template's text, if it has one |
-| Lines | One per project, named after it (no project number) or after its [typed name](#quote-lines), then **Uploaded files**, then any [added lines](#quote-lines), then **Labor** — or the labour row's typed name. A print typed in by hand has one **Production** line. The columns are **Description**, **Qty** (the prints, or the labor hours), **Unit price**, **Tax** (the line's percent, with **incl.** when the price holds it) and **Amount** |
-| Totals | With a discount: **Subtotal** (the lines) and one row per discount. With taxes: **Net**, one row per tax, then **Total**. The lines stay at full price |
+| Lines | One per project, named after it as the quote was saved (no project number) or after its [typed name](#quote-lines), then **Uploaded files**, then any [added lines](#quote-lines), then **Labor** — or the labour row's typed name. A print typed in by hand has one **Production** line; a quote with no project, files or typed-in print has none. The built-in template's columns are **Description**, **Qty** (the prints, or the labor hours), **Unit price**, **Tax** (the line's percent, with **incl.** when the price holds it) and **Amount**; a template can [show others](Documents#lines-table) |
+| Totals | With a discount: **Subtotal** (the lines) and one row per discount. With taxes: **Net**, one row per tax, then **Total**. The lines stay at full price. A template can [hide, order and rename](Documents#totals) these rows |
 | **Notes** | The quote's notes, over as many pages as they need |
 | Footer | The template's footer and the page number, on every page |
 
@@ -290,25 +332,30 @@ The PDF is kept with the quote in the data folder (`quote-docs`), so [backups](B
 
 | Field | What it means | Required | Example |
 |---|---|---|---|
-| **To** | One or more addresses. Starts with the client's email, when the client has one | Yes | `ana@example.com` |
-| **Cc**, **Bcc** | More addresses each. Press **Cc/Bcc** to show them. **Bcc** addresses get the email but aren't shown to the others | No | `sales@example.com` |
-| **Template** | A **Quote** [email template](Emails#email-templates): the default first, marked **(default)**. Picking another one fills **Subject** and **Message** again | Yes | `Quote (default)` |
+| **From** | Who the email is from: the sender name and the address of the mail server, such as **Acme Quotes <quotes@acme.example>**. The name comes from the picked template, else from the mail server's **Sender name**. **Change name** lets you type another name for this email | No | `Ana Desk` |
+| **To** | One or more addresses. Starts with the picked template's [**To**](Emails#recipients): the built-in one gives the client's email | Yes | `ana@example.com` |
+| **Cc**, **Bcc** | More addresses each, starting with the template's. When it has none, press **Cc/Bcc** to show them. **Bcc** addresses get the email but aren't shown to the others | No | `sales@example.com` |
+| **Template** | A **Quote** [email template](Emails#email-templates): the default first, marked **(default)**. Picking another one fills **To**, **Cc**, **Bcc**, **Subject** and **Message** again, and puts back that template's sender name | Yes | `Quote (default)` |
 | **Subject** | Filled from the template, with the quote's values. You can change it | Yes | `Quote 2026/001 from Acme` |
-| **Message** | Filled the same way, in Markdown. You can change it here, for this email only | No | `Hello Ana, …` |
+| **Message** | The template's texts with the quote's values in. Each text, and each column, is written here in the same editor as the template's, for this email only. Buttons, the logo and the layout stay the template's: change those in the template | No | `Hello Ana, …` |
 
 - Type an address and press Enter, a comma or a semicolon, or leave the field, and it becomes a chip with a remove button. Pasting several addresses at once adds them all. Backspace in the empty field takes the last one back to edit.
 - An address that isn't valid stays red, with **Not a valid address: …** under the field, and **Send** waits until you fix or remove it. All three fields together take at most 20 addresses.
-- The **Preview** shows the email as it goes out, and the line under it names the PDF: **Attached: 2026-001.pdf**.
+- A template's `{{client.email}}` or `{{company.email}}` is replaced by the address. With no value, such as a client without an email or a quote without a client, it is left out, and the field says **Left out, no value on this quote: `{{client.email}}`**.
+- What you change in **To**, **Cc** or **Bcc** is for this email only. If you then pick another **Template**, your addresses stay and the window asks **You changed To, Cc or Bcc. Replace them with those of {name}?**, with **Use the template's** and **Keep mine**. Untouched, they are replaced without asking.
+- The email goes to exactly the addresses in the window.
+- The **Preview** beside the message shows the email as it goes out, at **Desktop** or **Phone** width, and the line under them names the PDF: **Attached: 2026-001.pdf**. On a narrow screen, switch with **Write** and **Preview**.
 - **Edit template** opens the template in [Settings → Emails](Emails#the-editor). It shows for whoever has that right. A change there is used from the next time you open the window.
-- **Send** sends one email to everyone, with the PDF attached, through the mail server of [Emails](Emails#email-smtp), from its **From address**.
+- **Send** sends one email to everyone, with the PDF attached, through the mail server of [Emails](Emails#email-smtp), from its **From address**, and with the name shown in **From**. The address is always the mail server's; only the name changes.
+- A name changed in **From** is for that email only: the template keeps its own. Empty sends from the address alone. Up to 100 characters on one line, with no variable other than `{{company.name}}`; if it doesn't fit, the window says so and **Send** waits.
 - With no mail server set up, the window says **Email isn't set up, so the quote can't be sent.**, with a link to set it up, and **Send** is greyed out.
 - When the mail server refuses the email, the window says **The email wasn't sent:** and its reason. Nothing is recorded, so you can fix it and press **Send** again.
 
-Once sent, the quote's page says **Sent on** the date and time **to** the addresses of **To**. A quote sent more than once also has a **History** list: each send with who sent it, its **To**, **Cc** and **Bcc**, the subject and the template.
+Once sent, the quote's page says **Sent on** the date and time **to** the addresses of **To**. A quote sent more than once also has a **History** list: each send with who sent it, its **To**, **Cc** and **Bcc**, the **From** it went out from (sends made before version 6.5 have none), the subject and the template.
 
 A quote you change and save after it was sent says **Changed since it was sent: generate the document again before sending it.** Its document is then out of date, so **Send quote** goes until you press **Generate again**, and the client gets the new one.
 
-The sends are kept with the quote, carried by [backups](Backups-and-Restore), and go when the quote is deleted. A [quotes export](Import-and-Export) has two columns more, **Last sent** and **Last sent to**, which an import leaves out.
+The sends are kept with the quote, carried by [backups](Backups-and-Restore), and go when the quote is deleted. Sending an **Open** quote makes it **Sent** (see [Quote status](#quote-status)). A [quotes export](Import-and-Export) has two columns more, **Last sent** and **Last sent to**, which an import leaves out.
 
 ## Worked example
 
@@ -323,29 +370,31 @@ A 2 hour print that uses 50 g of PLA, `0.5` hours of labor, for 3 prints:
 | **Printer wear** | 360.00 ÷ 3000 h = 0.12 per hour × 2 h | 0.24 |
 | **Production cost** | 1.00 + 0.07 + 0.24 | 1.31 |
 | **Labor** | 0.5 h × 12.00 | 6.00 |
-| **Failure margin** | 5 % of (1.31 + 6.00) = 0.3655 | 0.37 |
+| **Failure margin** | 5 % of 1.31 = 0.0655 | 0.07 |
 | **Markup** | 30 % of 1.31 = 0.393 | 0.39 |
-| **Price per print** | 1.31 + 6.00 + 0.37 + 0.39 | 8.07 |
-| **Total for 3 prints** | 8.07 × 3 | 24.21 |
+| **Price per print** | 1.31 + 6.00 + 0.07 + 0.39 | 7.77 |
+| **Total for 3 prints** | 7.77 × 3 | 23.31 |
 
-With a `23` percent tax added on both production and labor, labor is 3 × 6.00 = 18.00 and production is the rest, 24.21 − 18.00 = 6.21:
-
-| Line | Working | Result |
-|---|---|---|
-| **Net** | The price | 24.21 |
-| **VAT (23%)** | 23 % of 6.21 = 1.43, and of 18.00 = 4.14 | 5.57 |
-| **Total with tax** | 24.21 + 5.57 | 29.78 |
-
-With also a `10` percent discount on production and a discount of `3.00` on labor, production is 6.21 − 0.62 = 5.59 and labor is 18.00 − 3.00 = 15.00:
+With a `23` percent tax added on both production and labor, labor is 3 × 6.00 = 18.00 and production is the rest, 23.31 − 18.00 = 5.31:
 
 | Line | Working | Result |
 |---|---|---|
-| **Price for 3 prints before discount** | 8.07 × 3 | 24.21 |
-| **Discount on production (10%)** | 10 % of 6.21 = 0.621 | −0.62 |
+| **Net** | The price | 23.31 |
+| **VAT (23%)** | 23 % of 5.31 = 1.22, and of 18.00 = 4.14 | 5.36 |
+| **Total with tax** | 23.31 + 5.36 | 28.67 |
+
+With also a `10` percent discount on production and a discount of `3.00` on labor, production is 5.31 − 0.53 = 4.78 and labor is 18.00 − 3.00 = 15.00:
+
+| Line | Working | Result |
+|---|---|---|
+| **Price for 3 prints before discount** | 7.77 × 3 | 23.31 |
+| **Discount on production (10%)** | 10 % of 5.31 = 0.531 | −0.53 |
 | **Discount on labor** | The amount, once | −3.00 |
-| **Net** | 24.21 − 0.62 − 3.00 | 20.59 |
-| **VAT (23%)** | 23 % of 5.59 = 1.29, and of 15.00 = 3.45 | 4.74 |
-| **Total with tax** | 20.59 + 4.74 | 25.33 |
+| **Net** | 23.31 − 0.53 − 3.00 | 19.78 |
+| **VAT (23%)** | 23 % of 4.78 = 1.10, and of 15.00 = 3.45 | 4.55 |
+| **Total with tax** | 19.78 + 4.55 | 24.33 |
+
+With an added line **Shipping** of kind **Other** at `5.00` and a `6` percent **Tax on other** added on top, the total grows by 5.00 and 0.30: no discount comes off it, and no failure margin or markup is added.
 
 ## Common tasks
 
@@ -381,7 +430,7 @@ With also a `10` percent discount on production and a discount of `3.00` on labo
 
 1. Open the saved quote. Check **Valid until** and the notes, and press **Save changes** if you changed anything.
 2. Under **Quote document**, press **Generate document**. The PDF downloads.
-3. Press **Send quote**. Check **To** (the client's email), add **Cc** or **Bcc** if you want, pick a **Template**, and read the **Preview**.
+3. Press **Send quote**. Check **From** and **To** (the client's email, unless the template says otherwise), add **Cc** or **Bcc** if you want, pick a **Template**, and read the **Preview**.
 4. Press **Send**. The page says **Sent on** the date **to** the client.
 5. After any later change, press **Save changes**, then **Generate again**, and send it again.
 
@@ -390,7 +439,7 @@ Without a mail server, download the PDF and send it from your own mail program.
 ### Turn a quote into an order
 
 1. Open the quote and press **Create order**.
-2. Check the order, which has the quote's client, projects and total, and save it.
+2. Check the order, which has the quote's client, projects and total, and save it. The quote becomes **Accepted**, unless it is **Canceled**.
 
 ### Give a client a lower price
 
@@ -404,7 +453,7 @@ For a client who always gets one, set it on the client instead: see [Give a clie
 ### Charge your own price for a line
 
 1. Open the quote, or fill in a new one, and find the **Quote lines** block under **Valid until**.
-2. Type the line's name and price. The labour row's price sets the labour for the whole quote; **Add line** adds a line with no project or file.
+2. Type the line's name and price. The labour row's price sets the labour for the whole quote; **Add line** adds a line with no project or file. Pick its kind: **Production**, **Labor** or **Other** (see [Quote lines](#quote-lines)).
 3. Press **Save quote**. The **Price** card and the [document](#the-quote-document) use the typed values.
 
 To go back to the calculated price, press the row's reset button, or empty the field.
@@ -417,20 +466,21 @@ To go back to the calculated price, press the row's reset button, or empty the f
 ## Related settings
 
 - [Settings](Settings-General#general) has the currency and the energy price. [Quotes settings](Quotes-Settings) has the pricing defaults and what counts as wear and maintenance, which each plate's **Production cost** starts from.
-- [Accounting settings](Accounting-Settings#taxes) has your taxes and what **Include tax in price** starts with, the [validity](Accounting-Settings#quotes), and the [document templates](Accounting-Settings#document-templates) that lay out the quote document.
+- [Accounting settings](Accounting-Settings#taxes) has your taxes and what **Include tax in price** starts with, and the [validity](Accounting-Settings#quotes). [Documents](Documents#document-templates) has the document templates that lay out the quote document.
 - Your company's details and logo for the document are in [Company branding](Settings-General#company-branding).
 - A printer's own **Count in costs**, **Lifetime (hours)** and maintenance switches are on [Printers](Printers). An accessory's are on [Accessories](Accessories).
 - The default printer, used for a plate that has none, is in [Printers settings](Printers-Settings).
 
 ## Limits and tips
 
+- A saved quote isn't marked outdated when a spool price, a filament preset, a material price or a printer or energy rate changes. Open it and press **Update** on the **Prices as saved on** line to take today's prices in.
 - Only plates that are sliced count. With some plates unsliced, the cost is too low, so slice them all first.
 - A spool or material with no price counts as free, and the cost shows the warning. Set the price for a true total.
 - A quote made by [importing a file](Import-and-Export) has no discount, no tax and no typed [lines](#quote-lines). A file that changes the pricing of a saved quote works both out again: the same discounts, and taxes with the same name and percent.
-- The failure margin covers labor too, but the markup doesn't. Use the markup for your profit on the production cost.
+- The failure margin and the markup are both on the production cost, never on labor or on [added lines](#quote-lines). A quote with only labor and added lines has neither.
 - Files you add are kept only with the quote. They don't become a project.
 - Money is shown in the currency of the settings. Changing the currency later changes the symbol only, not the amounts.
-- A template changes the paper, the layout, the logo's size, the title, the colour and the texts. The order of the parts, the lines and the totals stay as above.
+- A [template](Documents) changes the paper, the layout, the parts and their order, the texts, the lines table's columns and the totals' rows. The table above is the built-in template.
 - Quotes from an [imported file](Import-and-Export) use the default template.
 - The document is made in the language and date format of whoever presses **Generate document**. The email's values are in those of whoever presses **Send quote**.
 - An email to many people goes as one message: everyone in **To** and **Cc** sees the others. Put addresses in **Bcc** to keep them apart.

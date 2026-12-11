@@ -71,7 +71,7 @@ The printer pushes each change over its local connection, and the app shows it w
 
 | What | How |
 |---|---|
-| **Live status** | State, progress, time left, layer, nozzle and bed temperatures (and the chamber where the printer has a sensor), every AMS slot and the spool on the back with its material, colour and RFID tag, and each AMS's [humidity and temperature](#ams-humidity-and-temperature) |
+| **Live status** | State, progress, time left, layer, nozzle and bed temperatures (and the chamber where the printer has a sensor), every AMS slot and the spool on the back with its material, colour, RFID tag and the filament preset set for it, and each AMS's [humidity and temperature](#ams-humidity-and-temperature) and whether it is [drying](#ams-drying) |
 | **Prints** | The title, plate, start and outcome. A print stopped on the screen or in the app is **cancelled**. Any other stop is **failed**, with the printer's error code, such as `0300-8001`, which Bambu's wiki explains. A print the app didn't see end is **Unknown**: see [With the next print already running](#grams) |
 | **Grams** | The printer reports none. See [Grams](#grams) |
 | **Spools** | A Bambu spool's RFID tag is learned by the app's spool the first time that slot is charged to it. After that, a print from that spool charges it for sure |
@@ -88,6 +88,15 @@ The printer pushes each change over its local connection, and the app shows it w
 
 They are in the [live status](Printers#live-status), on the dashboard and the printer's page. What the **AMS 2 Pro** and the **AMS Lite** send is checked on a real A1. The **AMS** and the **AMS HT** are not checked on real hardware.
 
+### AMS drying
+
+An **AMS 2 Pro** or an **AMS HT** can dry its filament. While it does, its section of the [live status](Printers#live-status) says **Drying** and the time left, such as **3h 20m left**, next to its humidity and temperature. A unit that isn't drying shows nothing about it. The app only reads this: you start and stop drying on the printer's screen or in Bambu's apps, and the app keeps no history and raises no alert.
+
+- **The target temperature** comes in front of the time (**55°C · 3h 20m left**) when the printer tells it. An **A1** doesn't: it gives the time left and the temperature inside the AMS now.
+- **While printing,** an **A1** with an **AMS 2 Pro** doesn't offer drying.
+
+Checked on a real A1 with an **AMS 2 Pro**. The **AMS HT** and other printers are not checked on real hardware.
+
 ### Grams
 
 The app reads the print's 3MF from the printer and takes the slicer's grams per filament, on the AMS slot each filament was printed from. A cancelled or failed print gets those grams times the share of the layers it reached, marked **estimated**.
@@ -102,7 +111,9 @@ The app reads the print's 3MF from the printer and takes the slicer's grams per 
 
 ### Loaded spools
 
-The printer says what is in each tray, also when idle, so the app loads the spools itself. It picks the tagged spool, or the only spool of that material and colour. Where several fit, it suggests one for you to accept. A tray that goes empty unloads the spool the printer loaded there. **Read from printer** on that card, or **Sync** on **Filament**, asks the printer for a full report at once, directly or through a connector. The spool on the back is the slot **External spool**, and an AMS HT is a **Single-slot unit**. See [Loaded spools](Printers#loaded-spools).
+The printer says what is in each tray, also when idle, so the app loads the spools itself. It picks the tagged spool, or the only spool of exactly that material and colour, and of the tray's filament preset when the spool has one. Where several fit, it suggests one for you to accept and loads none. A spool without a Bambu tag is known only by the material, colour and filament preset set for the tray on the printer or in Bambu Studio: give the spool the same colour in the app, or use **Add as a new spool** on the slot. When you swap a spool, empty the tray, or set the tray to another preset, the spool that was there leaves the slot, also one you picked.
+
+The printer names the tray's preset by Bambu's filament id, such as `GFA00` for Bambu PLA Basic or `GFL99` for Generic PLA. The app knows the id of each filament preset in your Catalog from the slicer's preset files. A preset of your own takes the id of the preset it is based on unless it has its own, as Bambu Studio does. Presets imported before 6.5.0 get their id at the next check of the slicer's presets, without a review. Bambu spools were checked on a real A1 with an AMS 2 Pro (`GFA01`, `GFA19`). A spool without a tag set to a preset is not checked on real hardware yet. A tray read with no spool for 2 minutes raises the alert **Slot without a spool**. **Read from printer** on that card, or **Sync** on **Filament**, asks the printer for a full report at once, directly or through a connector. The spool on the back is the slot **External spool**, and an AMS HT is a **Single-slot unit**. See [Loaded spools](Printers#loaded-spools).
 
 ## Common tasks
 

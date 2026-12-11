@@ -87,13 +87,13 @@ A change applies to costs worked out from now on. A print's cost, and the cost o
 - An accessory's are on [Accessories](Accessories).
 - The default printer for estimates and the printer and accessory lifetimes are in [Printers settings](Printers-Settings).
 - Order statuses have their own settings page.
-- Taxes and the quote document are in [Accounting settings](Accounting-Settings).
+- Taxes are in [Accounting settings](Accounting-Settings); how the quote document looks is in [Documents](Documents).
 
 ## Limits and tips
 
 - Use the same currency for your prices, spools and what you charge. The app doesn't convert between currencies.
 - A lifetime of `0` turns wear off, which makes quotes cheaper than the real cost. Set a lifetime you believe.
-- The failure margin is a percent of production cost plus labor. The markup is a percent of production cost only.
+- The failure margin and the markup are percents of the production cost only, not of labor.
 
 ## Problems and fixes
 

@@ -4,7 +4,7 @@ The page for how the app looks and behaves for you, and for the server it runs o
 
 ![The Settings page](images/wiki-settings.png)
 
-Open **Settings** at the bottom of the menu. The page opens on its **General** tab, which holds the cards below. The other tabs (**Hub management**, **Integrations**, **Users**, **Roles**, **Accounting**, **Data** and **Logs**) have their own pages, and each shows only if you have its right. At the top, the title shows **Server up time**, counting from when the app last started.
+Open **Settings** at the bottom of the menu. The page opens on its **General** tab, which holds the cards below. The other tabs (**Hub**, **Integrations**, **Users and roles**, **Accounting**, **Documents**, **Emails**, **Data** and **Logs**) have their own pages, and each shows only if you have its right. At the top, the title shows **Server up time**, counting from when the app last started.
 
 ## Who can use it
 
@@ -42,7 +42,7 @@ Some controls still act at once, because they are actions, not settings: switche
 | Field | What it means | Example |
 |---|---|---|
 | **Language** | The language of the app. Only **English** is available for now | English |
-| **Units** | **Metric (g, mm)** or **Imperial (oz, in)** | Metric (g, mm) |
+| **Units** | **Metric (g, mm)** or **Imperial (oz, in)**. Quote documents you make write weights and lengths in them (g and m, or oz and ft), and the [document editor](Documents#lines-table) takes widths in mm or inches | Metric (g, mm) |
 | **Date format** | How dates are written: `YYYY/MM/DD`, `YYYY-MM-DD`, `DD/MM/YYYY`, `MM/DD/YYYY` or `DD.MM.YYYY` | `DD/MM/YYYY` |
 | **Time format** | **24-hour (14:30)** or **12-hour (2:30 PM)** | 24-hour (14:30) |
 | **Currency** | A searchable list of currencies, named like **Euro - EUR**. It sets how every amount is shown, in the app and in quote documents. Needs **Quotes, orders and clients** with **Manage** | `EUR` |
@@ -75,7 +75,7 @@ The **Accounting** switch is for the Admin role and is on by default. It reads *
 
 Turned off:
 
-- The menu loses its **Accounting** group (**Quotes**, **Orders** and **Clients**), and Settings loses its [Accounting tab](Accounting-Settings).
+- The menu loses its **Accounting** group (**Quotes**, **Orders** and **Clients**), and Settings loses its [Accounting](Accounting-Settings) and [Documents](Documents) tabs.
 - An address of those pages opens the dashboard and says **Accounting is off. An admin can turn it on in Settings.**
 - A project's page loses its **Saved quotes** and **Orders** sections, and a print loses its **Order**. A print that is in an order stays in it.
 - The link **Cost settings: wear and pricing** appears under the switch, for people who may change the wear count and the pricing defaults. The currency and the energy price moved to **General** above; the wear count still counts in every print's cost, so [Quotes settings](Quotes-Settings) stays open.
@@ -256,7 +256,7 @@ For people with **Server and updates**. It shows **Version {x}**, the update cha
 
 - [Alerts settings](Alerts-Settings) uses the public address in its email and ntfy links.
 - [My account](My-Account) holds your name, password and where your alerts go.
-- **Users** and **Roles** hold the people and what each may do. The right to see each card is a switch on a role.
+- **Users and roles** holds the people and what each may do. The right to see each card is a switch on a role.
 
 ## Limits and tips
 

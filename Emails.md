@@ -22,7 +22,7 @@ You need the details of a mail server: its address, port, a sender address and, 
 
 ## Emails tab
 
-The tab has two cards: **Email (SMTP)** and **Email templates**. Every change waits for **Save** at the bottom, see [Save your changes](Settings-General#save-your-changes).
+The tab has two parts: the **Email (SMTP)** card, whose changes wait for **Save** at the bottom (see [Save your changes](Settings-General#save-your-changes)), and the **Email templates** table, where every change is saved at once.
 
 ### Email (SMTP)
 
@@ -33,14 +33,25 @@ The tab has two cards: **Email (SMTP)** and **Email templates**. Every change wa
 | **Port** | The mail server's port. `465` uses TLS from the start | Yes, to turn it on | `587` |
 | **Username (optional)** | The login, if the server asks for one | No | `alerts@example.com` |
 | **Password** | The login's password. It is stored encrypted and never shown again | No | |
-| **From address** | The sender shown on the email | Yes, to turn it on | `alerts@example.com` |
+| **From address** | The address the emails are sent from. The address only: the name the mailbox shows goes in **Sender name** | Yes, to turn it on | `alerts@example.com` |
+| **Sender name** | The name the mailbox shows as the sender, before the address. Up to 100 characters, on one line. Empty shows the address alone. `{{company.name}}` is replaced by your company name | No | `BEKKAS` |
 | **To address** | Where alert emails go when the app has no accounts. With accounts, each user sets their own | No | `me@example.com` |
 
 A stored password shows **Saved. Leave empty to keep it.** **Send test** sends the **Test email** template to your own address and says **Test sent** or **Test failed. Check the settings.** It works once email is saved and on; while the card has unsaved changes it says **Save first**.
 
+### The sender name
+
+Every email the app sends, alerts, tests and quotes, goes out from the **From address**. **Sender name** is what the person's mailbox shows with it: with `BEKKAS` and `no-reply@bekkas.example`, the mailbox shows **BEKKAS**, and the address next to it. Without a name it shows the address alone, as before.
+
+- The mail server decides which addresses it sends from, so the name changes only what is shown. The address stays the one in **From address**.
+- Each [email template](#email-templates) can have its own **Sender name**. The template's name wins; a template with none uses the one set here.
+- Names with accents, emoji, quotes or commas work: the app encodes them for the mail.
+- A name saved together with the address, as `BEKKAS <no-reply@bekkas.example>`, in a version before 6.5 was split into the two fields when the app updated, so nothing changed in the mailbox. **From address** now takes the address only.
+- In the [Send quote](Quotes#send-a-quote) window the name can be changed for that one email.
+
 ### Email templates
 
-Each email is built from a template: a **Subject** and a **Message** with variables such as `{{alert.title}}`. Templates have a **type**, and each type can have several. The one marked **Default** is the one the app uses.
+Each email is built from a template: a **Subject** and a **Message** made of sections (text, columns, an image, a button), both with variables such as `{{alert.title}}`. Templates have a **type**, and each type can have several. The one marked **Default** is the one the app uses.
 
 | Type | Used for |
 |---|---|
@@ -48,38 +59,79 @@ Each email is built from a template: a **Subject** and a **Message** with variab
 | **Test email** | **Send test**, here and in [My account](My-Account#my-delivery) |
 | **Quote** | **Send quote** on a quote's page: the window starts with the default and offers the others. See [Send a quote](Quotes#send-a-quote) |
 
-Each type has a **Built-in** template. You can edit it, but not remove it: **Reset to default** brings back its shipped text. The buttons on each row:
+Each type has a **Built-in** template. You can edit it, but not remove it: the reset arrow brings back its shipped subject and message.
+
+As in every list, the search and filters are in the column headers: the filter button next to **Name** or **Subject** finds templates by what they contain, and the one next to **Type** shows only the types you tick. **Clear filters** under the table shows them all again.
+
+| Column | What it shows |
+|---|---|
+| **Name** | The template's name, with a **Built-in** badge on a shipped template |
+| **Type** | **Alert**, **Test email** or **Quote** |
+| **Subject** | The email's subject, with its variables |
+| **Default** | A **Default** badge on the default of its type |
+| **Updated** | When the template last changed |
+| **Actions** | The buttons below |
+
+Click a column's header to sort by it. The buttons at the end of each row:
 
 | Button | What it does |
 |---|---|
-| Pencil | Opens the template in the editor |
+| Pencil | Opens the template in [the editor](#the-editor), a page of its own |
 | Copy | Adds a copy named `{name} (copy)` |
 | Star | Makes it the default of its type. Not shown on the default |
-| Bin | Removes a template you added. If it was the default, the built-in one takes over |
-| Arrow | Resets a built-in template to its shipped text |
+| Reset arrow | Puts a built-in template back as shipped. Only on a built-in template |
+| Bin | Removes a template you added, after you confirm. If it was the default, the built-in one takes over |
 
-**Add template** opens an empty editor. **Edit template** in a quote's **Send quote** window opens this tab with that template's editor open.
+**Add template** asks for the **Type** and where to start: **Start from the built-in {type} email** (its subject, sections and recipients) or **Start empty** (no subject, and one empty text section). **Create** opens the editor; its **Save** stores the template. **Edit template** in a quote's **Send quote** window opens that template's editor.
 
 ### The editor
 
+![The email template editor: the alert's sections, the button's settings and the preview](images/wiki-email-template.png)
+
+The editor is a page of its own, **Settings** → **Emails** → a template. On the left, **Email** and the message's sections; next to them, the settings of the one you click; under them, the **Preview**. On a phone, switch between them with **Edit** and **Preview**. **Save** at the bottom stores the template; leaving with unsaved changes asks first.
+
+**Email** holds what isn't a section:
+
 | Field | What it means | Required |
 |---|---|---|
-| **Name** | What the template is called in the list, up to 100 characters | Yes |
+| **Name** | What the template is called in the table, up to 100 characters | Yes |
 | **Type** | Alert, Test email or Quote. A built-in template keeps its type | Yes |
-| **Subject** | The email's subject, on one line | No |
-| **Message** | The email's text, in Markdown | No |
+| **Default template of its type** | Makes it the one the app uses. To change the default, make another template the default | No |
+| **Sender name** | The name the mailbox shows as the sender of this email. Empty uses the **Sender name** of the mail server above. Up to 100 characters, on one line; `{{company.name}}` is the only variable it takes | No |
+| **To**, **Cc**, **Bcc** | **Quote** templates only: who the **Send quote** window starts with, see [Recipients](#recipients) | No |
+| **Subject** | The email's subject, on one line. The variables under it go in where the cursor is | No |
+| **Look** | **Width (px)** of the message on a large screen (400 to 800; phones use their own width), **Text size (pt)**, **Accent color** (links, and buttons without a color of their own) and **Background color** around the message | Yes |
 
-The message is written in Markdown: `**bold**`, `*italic*`, `[text](link)` and lists. The email carries the formatted message and the plain text, so every mail program shows it.
+**Message** lists the sections, top to bottom. **Add** lists the ones an email takes; the new section goes under the selected one, or last. The handle, the arrows, copy and bin work as in the [document editor](Documents#zones-and-sections).
 
-**Variables** lists the ones the type offers. Click one to put it where the cursor is, in the subject or the message. A name the type doesn't offer is sent as written, and the editor warns **Unknown variable, sent as written: {names}**.
+| Section | What it shows | Its own settings |
+|---|---|---|
+| **Text** | Rich text with variables, written as in a document, see [Writing text](Documents#writing-text) | **Text size (pt)**, **Text color**, **Space between paragraphs (mm)** |
+| **Columns** | Two or three texts side by side. On a phone they show one under the other | **Columns**, **Gap between columns (mm)**, each column's **Width share** and text |
+| **Image** | Your [company logo](Settings-General#company-branding), or a picture you upload. Mail apps that block images show the company name for the logo, and nothing for an uploaded picture | **Picture**: the company logo, or **Upload image** for a PNG, JPEG or SVG of up to 5 MB (**Use the company logo** goes back); **Size**: **Automatic** (never enlarged) or a set width or height; **Alignment** |
+| **Button** | A link drawn as a button, such as **Open the alert** | **Button text** (one line, variables allowed), **Link** (an `https://`, `http://` or `mailto:` address, or one that starts with a variable such as `{{alert.link}}`), **Alignment**, **Button color** or **Use the accent color** |
+| **Divider** | A line across the message | **Line color**, **Thickness (pt)** |
+| **Spacer** | Empty room | **Height (mm)** |
 
-**Preview** shows the subject and the formatted message, filled with your company details from [Company branding](Settings-General#company-branding) and made-up alert and quote values. From a wide screen it sits beside the message; on a narrow one, switch with **Write** and **Preview**.
+Every section also has **Space above**, **Space below** and **Hide when empty** (left out when all its variables are empty). A button whose text or link is empty once filled is left out, so an alert sent with no [public address](Public-Access) has no **Open the alert** button.
+
+**Preview** shows the subject and the email as it is sent, filled with your company details from [Company branding](Settings-General#company-branding) and made-up alert and quote values. **Desktop** and **Phone** show it at a computer's and a phone's width. A variable the type doesn't offer is sent as written, and the preview warns **Unknown variable, sent as written: {names}**. Under it, **Plain-text part** shows the text-only copy sent with every email, made from the same sections, for mail apps that show only text: a button there is its text and link, a divider a dashed line.
+
+### Recipients
+
+A **Quote** template holds default **To**, **Cc** and **Bcc**. The [Send quote](Quotes#send-a-quote) window starts with them, and you can change them there before sending. **Alert** and **Test email** templates don't have these fields: an alert goes to the user it is for, and the test to the **To address** of the mail server.
+
+- Each field takes email addresses and two variables: `{{client.email}}`, the email of the quote's client, and `{{company.email}}`, your company's. Anything else stays red with **Not an address or a variable of this email: …**, and **Save** waits until you remove it.
+- Type an address or a variable and press Enter or a comma, or press the **+ `{{client.email}}`** and **+ `{{company.email}}`** buttons under a field.
+- The three fields together take at most 20 entries.
+- The built-in **Quote** template has `{{client.email}}` in **To**, and a new **Quote** template starts the same way. Quote templates made before version 6.5 got it when the app was updated, so they send to the client as before.
+- **Reset** puts the built-in template's **To** back to `{{client.email}}` and empties **Cc** and **Bcc**. **Duplicate** copies all three.
 
 ### Variables
 
 | Variable | Types | Value |
 |---|---|---|
-| `{{appName}}` | All | The app name from [App branding](Settings-General#app-branding), or **3D Maker Suite** |
+| `{{app.name}}` | All | The app name from [App branding](Settings-General#app-branding), or **3D Maker Suite**. Called `{{appName}}` before version 6.5: templates that used it were changed when the app updated |
 | `{{company.name}}` | All | The company name |
 | `{{company.addressLine1}}`, `{{company.addressLine2}}`, `{{company.postalCode}}`, `{{company.city}}`, `{{company.country}}` | All | The company's address, one variable per field |
 | `{{company.email}}`, `{{company.phone}}`, `{{company.website}}`, `{{company.vat}}` | All | The company's email, phone, website and VAT number |
@@ -89,20 +141,12 @@ The message is written in Markdown: `**bold**`, `*italic*`, `[text](link)` and l
 | `{{alert.module}}` | Alert | The part of the app, such as `Filament` |
 | `{{alert.link}}` | Alert | The alert's address in the app |
 | `{{quote.number}}`, `{{quote.total}}`, `{{quote.validUntil}}` | Quote | The quote's number (`2026/001`), total and **Valid until**, as its document shows them |
+| `{{quote.clientReference}}` | Quote | The quote's [**Client reference**](Quotes#save-the-quote), such as `PO-1042`; empty without one |
 | `{{client.name}}`, `{{client.email}}` | Quote | The client's name (or the document template's generic client) and email |
 | `{{client.addressLine1}}`, `{{client.addressLine2}}`, `{{client.postalCode}}`, `{{client.city}}`, `{{client.country}}` | Quote | The client's address, one variable per field |
 | `{{project.names}}`, `{{user.name}}` | Quote | The quote's projects (`Lamp and Vase`), and who sends it (empty without accounts) |
 
-An empty field fills in as nothing, and a line of the message whose variables are all empty is left out, so an empty **Address line 2** leaves no gap. A line made only of variables (and commas) keeps its line break in the formatted message, so an address written one variable per line stays that way:
-
-```
-{{company.addressLine1}}
-{{company.addressLine2}}
-{{company.postalCode}} {{company.city}}
-{{company.country}}
-```
-
-Values can't add formatting of their own: a spool called `*Galaxy*` shows the stars.
+An empty field fills in as nothing, and a line of a text whose variables are all empty is left out, so an address written one variable per line (with Shift+Enter between them) leaves no gap for an empty **Address line 2**. Values can't add formatting of their own: a spool called `*Galaxy*` shows the stars.
 
 ## Common tasks
 
@@ -114,28 +158,52 @@ Values can't add formatting of their own: a spool called `*Galaxy*` shows the st
 4. Press **Send test** and check your inbox.
 5. Ask each user to set their email in [My account](My-Account#my-delivery), and set the alert kinds they want to **Notify**.
 
+### Show a name instead of the bare address
+
+1. Open **Settings**, then **Emails**.
+2. In the **Email (SMTP)** card, type the name in **Sender name**, such as your company's, and press **Save**.
+3. Press **Send test** and look at the sender in your inbox.
+4. For one kind of email to come from another name, press the pencil on its template, fill **Sender name** under **Email** and press **Save**.
+
+### Get a copy of every quote you send
+
+1. In **Email templates**, press the pencil on **Quote**.
+2. Under **Bcc**, press **+ `{{company.email}}`**, or type another address. `{{company.email}}` is the email of [Company branding](Settings-General#company-branding).
+3. Press **Save** at the bottom of the editor. The **Send quote** window now starts with it in **Bcc**.
+
 ### Change what alert emails say
 
 1. In **Email templates**, press the pencil on **Alert**.
-2. Change the **Subject** or **Message**, using the variables, and check the **Preview**.
-3. Press **Save** in the dialog, then **Save** at the bottom of the page.
+2. Change the **Subject** under **Email**, or click a section of the message and change it, using the variables. Check the **Preview**, at **Phone** width too.
+3. Press **Save**.
 
 ### Change what quote emails say
 
 1. In **Email templates**, press the pencil on **Quote**, or **Edit template** in a quote's **Send quote** window.
-2. Change the **Subject** or **Message**, using the quote variables, and check the **Preview**.
-3. Press **Save** in the dialog, then **Save** at the bottom of the page. The next **Send quote** window uses it.
+2. Change the **Subject** or the message's sections, using the quote variables, and check the **Preview**.
+3. Press **Save**. The next **Send quote** window uses it.
 
 A change typed in the **Send quote** window goes into that one email only.
+
+### Add your logo and a button
+
+1. Set your logo in [Company branding](Settings-General#company-branding).
+2. Open a template, click the section the logo goes under (or **Email** to add it last), and in **Message** press **Add**, then **Image**. It shows the company logo; **Upload image** under **Picture** takes another picture instead.
+3. Press **Add**, then **Button**. Fill **Button text** and **Link**, such as `https://example.com/shop`.
+4. Check the **Preview**, press **Save**, then **Send test** on the tab to see it in your mailbox.
 
 ### Keep two versions and switch between them
 
 1. Press the copy button on a template, and edit the copy.
-2. Press the star on the one to use, then **Save**.
+2. Press the star on the one to use.
 
 ## Limits and tips
 
-- Up to 100 templates, with a subject up to 300 characters and a message up to 20,000.
+- Up to 100 email templates, the built-in ones counted, with a subject up to 300 characters and up to 50 sections.
+- Templates saved before version 6.5 were moved into the table when the app updated, as they were. In 6.5 their Markdown message became a text section with the same words, bold, italics, lists and links; built-in templates you hadn't changed got the new built-in, with its **Open the alert** button. Sender names and recipients stayed.
+- Pictures are the company logo or PNG, JPEG and SVG files you upload, up to 5 MB each.
+- A picture in SVG is sent as a PNG, because mail apps don't show SVG. Pictures go inside the email, not as links, so they show without loading anything from your server.
+- Mail apps in dark mode show the message dark, with light text. Some change your colors there too; check the **Send test** email in yours.
 - Links in emails point to the app's public address. Set it in **Settings**, see [Public access](Public-Access).
 - The built-in templates ship in English. Edit them to write in your language.
 - The SMTP password is never returned by the API or written to the logs.
@@ -145,9 +213,12 @@ A change typed in the **Send quote** window goes into that one email only.
 
 | What you see | What to do |
 |---|---|
-| **Fill in all required fields to turn this on.** | Fill **SMTP server**, **Port** and **From address**, then save |
+| **Fill in all required fields to turn this on.** | Fill **SMTP server**, **Port** and **From address**, then save. Also check that **From address** is the address alone (no name, no `<` `>`) and that **Sender name** is on one line, up to 100 characters, with no variable other than `{{company.name}}` |
 | **Test failed. Check the settings.** | Check the address, port, login and that the server is reachable from this one |
+| **Use up to 100 characters on one line, and no variable other than `{{company.name}}`.** in a template or the **Send quote** window | Shorten the name, put it on one line and drop the other variable |
 | **Unknown variable, sent as written** | Pick the variable from the list under **Variables**, or fix its spelling |
+| **The template couldn't be saved. Try again.** | Check the connection to the server, then save again |
+| **There are 100 templates of this kind already. Remove one first.** | Remove a template you don't use |
 | I don't get emails | Check **My delivery** in [My account](My-Account#my-delivery), and that the kind is set to **Notify** |
 | No **Emails** tab | Your role has no **Emails** right |
 
