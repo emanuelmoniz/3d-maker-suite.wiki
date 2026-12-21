@@ -22,13 +22,13 @@ Know what the people in the role should do. It is easiest to start from the buil
 |---|---|
 | **Viewer** | Reads every module: printers, maintenance, filament, projects, prints, quotes, orders, clients, stats and alerts |
 | **Editor** | Writes every module: spools, prints, projects, quotes, orders, clients and tags, plus maintenance done, accessory installs and the spools loaded in printers. Runs syncs and reviews imports where allowed |
-| **Admin** | Everything. It can't be changed, disabled or deleted |
+| **Admin** | Everything. Its alerts can be changed; it can't be renamed, disabled or deleted |
 
 **Editor** and **Viewer** are ordinary roles. Rename them, change their rights, disable them, or delete them once nobody has them. The row shows **Built-in** next to the name of the three starting roles.
 
 ## Roles list
 
-The text above the list says **A role is a set of permissions. Changes apply to its users right away.** **New role** is at the top right.
+**New role** is at the top right.
 
 | Column | What it shows |
 |---|---|
@@ -42,7 +42,7 @@ The text above the list says **A role is a set of permissions. Changes apply to 
 
 ## Role form
 
-**New role** and a role's name open the form. The Admin role opens read-only, with **The Admin role has every permission. It can't be changed, disabled or deleted.**
+**New role** and a role's name open the form. The Admin role opens read-only, except for **My alerts**, with **The Admin role has every permission. Only its alerts can be changed: it can't be renamed, disabled or deleted.** Only admins change the Admin role's alerts; anyone else with the **Users and roles** right sees them read-only, and has no **Save** bar.
 
 | Field | Required | What it means | Example |
 |---|---|---|---|
@@ -56,7 +56,7 @@ A change applies to the role's users at once, without signing them out.
 
 ## What every right allows
 
-Each right has a hint under it in the form. This is the full list.
+Each right has a hint behind an (i) icon next to it in the form. This is the full list.
 
 ### Modules
 
@@ -75,6 +75,7 @@ Every page checks its right, also when it's opened by its address or from a book
 | **Stats** | Not used | Not used. **Read** opens [Stats](Stats) |
 | **Catalog** | Deleting and restoring [Preset library](Catalog-Settings#preset-library) presets, and setting what computers send and receive | Adding, editing, archiving and deleting brands, models, materials and presets, and their import settings |
 
+- **Quotes, orders and clients** also covers the emails sent for quotes and orders: **Read** sees them and their attachments, **Write** sends them again. See [Emails](Emails#email-history).
 - **Load spools into printers** is an on/off switch under **Printers and accessories**. It lets a person pick, accept or clear the spool in a printer's slot, and read the slots from the printer, see [Printers](Printers#loaded-spools), without **Manage**. It needs **Printers and accessories** at **Read**. Admin and Editor have it, Viewer doesn't. Roles made before version 6.4.0 got it where they had **Printers and accessories** at **Write** or **Manage**.
 - **Printers and accessories** need **Printers** at **Read**. The **Maintenance** tab needs **Maintenance** at **Read**, so a role can have one without the other.
 - With **Catalog** at **Read**, a person sees the brands, models, materials and slicer presets, their sources and the preset library. The printer, spool and print forms read brands, models, materials and presets with **Printers** or **Filament** at **Read** too, and presets are readable with **Projects** at **Read**.
@@ -83,7 +84,7 @@ Every page checks its right, also when it's opened by its address or from a book
 
 | Right | What it allows |
 |---|---|
-| **See everyone's projects** | Off: only the projects they own. The hint says **Off: only projects they own.** They can't add a project they don't see to a quote, order or print. One already there, added by someone else, stays |
+| **See everyone's projects** | Off: only the projects they own. The (i) icon says **Off: only projects they own.** They can't add a project they don't see to a quote, order or print. One already there, added by someone else, stays |
 | **Edit everyone's projects** | Needs **Projects** at **Write**. Off: only their own, and the others can be downloaded only |
 | **Edit files on other workstations** | Change and upload files in folders shared from someone else's computer |
 
@@ -121,7 +122,7 @@ Admin has all three. Editor and Viewer have none.
 | **Logs** | Read the logs and change what is logged, see [Logs](Logs) |
 | **Branding** | The app name, logo and icon, and the company details and logo, for everyone |
 | **Alert settings** | Thresholds and the ntfy channel, see [Alerts settings](Alerts-Settings) |
-| **Emails** | The mail server (SMTP) and the email templates, see [Emails](Emails). Updating to 6.4.0 gives it to whoever had **Alert settings** |
+| **Emails** | The mail server (SMTP) and the email templates, see [Emails](Emails). Also seeing the sent alert and test emails, sending them again, and deleting emails from the history; for quote and order emails, deleting also needs **Quotes, orders and clients** at **Write**. Updating to 6.4.0 gives it to whoever had **Alert settings** |
 | **Users and roles** | Add and edit users and roles, never with more than they have themselves |
 
 ### My alerts
@@ -160,7 +161,7 @@ The last card sets what the role gets for each kind of alert: **Off**, **In app*
 
 - Changing a role changes every person in it. For one person only, use their user page.
 - A role can't give more than the person who edits it has.
-- The Admin role is fixed. Make a custom role for "almost admin".
+- The Admin role is fixed, except for its alerts: an admin changes what it notifies. Make a custom role for "almost admin".
 - Updating from an older version keeps each role's rights: nothing to do after the update. A role keeps the higher of its old **Catalog** and **Presets** levels, since they are one module now.
 
 ## Problems and fixes
@@ -169,7 +170,8 @@ The last card sets what the role gets for each kind of alert: **Off**, **In app*
 |---|---|
 | **Users still have this role. Give them another role first.** | Move the users on [Users](Users), then delete |
 | **A role with this name already exists.** | Choose another name |
-| **The Admin role can't be changed.** | Make another role instead |
+| **Only the alerts of the Admin role can be changed.** | Change its alerts, or make another role instead |
+| **Only admins change admin accounts.** | Ask an admin to change the Admin role's alerts |
 | **You can't give more than you have yourself.** | Ask someone with more rights, or pick a lower step |
 | **This doesn't exist, or you can't open it.** | Someone deleted it. Go back to the list |
 | **That didn't work. Try again.** | Check the connection, then try again |

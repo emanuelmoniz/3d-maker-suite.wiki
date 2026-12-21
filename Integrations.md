@@ -23,7 +23,7 @@ Open **Settings**, then the **Integrations** tab. This page explains the cards, 
 | Open the tab, add, edit, switch off and remove integrations, sign in again, and make a slicer the default | **Set up integrations** |
 | Run a sync or review what it found | **Run syncs** or **Review imports**, and the sync set to allow it. You do it from the **Sources** tabs and **Catalog → Sources**, not here. See [Sources and sync](Sources-and-Sync) |
 
-**Set up integrations** is a switch on a role, with the hint **Add, sign in and configure integrations and slicers.** Without it, you don't see the **Integrations** tab, whatever you may sync or review, and its address opens **General**.
+**Set up integrations** is a switch on a role; its (i) icon says **Add, sign in and configure integrations and slicers.** Without it, you don't see the **Integrations** tab, whatever you may sync or review, and its address opens **General**.
 
 Works the same with or without a hub. A hub adds the choices **Reached from** and **Where**, which are explained below.
 
@@ -37,7 +37,7 @@ Under the title, **Add integration** opens the [add form](#add-or-edit-an-integr
 
 There is one card for each account type or slicer, such as **Bambu Cloud**, **Moonraker (Klipper)** or **OrcaSlicer**. Accounts and printers come first, then slicers. A card only exists once something is set up under it.
 
-A card is closed at first. Click its title to open it. The page remembers which cards you opened, in this browser. A card with an error opens by itself.
+A card is closed at first. Click its title to open it. The page remembers which cards you opened, in this browser. A card with an error opens by itself. On a narrow screen a card's name takes the first line, with its buttons and fields under it.
 
 On the closed card you see:
 

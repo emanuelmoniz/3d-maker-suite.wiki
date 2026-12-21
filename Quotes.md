@@ -53,63 +53,98 @@ The same table, with its own filter, also shows on a client's page and a [projec
 
 ![A quote](images/quote.png)
 
-**New quote** opens the form. An opened quote has the same form, filled with what you saved, and its number as the title. On a wide screen it has two columns: what you enter on the left, what it comes to on the right. On a phone they stack.
+**New quote** opens the form. An opened quote has the same form, filled with what you saved, and its number as the title. It is one full-width column of sections, in this order: **Client**, **Print Setup** (its four folding sections: **Project**, **Upload file**, **Files and plates** and **Print by hand**), **Production cost of one print**, **Pricing**, **Overview**, then **Quote document**. The form fits a phone with no sideways scroll.
 
 Everything you enter works out the result at once. Nothing is saved until you press **Save quote**.
 
-### Print setup
+### Client
 
-The card is called **Print Setup**.
+The card is called **Client**. On a wide screen its fields sit two by two: **Client** and **Client reference** share a line, and so do **Valid until** and **Status**. On a phone they stack.
 
 | Field | What it means | Required | Example |
 |---|---|---|---|
-| **Project** | Pick a project, then press **Add project** next to it. A quote can have any number of projects, or none. Each one brings its plates, printers, presets, spools and slices. A project already on the quote, or archived, isn't offered | No | `Dragon` |
-| **Prints** | How many prints the client wants | Yes | `3` |
+| **Client** | **No client** or one of your clients. **New client** adds one without leaving the form. A client's [default discount](#a-clients-default-discount) fills in | No | `Ana Pereira` |
+| **Client reference** | The client's own reference for this quote, such as their order number, up to 120 characters. Templates can show it as `{{quote.clientReference}}` in the [document](#the-quote-document) and the [email](Emails#variables) | No | `PO-1042` |
+| **Valid until** | The last day the offer holds, in your date format. A new quote starts at today plus the **Validity (days)** of [Accounting settings](Accounting-Settings#quotes). A quote saved before this field shows that too, and keeps it on its next save | No | `2027-01-02` |
+| **Status** | **Open**, **Sent**, **Accepted**, **Canceled** or **Expired**. A new quote starts at **Open** (**Expired** when its **Valid until** has already passed); pick another one and it is saved with the quote. On a saved quote the field sets it by hand and it also moves by itself, see [Quote status](#quote-status) | No | `Accepted` |
 
-Under **Files and plates** the hint says **Add one or more projects, or .3mf files from your computer. Then tick the plates one print takes and choose the printer, process preset and filament for each.**
+### Print setup
 
-- Each project has its own box, with its name and its files. The bin button, **Remove Dragon**, takes the project and its plates off the quote.
-- **Add .3mf files** uploads files from your computer for this quote only. They show in a box called **Uploaded files**, each with a remove button. A file that isn't a `.3mf` gives **Couldn't read that file. Only .3mf files can be added.**
-- Each file is a folding card with its plates inside, closed at first. Open it (or press **Expand all**), tick the plates one print takes, and open a plate to set the slicer, printer, printer preset, process preset and filaments for each. The lines work as in [Print setup of a project](Projects#print-setup), including [Defaults for all plates](Projects#defaults-for-all-plates), which can also match, set or clear the spools of every slot, and each plate's [Production cost](Projects#production-cost) (printer wear, accessory wear, maintenance and energy, with the lifetime hours). As in a project, only a checkbox picks plates, a file's checkbox picks all of them, and each slot shows the file's color and the picked spool's. Each project starts with its own setup. Changing it here changes only this quote.
+The card is called **Print Setup**. Under its heading sit four folding sections, one under the other: **Project**, **Upload file**, **Files and plates** and **Print by hand**.
+
+- **Project** is open from the start. Pick a project in **Select a project** (searchable, `-` when nothing is picked), type how many of it one print of the quote takes in **Nr. of prints** (it starts at 1), and press **Add project**. A quote can have any number of projects, or none. Each one brings its plates, printers, presets, spools and slices. A project already on the quote, or archived, isn't offered. Adding empties the picker and puts the number back to 1.
+- **Upload file** is open from the start, for anyone who can write. **Name** shows the picked file's name, or **No file selected to upload** until one is picked. **Select a 3MF file** opens your file picker (one `.3mf`); picking uploads nothing. **Nr. of prints** says how many of the file one print of the quote takes (it starts at 1), and **Upload file** uploads it: the file joins the quote with all its plates ticked, its number goes on its card, and the row empties. A file that isn't a `.3mf` gives **Couldn't read that file. Only .3mf files can be added.** and the row stays as it is. Uploading a file already on the quote adds no second card; a line says **Hook.3mf is already on this quote. Change its number of prints instead.**
+- **Files and plates** is open from the start, and appears once the quote has a project or a file. The (i) icon beside its heading says **The projects and files of this quote. Tick the plates one print takes and choose the printer, process preset and filament for each. Each project starts with its own print setup. Plates marked “Needs slicing” get their time and weight when you click Slice.**
+  - Each project is a folding card tinted with a stronger shade of the accent color, closed at first: **(PROJECT)** before its name in the title row, and on its right the **Number of prints of Dragon** field and the bin button, **Remove Dragon**, which takes the project and its plates off the quote. Open it for its files, whose cards have the same fainter shade and **(FILE)** tag as an uploaded file's.
+  - Each uploaded file is a folding card tinted with a fainter shade of the accent color, closed at first, with **(FILE)** before its name in the title row, how many of its plates are ticked under it (**2 of 4 plates**), and on its right the **Number of prints of Hook.3mf** field and the bin button, **Remove Hook.3mf**, which takes the file and its plates off the quote.
+  - On a narrow screen a card's name takes the first line, with its buttons and fields, and a plate's checkbox and picture, under it.
+  - The quote's print setup folds like a project's: each project card has **Add files** (the file picker) and **Defaults** (the defaults for all plates) as folding cards, and the cards of its added files stand under them, as an uploaded file's plates' cards do. In a project card, a file gets a card only once you add it: pick it in the list (**Pick a file**, searchable as every dropdown in the app, lists the files not added yet) and press **Add**, and its card appears under the two sections, with all its plates ticked. Its remove button (trash icon) takes the file's plates off the quote; the picker adds them back. An uploaded file's card has no **Add files** picker: its plates' cards stand under **Defaults**, all ticked from the upload. The card is folding, closed at first (except a file or plate that changed or is gone). Open it (or press **Expand all**), tick the plates one print takes, and open a plate to set the slicer, printer, printer preset, process preset and filaments for each. The lines work as in [Print setup of a project](Projects#print-setup), including [Defaults for all plates](Projects#defaults-for-all-plates), which can also match, set or clear the spools of every slot, and each plate's [Production cost](Projects#production-cost) (printer wear, accessory wear, maintenance and energy, with the lifetime hours). As in a project, only a plate's checkbox picks it (a file has none: its remove button takes it off), and each slot shows the file's color and the picked spool's. Untick all of a file's plates and its card stays, with no plate ticked, until you remove it. Each project starts with its own setup. Changing it here changes only this quote.
 - A plate you untick and tick again gets its setup, and its slice, back.
 - **Slice** slices the plates that have no time and weight yet, of every project and file. The line next to it says **Slicing… 2 plates left.**, **Every plate is sliced and up to date.**, or what is wrong, for example **Set up a slicer in Settings → Integrations to slice.** The slicing is the one of the project: see [Slice](Projects#slice). A plate marked **Needs slicing** adds nothing to the cost until it is sliced.
 
-One print is every ticked plate once, of all the projects and files together. A plate's cost uses its own printer and its own **Production cost** switches and hours. A plate with no printer uses your default printer, or else the first one. A project's plates bring the production cost options of its setup, and the quote keeps them as you change them here.
+One print is every ticked plate once, of all the projects and files together. A plate's cost uses its own printer and its own **Production cost** switches and hours. A plate with no printer uses your default printer, or else the first one. A project's plates bring the production cost options of its setup, and the quote keeps them as you change them here. Each project card and each uploaded file card also has a **Number of prints of …** field: how many of that project or of that file one print of the quote takes, one of each normally. Inside a project card, each file's and each ticked plate's header has a **Prints** field, as in a project's print setup: the file's sets how many times the whole file is printed, the plate's how many times that plate is printed. An uploaded file card has no file field inside — its header is that one — but each ticked plate's header keeps the plate's **Prints** field.
 
 ### A print typed in by hand
 
-With no project plates and no files, the card shows **Print typed in by hand**: **No 3MF file? Enter the printer, print time and filament of one print.** Once you tick a plate or add a file, it says **The ticked plates are the print. To type a print in by hand instead, untick every plate and remove the added files.**
+**Print by hand** is always at the bottom of the print setup, under the projects and files. Its title row has the **Number of prints of Print by hand** field on the right, and the (i) icon says **No 3MF file? Enter the printer, print time and filament of one print. It is added to the projects and files above.** It starts open when the saved quote has one typed in, and closed otherwise. **Printer**, **Power draw (W)** and **Print time (minutes)** sit in one row of three columns, then the printer's [production cost](#production-cost-of-one-print) options. A print typed in by hand is added to the projects and files: its cost joins the estimate, and it is a line of its own in the [quote lines](#quote-lines) — named **Print by hand**, or after the quote's one project when that project has no plate ticked.
 
 | Field | What it means | Required | Example |
 |---|---|---|---|
 | **Printer** | Whose wear and maintenance count. **No printer (no wear)** leaves them out. Picking one fills its power | No | `Workshop X1` |
 | **Power draw (W)** | For the energy. `0` means no energy cost | No | `120` |
 | **Print time (minutes)** | The time of one print. It sets energy, wear and maintenance | Yes | `120` |
-| **Filament**, **Material** | A name for the material. Same names add up | No | `PLA` |
-| **Grams** | The weight of one print | Yes | `50` |
+| **Filament**, **Spool or material** | Pick one of your spools, or write a material's name. A spool fills in its price per kg, which you can change. Same names add up; the quote takes nothing from the spool | No | `PLA` |
+| **Grams** | The weight of one print; any number, also more than the spool holds — a hint under the field says so | Yes | `50` |
 | **Price per kg** | In your currency. Empty means unknown and the cost warns about it | No | `20.00` |
 
 **Add filament** adds a line and the bin button, **Remove filament**, removes one. The last line can't be removed.
 
 With a printer picked, a **Production cost** block under the printer works as a plate's [Production cost](Projects#production-cost): switch printer wear, accessory wear, maintenance and energy, and change the lifetime hours of the printer and its accessories. Picking another printer refills the hours you didn't type. The quote keeps them, and the cost card names what is off, for example **Left out of this print: energy.** With **No printer (no wear)** there is nothing to switch.
 
+### Production cost of one print
+
+This section shows once the print has something in it: a project or a file with plates ticked, a print typed in by hand with a time or grams, or a saved quote whose production hasn't changed. It has a line saying which printer it used (**According to print setup settings, using Workshop X1.**), or **using multiple printers**; with no printer it repeats the (i) icon's text.
+
+The (i) icon beside the heading says **From the sliced plates, with the chosen spools' or filaments' prices (else the average per material). Add a printer to include energy and wear.**
+
+- **Material usage**: the grams per spool, then the total per material.
+- **Aggregated cost**: **Material**, **Energy**, then **Printer wear** and **Maintenance** when they are on, and **Total cost**. The (i) icon beside the heading says **Material cost calculated from spools or filaments selected in Print setup or an average if no selection made.** When a plate switched an item off in its [Production cost](Projects#production-cost), a line names it, for example **Left out on some plates: energy.**
+- **Cost per project and file**: when one print takes more than one part — projects, uploaded files, the print typed in by hand — the cost of one print split by part: a project's name, a file's name, **Print by hand**. A part printed more than once per print says so, for example **Hook.3mf × 3**. The lines add up to **Total cost**.
+- A warning, for example **40 g of filament has no price, so the material cost is too low. Set a price on the spool or filament preset.**
+
+How each line is worked out:
+
+| Line | How |
+|---|---|
+| **Material** | Grams of each filament times its price per kg. A picked spool uses its own price (what you paid over its starting weight). Otherwise the material's average, from your spools, or the price on the material |
+| **Energy** | The printer's power times the print time, times your energy price per kWh. `0` on a plate with **Energy** off |
+| **Printer wear** | The print time times the wear per hour: the printer's purchase price over its lifetime hours, plus each accessory on it now, its price over its own hours. Each plate's **Printer wear** and **Accessory wear** switches and hours decide what counts |
+| **Maintenance** | The print time times the maintenance cost per hour of the printer and its accessories, when the plate's **Maintenance cost** is on |
+
+The plates' options change only the estimate: the quote, its **Price** and the lines of its [document](#the-quote-document) follow them. The cost of prints you recorded doesn't change.
+
 ### Pricing
+
+The **Pricing** card starts with **Prints** and its hint, **How many times the whole quote is printed. It multiplies every project, file and print by hand above, each with its own number of prints.**
 
 | Field | What it means | Required | Example |
 |---|---|---|---|
+| **Prints** | How many prints the client wants. It multiplies everything above | Yes | `3` |
 | **Labor (hours per print)** | Your time for one print | No | `0.5` |
 | **Labor rate per hour** | Starts at the default of the settings | No | `12.00` |
+| **Project labor (hours)** | Work done once for the whole quote, such as design or setup. The number of prints doesn't multiply it; it is added to the labor per print | No | `1.5` |
+| **Project labor rate (per hour)** | Starts at the default of the settings | No | `12.00` |
 | **Failure margin (%)** | Covers failed prints. Added on production cost only, so a quote with nothing produced has none | No | `5` |
 | **Markup on production cost (%)** | Your profit. Added on production cost only | No | `30` |
 
 #### Discount
 
-Under **Discount**, at the bottom of the **Pricing** card, a discount has two parts, each with its own switch. Both start off. They work with taxes off too.
+Under **Discounts** in the **Pricing** card, a discount has two parts, each with its own switch. Both start off. They work with taxes off too.
 
 | Part | What the discount comes off |
 |---|---|
 | **Discount on production** | The production cost, the failure margin and the markup, over all the prints, and the [added lines](#quote-lines) of kind **Production** |
-| **Discount on labor** | The labor hours times the labor rate, over all the prints, and the added lines of kind **Labor** |
+| **Discount on labor** | The labor hours times the labor rate, over all the prints, the [project labor](#pricing), and the added lines of kind **Labor** |
 
 An added line of kind **Other** never gets a discount.
 
@@ -129,7 +164,7 @@ A client can have a [default discount](Clients#default-discount). Picking the cl
 
 | You pick | What happens to the discount |
 |---|---|
-| A client with a default discount | Both parts become the client's, replacing what was there. A line under **Discount** says **Default discount of Ana Pereira. You can change it here.** |
+| A client with a default discount | Both parts become the client's, replacing what was there. A line under **Discounts** says **Default discount of Ana Pereira. You can change it here.** |
 | A client without one, or **No client** | A part still exactly the previous client's is switched off. A part you typed or changed by hand stays |
 
 - A client you add with **New client** applies its discount the same way.
@@ -137,12 +172,12 @@ A client can have a [default discount](Clients#default-discount). Picking the cl
 
 ### Taxes
 
-The card shows while **Use taxes** is on in [Accounting settings](Accounting-Settings#taxes), and on a quote saved with a tax. It has three parts, each with its own switch. All start off.
+Under the discounts, the **Taxes** block shows while **Use taxes** is on in [Accounting settings](Accounting-Settings#taxes), and on a quote saved with a tax. It has three parts, each with its own switch. All start off.
 
 | Part | What the tax is charged on |
 |---|---|
 | **Tax on production** | The production cost, the failure margin and the markup, over all the prints, and the [added lines](#quote-lines) of kind **Production** |
-| **Tax on labor** | The labor hours times the labor rate, over all the prints, and the added lines of kind **Labor** |
+| **Tax on labor** | The labor hours times the labor rate, over all the prints, the [project labor](#pricing), and the added lines of kind **Labor** |
 | **Tax on other** | The added lines of kind **Other** |
 
 With a part on:
@@ -156,25 +191,9 @@ The quote keeps the tax's name and percent as they were. Editing or removing a t
 
 With no taxes in the list the switches can't be turned on: **There are no taxes to pick.** With **Manage**, **Add them in Accounting settings** opens the tab.
 
-### Production cost of one print
+### Overview
 
-Shows on the right. It says which printer it used (**According to print setup settings, using Workshop X1.**), or **using multiple printers**. With no printer: **From the sliced plates, with the chosen spools' or filaments' prices (else the average per material). Add a printer to include energy and wear.**
-
-- **Material usage**: the grams per spool, then the total per material.
-- **Aggregated cost**: **Material**, **Energy**, then **Printer wear** and **Maintenance** when they are on, and **Total cost**. The hint says **Material cost calculated from spools or filaments selected in Print setup or an average if no selection made.** When a plate switched an item off in its [Production cost](Projects#production-cost), a line names it, for example **Left out on some plates: energy.**
-- **Cost per project**: with more than one project, or a project and uploaded files, the total cost of one print split by project, and **Uploaded files** for the files you added. The lines add up to **Total cost**.
-- A warning, for example **40 g of filament has no price, so the material cost is too low. Set a price on the spool or filament preset.**
-
-How each line is worked out:
-
-| Line | How |
-|---|---|
-| **Material** | Grams of each filament times its price per kg. A picked spool uses its own price (what you paid over its starting weight). Otherwise the material's average, from your spools, or the price on the material |
-| **Energy** | The printer's power times the print time, times your energy price per kWh. `0` on a plate with **Energy** off |
-| **Printer wear** | The print time times the wear per hour: the printer's purchase price over its lifetime hours, plus each accessory on it now, its price over its own hours. Each plate's **Printer wear** and **Accessory wear** switches and hours decide what counts |
-| **Maintenance** | The print time times the maintenance cost per hour of the printer and its accessories, when the plate's **Maintenance cost** is on |
-
-The plates' options change only the estimate: the quote, its **Price** and the lines of its [document](#the-quote-document) follow them. The cost of prints you recorded doesn't change.
+The card is called **Overview**. Its left two thirds hold the **Quote lines** block: the quote's lines with their names and prices, prefilled with the calculated values (see [Quote lines](#quote-lines)). Its last third is the **Price** card below.
 
 ### Price
 
@@ -187,7 +206,8 @@ The card is called **Price**:
 | **Failure margin** | The failure margin percent of the production cost only |
 | **Markup** | The markup percent of the production cost only |
 | **Price per print** | The four lines added. With one print this is the total |
-| **Total for 3 prints** | The price per print times the number of prints |
+| **Project labor** | The project labor hours times its rate, once. Shown only when the quote has project labor; it is not part of the price per print |
+| **Total for 3 prints** | The price per print times the number of prints, plus the project labor. It shows with project labor on one print too |
 
 With a discount, the lines after **Price per print** are these instead:
 
@@ -213,19 +233,16 @@ A tax added on top is the price times the percent ÷ 100. An included one is the
 
 Every line is rounded to the smallest coin on its own, so the lines add up to the total you see.
 
-With a typed price or labour in [Quote lines](#quote-lines), the card shows the lines' own amounts instead of the production-cost rows: one row per line, named after it (its typed name, or the project's, **Uploaded files**, an added line's name), at its final price — the typed total, or its share of the production price of one print — then the labour row, at its typed name or **Labor** and the typed total or hours × rate, then the discount and tax rows and the total as usual.
+With a typed price or labour in [Quote lines](#quote-lines), the card shows the lines' own amounts instead of the production-cost rows: one row per line, named after it (its typed name, or the project's, an uploaded file's, an added line's), at its final price — the typed total, or its share of the production price of one print — then the labour row, at its typed name or **Labor** and the typed total or hours × rate, then the discount and tax rows and the total as usual. A [removed](#quote-lines) line has no row, and with the labour removed there is no **Labor** row.
 
 ### Save the quote
 
 | Field | What it means | Required | Example |
 |---|---|---|---|
-| **Client** | **No client** or one of your clients. **New client** adds one without leaving the form. A client's [default discount](#a-clients-default-discount) fills in | No | `Ana Pereira` |
-| **Client reference** | The client's own reference for this quote, such as their order number, up to 120 characters. Templates can show it as `{{quote.clientReference}}` in the [document](#the-quote-document) and the [email](Emails#variables) | No | `PO-1042` |
-| **Valid until** | The last day the offer holds, in your date format. A new quote starts at today plus the **Validity (days)** of [Accounting settings](Accounting-Settings#quotes). A quote saved before this field shows that too, and keeps it on its next save | No | `2027-01-02` |
 | **Quote lines** | The quote's lines with their names and prices, prefilled with the calculated values. The last row is labour: its price is the total for the whole quote. Type over any of them, or **Add line** — see [Quote lines](#quote-lines) | No | `Table lamp` `50.00` |
-| **Status** | Only on a saved quote: **Open**, **Sent**, **Accepted**, **Canceled** or **Expired**. Pick one to set it by hand; it also moves by itself, see [Quote status](#quote-status) | No | `Accepted` |
-| **Document template** | The [document template](Documents#document-templates) its PDF uses: **Default (…)** or another quote template. Shown when there is more than one | No | `US letter` |
 | **Notes** | Anything you want to remember. They go on the [quote document](#the-quote-document) | No | `Matte finish` |
+
+The other fields of the form sit in their own sections: **Client**, **Client reference**, **Valid until** and **Status** in the [Client](#client) card, **Prints** in **Pricing**, and **Document template** in the [quote document](#the-quote-document) section.
 
 A quote has no name. Saving a new one gives it the year and the next number of that year, such as `2026/001`; the numbers start again at `001` each year. The page's title shows it, and it can't be changed.
 
@@ -235,7 +252,7 @@ A quote has no name. Saving a new one gives it the year and the next number of t
 
 ### Quote status
 
-Every quote has a status. A new quote is **Open** (or **Expired** when its **Valid until** has already passed). You can change it any time in the **Status** field and save. It also moves by itself:
+Every quote has a status. A new quote is **Open** (or **Expired** when its **Valid until** has already passed); a different one you pick in the [Client](#client) card is saved with the quote. You can change it any time in the **Status** field and save. It also moves by itself:
 
 | What happens | The status becomes |
 |---|---|
@@ -251,9 +268,9 @@ Quotes made before version 6.5 got a status from what had happened to them: **Ac
 
 ### Quote lines
 
-Between **Valid until** and **Notes**, the **Quote lines** block lists the quote's lines: one per project, one **Uploaded files** line when you added files, and any lines you added. Each row has a **name** and a **production price**, prefilled with the project's name and what the line is calculated to cost. The **labour** row below them has the same two fields: its name works like a project's, and its price is the labour total for the whole quote.
+In the **Overview** card, the **Quote lines** block lists the quote's lines: one per part of the print — each project, each uploaded file named after it, the print typed in by hand — then the **labour** row, whose name works like a project's and whose price is the labour total for the whole quote, then any lines you added. Each row has three columns — **Name**, **Type** and **Price** — prefilled with the part's name and what the line is calculated to cost. The type is text on the calculated lines and the labour row: **Production**, or **Labor** on the labour row; on the added lines it is its kind, picked in the row.
 
-- A field left as it is (or emptied) keeps the calculated value; a typed one is used instead, on the **Price** card and on the [document](#the-quote-document).
+- A field left as it is keeps the calculated value, and so does an emptied name; an emptied price is `0`. A typed one is used instead, on the **Price** card and on the [document](#the-quote-document).
 - A typed price is the line's **final total**: the number of prints does not multiply it, and the line carries no failure margin or markup. The margin and the markup ride on the calculated lines only. The labour price works the same way for the whole quote.
 - **Discounts** still come off the typed prices, and **taxes** follow each target's settings: an included tax leaves the typed price as what the client pays, an added one goes on top.
 - Each added line has a **kind**, picked next to its price. It decides the discount and tax the line takes:
@@ -266,16 +283,18 @@ Between **Valid until** and **Notes**, the **Quote lines** block lists the quote
 
   An added line never carries a failure margin or markup, whatever its kind. The [document](#the-quote-document) can show the kind in a **Type** column.
 - A row you typed over shows a **reset** button that puts the calculated value back; on the labour row it clears the typed name too.
+- Every calculated line, the labour row included, has a **remove** button: the line comes off the quote — it is not on the **Price** card or the [document](#the-quote-document) and costs nothing — and the row stays, struck through and disabled. **Restore** puts it back, with the name and price it had.
 - **Add line** adds a free line with a name and a price and no project or file, after the production lines. Every added line needs a name (**Every added line needs a name.**) until you type one or remove the line; its remove button takes it back.
 - The typed names and prices are saved with the quote, and a quote opened later shows them again. A quote made by [importing a file](Import-and-Export) has none.
-- A print priced by hand has no project rows here: its one production line stays calculated. Its labour and any added lines can still be typed.
+- A print priced by hand has a row of its own at its calculated price, unless you type over it; it can be removed and restored like any calculated line. Its labour and any added lines can still be typed.
+- Quotes saved before version 6.6 have one **Uploaded files** line for all their files, and keep it until their price is worked out again (**Update**, or a change to the plates, projects, files or print by hand). Each file with a ticked plate then gets its own line. A price you had typed for **Uploaded files** goes to the first of them, with its name, and the others come off the quote, so the total stays the same. A typed name with no price is kept only when there is one such file.
 - Quotes saved before version 6.5 priced an added line as production. Updating made those lines **Other**, and gave the quote a **Tax on other** like its tax on production. The quote keeps the price it was saved with until you change its pricing; then the line is priced as **Other**. Change the kind back to **Production** to price it as before.
 
 ### A saved quote's page
 
-The header has **Create order**, and **Archive** and **Delete** with **Write**. **Create order** opens the new order with the quote already picked, its client and its total filled in, and every project of the quote added. See the Orders page.
+The header has **Create order**, and **Archive** and **Delete** with **Write**. **Create order** opens the new order with the quote already picked, its client and its total filled in, and every project of the quote added. Saving it asks on the order's page whether to send the client the order confirmation; nothing goes out until you press **Send** in its window. See the Orders page.
 
-Opening a saved quote shows the cost and price it was saved with, the same total as the list. While none of its projects changed, a line above **Production cost of one print** says **Prices as saved on** and the date, with an **Update** button.
+Opening a saved quote shows the cost and price it was saved with, the same total as the list. While none of its projects changed, a line at the top of the form says **Prices as saved on** and the date, with an **Update** button.
 
 When one of the quote's projects changed after the quote was saved, a notice there names it: "Vase changed after this quote was saved." It has two buttons:
 
@@ -292,16 +311,16 @@ Saving also keeps, for each line, what the [document](#the-quote-document) can s
 
 ![A quote document](images/quote-document.png)
 
-Under the save buttons of a saved quote, **Quote document** makes a PDF to hand to the client. It is made from the quote as saved, in your language, date format and currency, and laid out by a [document template](Documents#document-templates): its paper (A4 or Letter), layout and sections.
+The last section of the form, **Quote document**, makes a PDF to hand to the client. It is made from the quote as saved, in your language, date format and currency, and laid out by a [document template](Documents#document-templates): its paper (A4 or Letter), layout and sections.
 
-The quote uses the default template. When there is more than one quote template, the form has a **Document template** field: **Default (…)**, or one of the others. It is saved with the quote, so picking another one makes the document out of date until you generate it again. A quote whose template was removed uses the default. **Edit template**, under the field (or in its place when there is one template), opens the template the quote uses in [the template editor](Documents#the-editor), if your role has **Manage** on **Quotes, orders and clients**; leaving a quote with unsaved changes asks first.
+The quote uses the default template. When there is more than one quote template, this section has a **Document template** field: **Default (…)**, or one of the others, with **Edit template** next to it. It is saved with the quote, so picking another one makes the document out of date until you generate it again. A quote whose template was removed uses the default. **Edit template** opens the template the quote uses in [the template editor](Documents#the-editor), if your role has **Manage** on **Quotes, orders and clients**; leaving a quote with unsaved changes asks first. A new quote shows the field and the line **Save the quote first, then make its document here.**
 
-- **Generate document** makes it and downloads it. A new quote shows the button once it's saved.
-- **Download document** downloads it again. The line above says when it was made.
-- With changes you haven't saved, the button waits and says **Save first**: the document only shows what is saved.
-- **Save changes** after the document was made makes it out of date: the page says the quote changed since, **Download document** goes, and **Generate again** makes a new one. Archiving the quote doesn't.
-- **Generate again** also shows next to **Download document**, for when you changed your company details, logo or the template.
-- **Send quote** shows after **Generate again** once the document is up to date: see [Send a quote](#send-a-quote).
+- **Generate** makes it and downloads it. A new quote shows the button once it's saved. Once a document exists, the button is **Generate again** — for when you changed your company details, logo or the template too.
+- **Send** opens the send window. Pressable once the document is up to date: see [Send a quote](#send-a-quote).
+- **Download** downloads it again. The line above says when it was made. A link once the document is up to date, greyed out before that.
+- With changes you haven't saved, **Generate** and **Send** wait and say **Save first**: the document only shows what is saved.
+- **Save changes** after the document was made makes it out of date: the page says the quote changed since, **Send** and **Download** wait, and **Generate again** makes a new one. Archiving the quote doesn't.
+- Once a quote has a document, it shows under the buttons on the page, with the template editor's zoom controls. An out-of-date document still shows, with the line above saying it changed since.
 - **Couldn't make the document.** means the server refused it. Try again.
 
 What the built-in template holds (a template can change the paper, layout and colour; one made before version 6.5 also keeps its own title, logo size and texts):
@@ -313,12 +332,12 @@ What the built-in template holds (a template can change the paper, layout and co
 | **Quote** | The template's title, then on one line the **Number** (`2026/001`) on the left, the **Date** it was made in the middle and **Valid until** on the right margin |
 | **Client details** | The client's **VAT number**, **Email** and **Phone** (its mobile), on one line laid out the same way. Not shown with **No client**, or when a template made before version 6.5 turned it off |
 | Text above the lines | The template's text, if it has one |
-| Lines | One per project, named after it as the quote was saved (no project number) or after its [typed name](#quote-lines), then **Uploaded files**, then any [added lines](#quote-lines), then **Labor** — or the labour row's typed name. A print typed in by hand has one **Production** line; a quote with no project, files or typed-in print has none. The built-in template's columns are **Description**, **Qty** (the prints, or the labor hours), **Unit price**, **Tax** (the line's percent, with **incl.** when the price holds it) and **Amount**; a template can [show others](Documents#lines-table) |
+| Lines | One per part of the print: each project, named after it as the quote was saved (no project number) or after its [typed name](#quote-lines), each uploaded file named after it, the print typed in by hand, then any [added lines](#quote-lines), then **Labor** — or the labour row's typed name — holding the labor per print and the [project labor](#pricing) in one line. A quote with no part of the print has no production row, and a [removed](#quote-lines) line is not on the document: a removed labour leaves out the **Labor** row. The built-in template's columns are **Description**, **Qty** (the prints, or the labor hours), **Unit price**, **Tax** (the line's percent, with **incl.** when the price holds it) and **Amount**; a template can [show others](Documents#lines-table) |
 | Totals | With a discount: **Subtotal** (the lines) and one row per discount. With taxes: **Net**, one row per tax, then **Total**. The lines stay at full price. A template can [hide, order and rename](Documents#totals) these rows |
 | **Notes** | The quote's notes, over as many pages as they need |
 | Footer | The template's footer and the page number, on every page |
 
-A production line is the project's share of the production price of one print: its production cost, plus the failure margin and the markup in the same share. The shares are rounded down to the coin and the last production line takes what is left, so the lines add up to the price exactly. The labor line is the quote's labor; when hours × rate rounds differently, the difference is on it.
+A production line is a part's share of the production price of one print: its production cost, plus the failure margin and the markup in the same share. The shares are rounded down to the coin and the last production line takes what is left, so the lines add up to the price exactly. When a part is printed more than once per print, each calculated part is priced per copy and its line is that price at the prints times the part's own count. The labor line is the quote's labor and its project labor added together: one line with the hours and their rate when both have the same rate and hours × rate still gives each of them, else Qty `1` at the total. When hours × rate rounds differently, the difference is on it.
 
 A line with a [typed price](#quote-lines), an added line, and typed labour show their typed amounts as their own: Qty `1`, the typed price as the unit price, and no share of the margin or markup.
 
@@ -328,7 +347,7 @@ The PDF is kept with the quote in the data folder (`quote-docs`), so [backups](B
 
 ### Send a quote
 
-**Send quote**, under **Quote document**, emails the document to the client from the app. It shows once the document is up to date, and waits with **Save first** while you have unsaved changes. It opens a window:
+**Send**, under **Quote document**, emails the document to the client from the app. It is pressable once the document is up to date, and waits with **Save first** while you have unsaved changes. It opens a window:
 
 | Field | What it means | Required | Example |
 |---|---|---|---|
@@ -347,15 +366,15 @@ The PDF is kept with the quote in the data folder (`quote-docs`), so [backups](B
 - The **Preview** beside the message shows the email as it goes out, at **Desktop** or **Phone** width, and the line under them names the PDF: **Attached: 2026-001.pdf**. On a narrow screen, switch with **Write** and **Preview**.
 - **Edit template** opens the template in [Settings → Emails](Emails#the-editor). It shows for whoever has that right. A change there is used from the next time you open the window.
 - **Send** sends one email to everyone, with the PDF attached, through the mail server of [Emails](Emails#email-smtp), from its **From address**, and with the name shown in **From**. The address is always the mail server's; only the name changes.
-- A name changed in **From** is for that email only: the template keeps its own. Empty sends from the address alone. Up to 100 characters on one line, with no variable other than `{{company.name}}`; if it doesn't fit, the window says so and **Send** waits.
+- A name changed in **From** is for that email only: the template keeps its own. Empty sends from the address alone. Up to 100 characters on one line, with no variable other than `{{app.name}}` and `{{company.name}}`; if it doesn't fit, the window says so and **Send** waits.
 - With no mail server set up, the window says **Email isn't set up, so the quote can't be sent.**, with a link to set it up, and **Send** is greyed out.
 - When the mail server refuses the email, the window says **The email wasn't sent:** and its reason. Nothing is recorded, so you can fix it and press **Send** again.
 
-Once sent, the quote's page says **Sent on** the date and time **to** the addresses of **To**. A quote sent more than once also has a **History** list: each send with who sent it, its **To**, **Cc** and **Bcc**, the **From** it went out from (sends made before version 6.5 have none), the subject and the template.
+Once sent, the quote's page says **Sent on** the date and time **to** the addresses of **To**. Under the document, the **Sent emails** table lists every email the quote went out with, newest first: when it went, its subject, its **To** (Cc and Bcc count as **+n**, and the cell's hint shows all the addresses), who sent it, its attachments and their size. The subject opens the email's page, with its message, its files and **Send again** ([Email history](Emails#email-history)). A quote never sent has no such table.
 
-A quote you change and save after it was sent says **Changed since it was sent: generate the document again before sending it.** Its document is then out of date, so **Send quote** goes until you press **Generate again**, and the client gets the new one.
+A quote you change and save after it was sent says **Changed since it was sent: generate the document again before sending it.** Its document is then out of date, so **Send** is greyed out until you press **Generate again**, and the client gets the new one.
 
-The sends are kept with the quote, carried by [backups](Backups-and-Restore), and go when the quote is deleted. Sending an **Open** quote makes it **Sent** (see [Quote status](#quote-status)). A [quotes export](Import-and-Export) has two columns more, **Last sent** and **Last sent to**, which an import leaves out.
+Each email is kept with its message and the PDF, see [Email history](Emails#email-history), also when the quote is deleted, and [backups](Backups-and-Restore) carry it. Sending an **Open** quote makes it **Sent** (see [Quote status](#quote-status)). A [quotes export](Import-and-Export) has two columns more, **Last sent** and **Last sent to**, which an import leaves out.
 
 ## Worked example
 
@@ -374,6 +393,8 @@ A 2 hour print that uses 50 g of PLA, `0.5` hours of labor, for 3 prints:
 | **Markup** | 30 % of 1.31 = 0.393 | 0.39 |
 | **Price per print** | 1.31 + 6.00 + 0.07 + 0.39 | 7.77 |
 | **Total for 3 prints** | 7.77 × 3 | 23.31 |
+
+With `2` hours of project labor at `12.00`, the quote adds `24.00` once, whatever the prints: `23.31 + 24.00 = 47.31` in all.
 
 With a `23` percent tax added on both production and labor, labor is 3 × 6.00 = 18.00 and production is the rest, 23.31 − 18.00 = 5.31:
 
@@ -401,7 +422,7 @@ With an added line **Shipping** of kind **Other** at `5.00` and a `6` percent **
 ### Price a project
 
 1. Open **Quotes**, then **New quote**.
-2. Pick the **Project** and press **Add project**. Its plates appear with its saved setup.
+2. Pick the project in **Select a project**, type how many of it one print takes in **Nr. of prints** if it isn't one, and press **Add project**. Its plates appear with its saved setup.
 3. Open the file, tick the plates one print takes, and check each plate's printer and spools.
 4. Press **Slice**, and wait for **Every plate is sliced and up to date.**
 5. Set **Prints**, and the **Pricing** fields.
@@ -410,27 +431,27 @@ With an added line **Shipping** of kind **Other** at `5.00` and a `6` percent **
 ### Price several projects together
 
 1. Press **New quote**.
-2. Pick a project and press **Add project**. Do the same for each other project. Add `.3mf` files too if you need them.
-3. Tick the plates of each project (a file's checkbox ticks them all), press **Slice**, and set the **Pricing** fields.
-4. Save the quote. **Cost per project** shows what each project adds to one print.
+2. Pick a project in **Select a project** and press **Add project**. Do the same for each other project. Upload `.3mf` files too if you need them, with **Select a 3MF file** and **Upload file**.
+3. Tick the plates of each project (a file you add starts with all of them ticked), press **Slice**, and set the **Pricing** fields.
+4. Save the quote. **Cost per project and file** shows what each part adds to one print.
 
 ### Price a file you only have on your computer
 
-1. Press **New quote**, then **Add .3mf files**.
-2. Tick the plates, choose the printer and filament, and press **Slice**.
+1. Press **New quote**, then **Select a 3MF file** and **Upload file**. The file joins with all its plates ticked.
+2. Open its card, choose the printer and filament, and press **Slice**.
 3. Fill in **Pricing** and save the quote.
 
 ### Price a print with no file
 
 1. Press **New quote** and add no project.
-2. Under **Print typed in by hand** pick the printer, and enter the time, the grams and the price per kg.
+2. Open **Print by hand**, pick the printer, and enter the time, the grams and the price per kg.
 3. Fill in **Pricing** and save the quote.
 
 ### Hand a quote to a client
 
 1. Open the saved quote. Check **Valid until** and the notes, and press **Save changes** if you changed anything.
-2. Under **Quote document**, press **Generate document**. The PDF downloads.
-3. Press **Send quote**. Check **From** and **To** (the client's email, unless the template says otherwise), add **Cc** or **Bcc** if you want, pick a **Template**, and read the **Preview**.
+2. Under **Quote document**, press **Generate**. The PDF downloads and shows on the page.
+3. Press **Send**. Check **From** and **To** (the client's email, unless the template says otherwise), add **Cc** or **Bcc** if you want, pick a **Template**, and read the **Preview**.
 4. Press **Send**. The page says **Sent on** the date **to** the client.
 5. After any later change, press **Save changes**, then **Generate again**, and send it again.
 
@@ -440,11 +461,12 @@ Without a mail server, download the PDF and send it from your own mail program.
 
 1. Open the quote and press **Create order**.
 2. Check the order, which has the quote's client, projects and total, and save it. The quote becomes **Accepted**, unless it is **Canceled**.
+3. The order's page asks whether to send the client the order confirmation. **Send email…** opens its window; **Not now** sends nothing. See [Orders](Orders#emails).
 
 ### Give a client a lower price
 
 1. Open the quote, or fill in a new one.
-2. Under **Discount** in the **Pricing** card, switch on **Discount on production**, **Discount on labor** or both.
+2. Under **Discounts** in the **Pricing** card, switch on **Discount on production**, **Discount on labor** or both.
 3. Pick the **Discount type** and type the percentage or the amount.
 4. Save. The **Price** card shows the price before the discount, each discount and the total.
 
@@ -452,11 +474,11 @@ For a client who always gets one, set it on the client instead: see [Give a clie
 
 ### Charge your own price for a line
 
-1. Open the quote, or fill in a new one, and find the **Quote lines** block under **Valid until**.
+1. Open the quote, or fill in a new one, and find the **Quote lines** block in the **Overview** card.
 2. Type the line's name and price. The labour row's price sets the labour for the whole quote; **Add line** adds a line with no project or file. Pick its kind: **Production**, **Labor** or **Other** (see [Quote lines](#quote-lines)).
 3. Press **Save quote**. The **Price** card and the [document](#the-quote-document) use the typed values.
 
-To go back to the calculated price, press the row's reset button, or empty the field.
+To go back to the calculated price, press the row's reset button. An emptied price is `0`.
 
 ### Offer another amount of prints
 
@@ -476,13 +498,14 @@ To go back to the calculated price, press the row's reset button, or empty the f
 - A saved quote isn't marked outdated when a spool price, a filament preset, a material price or a printer or energy rate changes. Open it and press **Update** on the **Prices as saved on** line to take today's prices in.
 - Only plates that are sliced count. With some plates unsliced, the cost is too low, so slice them all first.
 - A spool or material with no price counts as free, and the cost shows the warning. Set the price for a true total.
+- Number fields take a comma or a period and show a comma. An empty one counts as `0`; **Prints** goes back to `1`, and an empty **Price per kg** is an unknown price.
 - A quote made by [importing a file](Import-and-Export) has no discount, no tax and no typed [lines](#quote-lines). A file that changes the pricing of a saved quote works both out again: the same discounts, and taxes with the same name and percent.
 - The failure margin and the markup are both on the production cost, never on labor or on [added lines](#quote-lines). A quote with only labor and added lines has neither.
 - Files you add are kept only with the quote. They don't become a project.
 - Money is shown in the currency of the settings. Changing the currency later changes the symbol only, not the amounts.
 - A [template](Documents) changes the paper, the layout, the parts and their order, the texts, the lines table's columns and the totals' rows. The table above is the built-in template.
 - Quotes from an [imported file](Import-and-Export) use the default template.
-- The document is made in the language and date format of whoever presses **Generate document**. The email's values are in those of whoever presses **Send quote**.
+- The document is made in the language and date format of whoever presses **Generate**. The email's values are in those of whoever presses **Send**.
 - An email to many people goes as one message: everyone in **To** and **Cc** sees the others. Put addresses in **Bcc** to keep them apart.
 - The PDF must get through the mail server's size limit. A quote's document is small, but a large logo makes it bigger.
 
@@ -494,14 +517,16 @@ To go back to the calculated price, press the row's reset button, or empty the f
 | **This doesn't exist, or you can't open it.** | It was deleted. Go back to **Quotes** |
 | **Set up a slicer in Settings → Integrations to slice.** | Connect a slicer, or type the print in by hand |
 | **Could not start slicing.** | Try again. The server log has the reason |
+| **Couldn't read that file. Only .3mf files can be added.** | Pick a `.3mf` file in **Select a 3MF file** and press **Upload file** again |
+| **…is already on this quote. Change its number of prints instead.** | The file is already on the quote: change its **Number of prints** on its card |
 | The material cost is too low | Set a price on the spool, or on the material or filament preset |
 | Wear and maintenance are `0` | The printer has no purchase price or no lifetime ([Printers settings](Printers-Settings#general)), **Count in costs** is off (see [Quotes settings](Quotes-Settings#printers)), or the plate's [Production cost](Projects#production-cost) switches them off |
 | Energy is `0` on some plates | Their **Energy** switch is off, or their printer has no power draw. The cost card says **Left out on some plates: energy.** for the first |
 | A quote can't be deleted | An order uses it. Archive it, or change the order first. See [Archive and delete](Archive-and-Delete) |
-| **Generate document** is greyed out with **Save first** | Press **Save changes**, then make the document |
+| **Generate** is greyed out with **Save first** | Press **Save changes**, then make the document |
 | The logo is missing from the document | The template has **Show the company logo** off, or the logo file couldn't be read. Upload it again in [Company branding](Settings-General#company-branding), as PNG, JPEG or SVG |
 | No **New quote** button | Your role has no **Write** on **Quotes, orders and clients** |
-| No **Send quote** button | The quote has no up-to-date document: press **Generate document** or **Generate again**. Or your role has no **Write** |
+| **Send** is greyed out | The quote has no up-to-date document: press **Generate** or **Generate again**. Or your role has no **Write** |
 | **Email isn't set up, so the quote can't be sent.** | Set up the mail server and tick **Send alerts here** in [Emails](Emails#email-smtp), or ask someone with the **Emails** right |
 | **The email wasn't sent:** and a reason | The mail server refused it. Check the reason (a wrong address, a login, a size limit) and the settings in [Emails](Emails#email-smtp), then send again |
 | **Send** is greyed out | An address is red (fix or remove it), there are more than 20 addresses, or the subject is empty |

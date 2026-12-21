@@ -24,7 +24,7 @@ Nothing. The app comes with four statuses.
 |---|---|---|---|
 | **Order statuses** | One status per line, in the order an order moves through them. The first is used for new orders | Yes | `Quoted` |
 
-The hint reads **One per line, in the order an order moves through them. The first is used for new orders. Known names (accepted, in_progress, done, canceled) are translated.**
+The hint behind the (i) icon reads **One per line, in the order an order moves through them. The first is used for new orders. Known names (accepted, in_progress, done, canceled) are translated.**
 
 The app starts with these, one per line:
 
@@ -42,6 +42,7 @@ They show as **Accepted**, **In progress**, **Done** and **Canceled**. Any other
 - The list can't be empty: **Save** asks for at least one line.
 - Put the status new orders should start with on the first line.
 - The statuses are filters in the **Status** column of [Orders](Orders#orders-list), and the choices in the order form and on the order's page.
+- Each of the four default statuses has its own email template in [Emails](Emails#email-templates). A status you add uses the **Order, other status** template.
 
 ## Common tasks
 

@@ -42,7 +42,7 @@ The list starts on the spools in play: the **Status** filter is set to **New** a
 | **Price** | What you paid. A grey price is an estimate from the material's **Default price per kg**, used when you gave no price paid |
 | The last column | **Archive** or **Restore** for the row, and the selection checkbox |
 
-Press a column header to sort. The list is sorted by **Remaining** at first. **Filament**, **Remaining** and **Status** have filters too.
+Press a column header to sort. The list is sorted by **Remaining** at first; **Filament** sorts by the name, without the number in front. **Filament**, **Remaining** and **Status** have filters too, and the **Filament** filter finds both, a number such as `012` or a word such as `red`.
 
 **Show archived** finds archived spools. You can tick rows to archive, restore or delete many at once. How this works, and what blocks a delete, is on [Archive and delete](Archive-and-Delete).
 
@@ -50,7 +50,7 @@ Press a column header to sort. The list is sorted by **Remaining** at first. **F
 
 ![The add spool form](images/wiki-spool-new.png)
 
-**Add spool** opens the form. On a spool's page, **Edit** opens the same form with its values, and the page's title says **Edit spool**. **Save spool** opens the spool's page, or the list for a new spool. **Cancel** goes back.
+**Add spool** opens the form. On a spool's page, **Edit** opens the same form with its values, and the page's title says **Edit spool**. **Save spool** opens the spool's page, or the list for a new spool. **Cancel** goes back. On a desktop the form lays its fields out two by two.
 
 ### Fields
 
@@ -60,7 +60,7 @@ Press a column header to sort. The list is sorted by **Remaining** at first. **F
 | **Brand** | The filament brand. **Add brand** next to it adds one | No | `Bambu Lab` |
 | **Material** | The material. **Add material** next to it adds one | Yes | `PLA` |
 | **Name** | The filament line. Leave it empty for the material alone | No | `PLA Basic` |
-| **Filament preset** | The slicer preset you print this spool with. The list shows the presets of the spool's material, grouped by slicer. **Automatic** (empty) lets the [slice setup](Projects#print-setup) find one from the brand, material and name, as it always did, and the hint under the field names what it finds. A preset you pick is offered first for this spool in the slice setup. Changing the material empties it, and deleting the preset sets it back to **Automatic** | No | `Bambu PLA Matte` |
+| **Filament preset** | The slicer preset you print this spool with. The list shows the presets of the spool's material, grouped by slicer. **Automatic** (empty) lets the [slice setup](Projects#print-setup) find one from the brand, material and name, as it always did, and the (i) icon next to the field names what it finds. A preset you pick is offered first for this spool in the slice setup. Changing the material empties it, and deleting the preset sets it back to **Automatic** | No | `Bambu PLA Matte` |
 | **Color** | The colour, picked on a colour chooser. It starts grey | Yes | Red |
 | **Color name** | What you call the colour | No | `Jade White` |
 | **Initial weight (g)** | The filament on a full spool. It starts at `1000`. Leave it empty if you don't know it yet: nothing is taken from the spool until you set it. Once you set it, it can't be emptied again | No | `1000` |
@@ -74,6 +74,8 @@ Press a column header to sort. The list is sorted by **Remaining** at first. **F
 | **Opened** | The day you opened it | No | `2026-05-10` |
 | **Location** | Where you keep it | No | `Shelf 2` |
 | **Tags** | Your own labels, when tags are on | No | `silk` |
+
+Beside **Purchased** and **Opened**, **Use today** fills the field with today's date.
 
 On an existing spool the remaining weight is not on the form. Change it with [**Adjust weight**](#adjust-the-weight) so the change is written in the history. If you change the initial weight, the remaining weight moves by the same amount.
 
@@ -122,7 +124,7 @@ Two tables list the **Projects** and the **Prints** that took filament from this
 4. Add a **Note** if you like.
 5. Press **Save**.
 
-The **History** list under the form has a line for each change with its date, the grams added or taken away, and the weight after it. A line is **Manual**, **Print** (a print took filament) or **Correction**, with your note. A new spool says **No changes yet.** If it fails, the dialog says **Couldn't adjust the weight.**
+The **History** list under the form has a line for each change with its date, the grams added or taken away, and the weight after it. A line is **Manual**, **Print** (a print took filament) or **Correction**, with your note. A **Correction** also comes from [Filament to review](Filament-Review#a-spool-with-too-little-filament) when you correct a spool's weight there; its note is the print's name. A new spool says **No changes yet.** If it fails, the dialog says **Couldn't adjust the weight.**
 
 ## Common tasks
 

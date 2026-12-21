@@ -50,7 +50,7 @@ The list shows the same projects as a table.
 |---|---|
 | **Project** | The picture, the name, which opens the project, and a link icon (**Open design page**) when the project has a design page. **Archived** and **Offline** labels show here too |
 | **Materials** | The materials of the project's models. A filter lists the materials found |
-| **Multicolor** | A check when the project uses more than one color. The filter has **Multicolor** and **Single color** |
+| **Cost** | The estimated production cost of its print setup, as the slice results add up. **No print setup yet** when the project has no setup. Sorting by it puts those first going up, and last going down |
 | **Slicing** | **Needs slicing** (in orange) or **Sliced**. Empty when no print setup exists. The filter also has **Not set up** |
 | **Last print** | When the project was last printed |
 | **Tags** | The project's tags, when tags are on |
@@ -213,9 +213,9 @@ Under it, a dot, the material and the grams for each filament slot. A model with
 
 ### Cost cards
 
-Next to the plates, two cards show the cost.
+Next to the plates, two cards show the cost. Until the project has prints, **Production cost of one print** takes the full width.
 
-**Production cost of one print** adds up one print of the whole project, from its sliced plates, using your default printer. It says which printer it used, or **multiple printers**, and shows the **Print time**, the **Material usage** (grams per spool, then the total per material) and the **Aggregated cost**. When only some plates are sliced, it says **2 of 4 plates are sliced; the estimate only counts those.** The material cost uses the spools or filaments you picked in the print setup, and the average price of the material when you picked none. A line warns when some filament has no price, and the cost is then too low.
+**Production cost of one print** adds up one print of the whole project, from its sliced plates, using your default printer. It says which printer it used, or **multiple printers**, and shows the **Print time**, the **Material usage** (grams per spool, then the total per material) and the **Aggregated cost**. When only some plates are sliced, it says **2 of 4 plates are sliced; the estimate only counts those.** The material cost uses the spools or filaments you picked in the print setup, and the average price of the material when you picked none. A line warns when some filament has no price, and the cost is then too low. The time, material and cost count each plate as many times as its **Prints** in the print setup times the file's **Prints**, so they follow the numbers you set there.
 
 With nothing sliced, the card says **No estimate yet. Set up and slice the print to see it.** with a **Print setup** button that opens the print setup on the edit page. A project in a folder it doesn't have now shows no estimate.
 
@@ -297,9 +297,11 @@ When the project's folder is on another computer, **Files** is a flat list of wh
 
 ## Print setup
 
-Print setup tells the app how to slice the project, so it can show print time, weight and cost. It is on the edit page, in the **Print setup** card, which only shows for a project with `.3mf` files in a working folder. The card says **Pick the plates one print of this project takes, and the process preset and filaments for each.**
+Print setup tells the app how to slice the project, so it can show print time, weight and cost. It is on the edit page, in the **Print setup** card, which only shows for a project with `.3mf` files in a working folder. The card's sections collapse: **Add files** (the file picker) and **Defaults** (the project-wide settings and the defaults for all plates) start closed, then the cards of the files you added stand under them, with an **Expand all** button above them. There is no **Files** section to open. On a narrow screen a card's name takes the first line, with its buttons and fields, and a plate's checkbox and picture, under it.
 
 ### Project-wide settings
+
+These two sit in the **Defaults** section, above the defaults for all plates.
 
 | Field | What it means | Required | Example |
 |---|---|---|---|
@@ -312,12 +314,16 @@ These two save with the project's **Save**, like the rest of the setup. **Slice*
 
 ### Plates
 
-Each `.3mf` file is a card with its plates inside, and each plate is a card of its own. Cards start closed, except those of a file or plate that changed or is gone. Press a card's header to open or close it, or use **Expand all** and **Collapse all** above the files.
+A file gets a card only once you add it. In **Add files**, pick a file (**Pick a file**, searchable as every dropdown in the app, lists the files not added yet) and press **Add**: its card appears under **Defaults**, with all its plates ticked. Add as many files as you like; a folder with many files stays short because only the added ones are listed. Each file's card has a remove button (a trash icon) on its right, for a file added by mistake: the file and its plates leave the setup, and the picker adds it back.
 
-Only a checkbox picks plates:
+Each added file is a card with its plates inside, and each plate is a card of its own. Cards start closed, except those of a file or plate that changed or is gone. Press a card's header to open or close it, or use **Expand all** and **Collapse all** above the files.
 
-- A file's checkbox ticks all its plates, or unticks them all. When only some are ticked it shows a dash, and a click ticks all of them.
-- A plate's checkbox ticks that plate alone.
+Each card's header also has a **Prints** field on its right: the file's, left of its trash icon, sets how many times the whole file is printed; a ticked plate's sets how many times that plate is printed. A plate counts as many prints as its own **Prints** times the file's, so a file printed 2 times with each of its 2 plates printed 3 times adds 2 × 3 + 2 × 3 = 12 prints, and the estimate counts each plate that many times.
+
+Only a plate's checkbox picks it, and it ticks that plate alone:
+
+- A file has no checkbox. To take a whole file off the print setup, press its remove button; to use it again, add it in **Add files**, and all its plates are ticked.
+- Untick all of a file's plates and its card stays, saying **0 of 2 plates**, until you remove it; after you save and open the setup again, a file with no plate ticked isn't listed.
 
 A file's header says **2 of 4 plates**, and shows a warning mark when one of its plates changed or is gone. A plate's header shows its picture and name. When the plate is ticked, it also shows its printer, the colors of its filament slots and its status:
 
@@ -362,7 +368,7 @@ What a plate's estimated cost counts, under the plate's lines and in [Defaults f
 
 ### Defaults for all plates
 
-Shown when a plate is ticked. Set the **Slicer**, **Printer**, **Printer preset**, **Process preset**, **Spool selection** and [Production cost](#production-cost) once, then press **Apply to 4 plates**. The production cost starts from the printer picked here. **Apply** puts the same printer, presets and production cost on every ticked plate. Each plate can still be changed after, for example plate 2 on another printer with its own hours.
+Shown when a plate is ticked. It holds two collapsable sections: **Configurations** (the **Slicer**, **Printer**, **Printer preset**, **Process preset** and **Spool selection**) and [Production cost](#production-cost). **Apply to 4 plates** sits outside both: it puts the same printer, presets and production cost on every ticked plate. The production cost starts from the printer picked here. **Reset values defaults** puts both sections back to what the settings say, without applying anything; press **Apply** to apply what you set. Each plate can still be changed after, for example plate 2 on another printer with its own hours.
 
 **Spool selection** says what **Apply** does with the spool of every slot on every ticked plate:
 
@@ -375,9 +381,11 @@ Shown when a plate is ticked. Set the **Slicer**, **Printer**, **Printer preset*
 | **Specific spool** | Every slot gets the spool picked in the list below |
 | **Clear spools** | Every slot is left with **No spool** |
 
-A slot's filament profile is the **Preset** picked for it, else the file's own, so **PLA Matte** and **PLA Basic** are different. A spool is of that profile when its brand and name are the profile's (a spool with no name counts as its material alone), or when the profile is the [Filament preset](Filament#fields) kept on the spool. A **Generic** profile also takes spools with no brand. Of two spools equally close, the one in use comes before a new one. With the three match choices, a slot with no spool to match is left empty, and a line says how many, for example **2 slots have no spool to match and were left empty.**
+A slot's filament profile is the **Preset** picked for it, else the file's own, so **PLA Matte** and **PLA Basic** are different. A spool is of that profile when its brand and name are the profile's (a spool with no name counts as its material alone), or when the profile is the [Filament preset](Filament#fields) kept on the spool. A **Generic** profile also takes spools with no brand. Of two spools equally close, the one in use comes before a new one. With the three match choices, a slot with no spool to match is left empty.
 
-Only spools you can print from take part: in use or new, not empty or archived. The match doesn't look at how many grams are left. A spool sets the price, never the filament preset: the hints under a slot show as when you pick it by hand.
+Every press of **Apply** says what it changed: **All 2 plates and 3 spool slots were changed.**, **2 plates and 3 spool slots were changed.** when some plates were already set that way, or **2 plates and 3 spool slots were changed; 1 plate and 1 spool slot have missing spools.** when some slots were left without a spool. When the spool selection changed no slot, it counts plates instead: **2 plates were changed.** or **2 plates were changed and 1 plate was not changed.** With nothing changed, **No plate or spool slot was changed.** or **No plates were changed.**
+
+Only spools you can print from take part: in use or new, not empty or archived. The match doesn't look at how many grams are left. A spool sets the price, never the filament preset: the hints behind the slot fields' (i) icons show as when you pick it by hand.
 
 ### Slice
 

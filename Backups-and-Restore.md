@@ -13,12 +13,13 @@ Making, downloading and deleting backups needs the backup right in **Settings**.
 | The database: printers, filament, prints, projects, costs, accounts, settings, logs, and the **Public address** | Your project files, the 3D files in your project folders |
 | Photos, thumbnails and quote files | Slicers you installed from the app. They are installed again on their own, see below |
 | Printer model images, and brand and filament brand logos | The saved **Host** and **Port** (`config.json`) |
+| The emails sent, with their attachments, see [Email history](Emails#email-history) | |
 | The hub's file versions, if there are any | |
 | User presets imported from a slicer config zip while the hub is off | |
 | System presets of a slicer config zip imported for a slicer on a connector computer, so the hub slices for it as before | |
 | `secret.key`, which protects saved logins | |
 
-Saved logins, such as Bambu Cloud, keep working after a restore because the backup holds their key. For the same reason, **keep backup files private**.
+Saved logins, such as Bambu Cloud, keep working after a restore because the backup holds their key. For the same reason, and because it holds the emails you sent, **keep backup files private**.
 
 Two things stay out on purpose:
 
@@ -47,7 +48,7 @@ Open **Settings** and go to the **Backup & export** section.
 | **Back up automatically every night** | Turns the 03:00 backup on or off | On |
 | **Automatic backups to keep** | How many automatic backups stay. The oldest are deleted. Manual, uploaded and update backups are never removed by this. 1 to 100 | 7 |
 
-Each backup in the list shows its date, its size, **Automatic** when it is one, and **Includes file versions** when it holds them. Next to it: **Download**, **Restore** (Admin only) and **Delete**.
+Each backup in the list shows its date, its size, **Automatic** when it is one, and **Includes file versions** when it holds them. Next to it: **Download**, **Restore** (Admin only) and **Delete**. After you click **Delete**, the button is greyed out, with a spinner if it takes longer than a second, until the backup is gone from the list.
 
 ## Make a backup
 

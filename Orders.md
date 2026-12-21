@@ -17,9 +17,10 @@ The right is **Quotes, orders and clients** (it covers quotes and clients too).
 | See the list and open an order | **Read** |
 | Make an order, change it, change its status, archive, restore or delete it | **Write** |
 | Add or remove its prints | **Write** on **Prints** too |
+| Send an email for a status | **Write**, with email set up in [Emails](Emails) |
 | Open the Orders settings | **Manage** |
 
-Works the same with or without a hub.
+Works the same with or without a hub. Everyone who can open an order also sees its emails' table; only **Write** sends.
 
 ## Before you start
 
@@ -71,7 +72,7 @@ The same table, with its own filter, also shows on a [client's page](Clients#cli
 
 ### Start from a quote
 
-Open a quote and press **Create order**. The form opens with the quote picked, its client and its total (tax included) already filled in, and every project of the quote added. Change anything, then press **Save**. See [A saved quote's page](Quotes#a-saved-quotes-page).
+Open a quote and press **Create order**. The form opens with the quote picked, its client and its total (tax included) already filled in, and every project of the quote added. Change anything, then press **Save**. The order's page then asks whether to send the client the order confirmation (see [Emails](#emails)). See [A saved quote's page](Quotes#a-saved-quotes-page).
 
 ## Order details
 
@@ -81,7 +82,7 @@ Open an order from the list. The title is its name, for example **Order 007**, w
 
 ### Status
 
-The **Status** box at the top of the card changes the status at once, without the form. It lists the statuses of [Orders settings](Orders-Settings). If the order has a status you later removed from the list, it still shows and stays pickable.
+The **Status** box at the top of the card changes the status at once, without the form. It lists the statuses of [Orders settings](Orders-Settings). If the order has a status you later removed from the list, it still shows and stays pickable. When the status changes, the page asks whether to send the client an email about the new status (see [Emails](#emails)); **Not now** closes the question and changes nothing else.
 
 ### Price, cost and margin
 
@@ -96,6 +97,16 @@ The **Status** box at the top of the card changes the status at once, without th
 | **Notes** | Your notes |
 
 The cost uses what each print saved. It only counts prints you linked, so a margin with no prints is the whole price. See [Prints](Prints#print-details) for how a print's cost is made.
+
+### Emails
+
+The **Emails** section sends one email per status, from its template in [Settings → Emails](Emails#email-templates), and lists the ones sent for the order. Sending one doesn't change the order.
+
+The page also asks whether to send an email when a new order is made from a quote, or when the status changes, with **Send email…** and **Not now**. **Send email…** opens the window for that status; nothing goes out until you press **Send** there. It only asks with email set up and **Write** on orders, and never asks for an import or a bulk change.
+
+With **Write**, there is one **Send “…” email** button per status, in the order of [Orders settings](Orders-Settings), plus the order's own status when you later removed it from the list. The button of the order's current status is the filled one. Each opens a window for its status, whatever the order's status is: the subject, message and recipients, filled from the status's template and editable there, as in [Send a quote](Quotes#send-a-quote); **Send** sends it. An order's email has no attachment. Without a mail server the buttons are off and the section says **Email isn't set up, so nothing can be sent.**
+
+Under them, everyone who sees the order gets the **Email history** table of its emails, with an **Order status** column: the status each email was about. Its **Subject** opens [the email's page](Emails#an-email). With none sent, the section says **No emails sent for this order yet.**
 
 ### Prints
 
@@ -178,3 +189,4 @@ You quoted a dragon print for `24.21` for 3 prints, and the client accepted.
 - [Quotes](Quotes)
 - [Projects](Projects)
 - [Prints](Prints)
+- [Emails](Emails)

@@ -17,7 +17,7 @@ Without **Write**, the table shows only **Print**, **Started**, **Filament** and
 
 ## Before you start
 
-- Have the spools you own in [Filament](Filament). The table offers only spools that are not archived and not empty.
+- Have the spools you own in [Filament](Filament). The table offers only spools that are not archived and not empty. A spool you kept in use at 0 g is offered too.
 - Decide how much should wait here with the review level. See [Review level](#review-level).
 
 ## Where it opens from
@@ -37,7 +37,7 @@ Each row is one filament slot of one print. With nothing waiting, the page says 
 |---|---|
 | **Print** | The print's number and name. It opens the print |
 | **Started** | When the print began |
-| **Filament** | The colour and material the printer reported, such as `PLA #C12E1F`, with a colour dot. **Unknown filament** if it reported none |
+| **Filament** | The colour and material the printer reported, such as `PLA #C12E1F`, with a colour dot. If the spool ran out during the print, it is what the slot held before it ran empty. **Unknown filament** if it reported none |
 | **Used** | The grams. A `~` and an input mean the grams are an estimate: a total scaled by how far the print got. For a print with an [unknown outcome](Prints#a-print-with-an-unknown-outcome) they are the file's whole total. Type the real grams there if you know them. An empty input that says **Unknown** means no source gave the grams: not the printer, its job file, the project plate or the print's other source. Type them before you assign the slot |
 | **Spool** | A list of spools to pick from, each with its color |
 | The last column | **Accept** or **Assign**, **Add new spool** and **Don't track** |
@@ -52,12 +52,21 @@ The list holds the spools that were opened on or before the print's day. Spools 
 
 | Button | What it does |
 |---|---|
-| **Accept** | Shown when the picked spool is the app's suggestion. It takes the grams from that spool |
-| **Assign** | Shown when you picked another spool. It takes the grams from that one. It is off until a spool is picked |
+| **Accept** | Shown when the picked spool is the app's suggestion. It takes the grams from that spool. If the spool has less than the slot used, a dialog opens first, see [A spool with too little filament](#a-spool-with-too-little-filament) |
+| **Assign** | Shown when you picked another spool. It takes the grams from that one. It is off until a spool is picked. If the spool has less than the slot used, a dialog opens first, see [A spool with too little filament](#a-spool-with-too-little-filament) |
 | **Add new spool** | Opens the new spool form with the colour and material filled in. The new spool is picked for the row, and you press **Assign** |
 | **Don't track** | Skips this slot. The grams stay on the print, but no spool is deducted. You can still pick a spool on [the print's form](Prints#filament-used) |
 
 If it fails, the page says **Couldn't assign that spool. Check that it has enough filament left.**
+
+### A spool with too little filament
+
+Pressing **Assign** or **Accept** on a spool that holds less than the slot used opens the dialog **Not enough filament on the spool**, with two choices:
+
+- **Other spools finished the print** - pick each **Next spool** in the order you used them; **Another spool** adds one more row, and **Add new spool** creates one. Every spool but the last gives all it has and is marked **Empty**, and the last takes the rest. The print gets one filament line per spool.
+- **The spool had more than recorded: correct its weight** - the weight is raised to what the print used, then taken; it is written as **Correction** and **Print** in the spool's history. Weights never go below 0 g.
+
+Then **Is … empty now?**: **Yes, mark it empty** marks the last spool **Empty**; **No, keep it in use** keeps it **In use** at 0 g, so you can pick it again on the next print. The same dialog opens for that next print if the spool is short again. It also applies when the last of several spools is short.
 
 ## Bulk actions
 
@@ -69,7 +78,7 @@ Tick rows, or the box in the header, and a bar shows the count with three button
 | **Assign a spool…** | Opens **Assign a spool to N slots**. Pick one **Spool** for all of them and press **Assign**. Slots the spool doesn't fit are left as they are and listed afterwards |
 | **Don't track** | Asks **Don't track N slots?** and says **The grams stay on the prints, but no spool is deducted. You can still pick a spool on each print's edit form.** Confirm with **Don't track** |
 
-After **Assign** or **Accept suggestions**, if some rows were blocked, the page says **Assigned X of Y** and lists each blocked row with the reason. Those rows stay ticked, so you can try another spool. A row with **Unknown** grams is always blocked here (**Type the grams used first**): type its grams and assign it on its own row.
+After **Assign** or **Accept suggestions**, if some rows were blocked, the page says **Assigned X of Y** and lists each blocked row with the reason. Those rows stay ticked, so you can try another spool. A row with **Unknown** grams is always blocked here (**Type the grams used first**): type its grams and assign it on its own row. A slot blocked because its spool is short: press **Assign** on its own row to split it or correct the weight.
 
 ## Review level
 
@@ -103,6 +112,18 @@ It is set for all prints in [Prints settings](Prints-Settings#review-of-automati
 2. Fill in the form and save it.
 3. Press **Assign** on the row.
 
+### Finish a print on another spool
+
+1. Press **Assign** on the row; the dialog **Not enough filament on the spool** opens.
+2. Keep **Other spools finished the print**, and pick each **Next spool** in the order you used them (**Another spool** adds one).
+3. Press **Assign** in the dialog. Every spool but the last is **Empty**, and the last takes the rest.
+
+### Correct a spool's weight
+
+1. Press **Assign** on the row; the dialog **Not enough filament on the spool** opens.
+2. Choose **The spool had more than recorded: correct its weight**, then answer **Is … empty now?**
+3. Press **Assign**. The spool's weight is corrected up to what the print used, then the grams are taken.
+
 ### Fix estimated grams
 
 1. Type the real grams into the input beside the `~`.
@@ -124,7 +145,7 @@ A Bambu LAN print whose job file couldn't be read gets its grams from the [Bambu
 
 - Nothing is charged until you decide. Weights in [Filament](Filament) stay as they were until then.
 - A line you chose **Don't track** for does not come back to this page. The print says **Not tracked** on its page, and you can still pick a spool for it on [the print's form](Prints#filament-used).
-- A spool learns its tag the first time a slot with that tag is charged to it. Picking the right spool here fixes a wrong one.
+- A spool learns its tag the first time a slot with that tag is charged to it, or when you load a spool that fits the slot's reading and has no other tag into it. Picking the right spool here fixes a wrong one.
 - To stop waiting for every print, set the review level to **Never** or switch **Track usage** off on a source. A slot with unknown grams, or of a print with an unknown outcome, still waits, so no spool is charged 0 g, or for a print that may have failed, by mistake.
 
 ## Problems and fixes
@@ -132,7 +153,7 @@ A Bambu LAN print whose job file couldn't be read gets its grams from the [Bambu
 | What you see | What to do |
 |---|---|
 | **Couldn't update the review list. Is the server running?** | Check that the app is running and reload |
-| **Couldn't assign that spool. Check that it has enough filament left.** | Pick a spool with more filament, or lower the grams |
+| **Couldn't assign that spool. Check that it has enough filament left.** | Pick a spool with more filament, lower the grams, or press **Assign** on the row and split the print or correct the weight |
 | The spool you want is not on the list | It is empty, archived, or was opened after the print's day |
 | No buttons, only the table | You need **Prints** with **Write** |
 
