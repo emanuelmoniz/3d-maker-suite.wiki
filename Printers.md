@@ -51,11 +51,11 @@ With no printers yet, the page says **No printers yet** and shows the same butto
 | **Power** | Typical power in watts |
 | The last column | **Archive** or **Restore** for the row, and the selection checkbox |
 
-Sort by pressing a column header. Each column has a filter too. **Monitoring** can be filtered by **Not monitored**, **Synced only**, **Idle**, **Printing**, **Paused**, **Offline**, **Machine offline** and **Source error**. **State** is filtered by your states.
+Search, filter and sort in **Filters & Order** above the list. Each column has a filter too. **Monitoring** can be filtered by **Not monitored**, **Synced only**, **Idle**, **Printing**, **Paused**, **Offline**, **Machine offline** and **Source error**. **State** is filtered by your states.
 
 Rows never jump by themselves. While the list is sorted or filtered by **Monitoring** and a printer's state changes, a message says **Some printers' states changed.** Press **Refresh the list** to reload it.
 
-**Show archived** finds archived printers. A person with **Manage** can tick rows to archive, restore or delete many at once. How these work, and what blocks a delete, is on [Archive and delete](Archive-and-Delete).
+The **Archived** filter finds archived printers: **Archived** for only those, **All** for both. A person with **Manage** can tick rows to archive, restore or delete many at once. How these work, and what blocks a delete, is on [Archive and delete](Archive-and-Delete).
 
 ## Add or edit a printer
 
@@ -249,7 +249,7 @@ Which printers can report status depends on the source. Klipper printers report 
 |---|---|
 | **Couldn't load printers. Is the server running?** | Check that the app is running, then reload the page |
 | **This doesn't exist, or you can't open it.** | It was deleted. Go back to the list |
-| **Another printer already has this number.** | Pick another number, or look in **Show archived** |
+| **Another printer already has this number.** | Pick another number, or look with the **Archived** filter |
 | A printer says **Synced only** and you want live status | Add a source on your network. See [Sources and sync](Sources-and-Sync) |
 | A print is not charged to a spool | It waits in **Filament to review**. Load the right spool in the slot |
 | Many things are wrong | See [Troubleshooting](Troubleshooting) |

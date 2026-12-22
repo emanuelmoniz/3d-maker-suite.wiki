@@ -18,13 +18,13 @@ Maintenance records can't be archived. They can be deleted one by one from [Main
 **Archive** hides an item from lists and pickers. Nothing else changes.
 
 - Its history stays, and stats, costs and spool weights still count it.
-- **Show archived** on a list finds it again, and **Restore** brings it back.
+- The **Archived** filter, the last filter button of a list, finds it again, and **Restore** brings it back. The filter starts at **Not archived**. Pick **Archived** to list only the archived items, or **All** to list them with the others (the button then says **With archived**). **Clear** sets it back to **Not archived**.
 - It keeps its name or number, so a new item can't take it. The "already taken" message says the other one may be archived.
 - Archiving resolves the item's open alerts.
 - A sync or import leaves an archived item alone.
 - Automatic slicing skips archived projects.
 - A printer with accessories installed, or an accessory that is installed, can't be archived. Remove the accessory from the printer first.
-- Printer, process and filament presets also keep old versions. **Show archived** lists them. An old version can't be restored while a newer one is in use.
+- Printer, process and filament presets also keep old versions. The **Archived** filter lists them. An old version can't be restored while a newer one is in use.
 
 ## Delete
 
@@ -65,7 +65,7 @@ A new row you set to **Skip** in a review of a source is remembered the same way
 ## Bulk actions
 
 1. Open a list. If you have **Manage** on the module, each row has a checkbox.
-2. Tick the rows, or tick **Select all matching rows, on every page** to take everything the filters list.
+2. Tick the rows, or tick **Select all matching rows, on every page** to take everything the filters list. The bar of ticked rows (**2 selected**) shows under the list's search and filters and stays in view with them while you scroll.
 3. Choose **Archive**, **Restore** or **Delete**. The number of rows is shown before you confirm.
 4. Confirm.
 

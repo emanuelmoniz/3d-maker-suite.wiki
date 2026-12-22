@@ -22,7 +22,7 @@ It works the same with or without a hub, and with or without user accounts. With
 
 The **Import** tab says **Data in another app or file? Download the template for what you want to import, copy your data into it, then upload it. Files you exported here earlier can be uploaded as they are.** Its (i) icons: next to **Download template** — **The template lists the columns and what to enter in each.**; next to **Upload a file** — **An .xlsx (the template), a .csv whose first row holds the column names, or a .json list of objects named like the columns. Nothing is saved until you confirm.**
 
-You can import 16 kinds of data. Pick one in **What to import**:
+You can import 19 kinds of data. Pick one in **What to import**:
 
 | Group | Kinds |
 |---|---|
@@ -30,6 +30,8 @@ You can import 16 kinds of data. Pick one in **What to import**:
 | Money | **Clients**, **Quotes**, **Orders**, **Order projects** |
 | Maintenance | **Maintenance types**, **Maintenance** |
 | Catalog | **Printer brands**, **Printer models**, **Filament brands**, **Filament materials** |
+| Templates | **Email templates**, **Document templates**, see [Templates from a file](#templates-from-a-file) |
+| History | **Emails**, see [Emails from a file](#emails-from-a-file) |
 
 ### Steps on the tab
 
@@ -65,9 +67,29 @@ The review opens at once. If the file can't be read, the tab says **Couldn't rea
 
 An unknown reference is an invalid row, and the message says which one is missing.
 
+### Templates from a file
+
+**Email templates** and **Document templates** are in the same **What to import** picker, as the files you export on the **Export** tab, see [Templates](#templates) below. Pick one, press **Upload a file** and pick the `.json`. Nothing is sent until you confirm, and a backup is taken first.
+
+- A table opens with one row per template: **Name** (a built-in is marked **Built-in**), **Type** and **What to do**.
+- **What to do** offers **Update mine**, **Create a new one** and **Skip** for a template you have, and **Create a new one** and **Skip** for one you don't. Every built-in is here, so it offers all three.
+- A template you have with the same values starts on **Skip**, with **The same as yours** under it. A built-in you changed starts on **Create a new one**.
+- **Update mine** writes the file's values over the template here; its place as the default for its type stays. A created template whose name one you have already has is imported as `<name> (imported)`.
+- The pictures a template uploaded come with it in the file. Your company logo isn't in the file: each server keeps its own.
+- The file works on another server too, to bring your templates over.
+
+### Emails from a file
+
+**Emails** is in the same **What to import** picker, as the file you export on the **Export** tab, see [Emails](#emails) below. Pick it, press **Upload a file** and pick the `.zip`. The (i) icon next to it: **The .zip file you exported from this list. Nothing is saved until you confirm.** The dialog names the file and says it adds the emails that aren't in your history yet, that nothing is sent, that the emails you have stay as they are, and that a backup is taken first.
+
+- Only what the history doesn't have is added; an email already here is left as it is. An import never sends anything.
+- The kind needs the **Emails** switch and **Quotes, orders and clients** at **Write**, because the file can carry every type of email. With only one of them it isn't in the Import tab's picker, though the [Export](#emails) tab may still offer it.
+- A link to a quote or an order is kept when that quote or order is here. On another server it usually isn't, and the email then keeps the name it was sent with, without a link.
+- The file has your clients' addresses and the messages you sent, so keep it where you keep your mail. It works on another server too, to bring your history over.
+
 ## Review rows
 
-After an upload, the **Review rows** screen shows the file's columns in the file's order. Each row has a status.
+After an upload, the **Review rows** screen shows the file's columns in the file's order. Each row has a status. The rows are cards: one line under the headers while they all fit, else several lines with the row's title on top and each other field under its label. The title is the row's own name — the file's **Title**, **Name** or **Model** column, in that order — or, without one, the row's number. It has no link and stays a cell you can edit.
 
 | Status | Meaning |
 |---|---|
@@ -77,10 +99,10 @@ After an upload, the **Review rows** screen shows the file's columns in the file
 | **Ambiguous** | Matches more than one item. Pick which one in **Update which** |
 | **Invalid** | A value is missing or wrong. The message says which. Fix the cell, or the file |
 
-Chips above the table filter by status, with their counts.
+Chips above the table filter by status, with their counts. **Filters & Order** above the list holds the search (the title's text), the column filters and the order; it starts closed and counts the filters that are on. In several lines, **select all** sits above the cards and each row's tick beside its title.
 
 - **Action.** Per row choose **Create**, **Update** or **Skip**, or **Use suggestion**. For matched rows, each column can overwrite the existing value with the file's, or keep your edits and fill the rest from the file.
-- **Edit a cell.** Click it. The input fits the kind of value: text, number, date, date and time, a list, a name (one you have, or a new one) or a colour. **Enter** or leaving the cell keeps the edit. **Escape** drops it. An edited cell has a bar on its left and an undo button. A value that can't be read shows its error as you type. **Id**, and the **Number** of an updating row, can't be edited.
+- **Edit a cell.** Every cell you can change is a box with a pencil, like the fields beside it; an empty one says **Empty**. Click it. A row on **Skip** shows its cells as plain text, as it imports nothing: pick **Create** or **Update** to change them. An **Invalid** row stays editable, to fix it. The input fits the kind of value: text, number, date, date and time, a list, a name (one you have, or a new one) or a colour. **Enter** or leaving the cell keeps the edit. **Escape** drops it. An edited cell has a coloured border and an undo button. A value that can't be read shows its error as you type. **Id**, and the **Number** of an updating row, can't be edited.
 - **Bulk edit.** Tick rows. A bar shows how many are selected, with **Clear** and **Bulk edit…**. The form has an **Action** and one field per column, each on **Don't change**, so only what you change is applied. **Apply** writes to the selected rows. Nothing is saved until **Import**. A row that still has a problem stays selected and says why. A new filter or status chip ends the selection.
 - **Import.** The button counts the rows, for example **Import 12 rows**. The dialog says **A backup is taken first. If any row fails, nothing is imported.** After it, the page says **Import finished: 10 created, 2 updated.** with a **View** link to the data. If it fails, it says **Couldn't import, so nothing was changed.** with the reason.
 
@@ -108,15 +130,37 @@ To fix many at once, tick the rows, open **Bulk edit…** and set **Folder** to 
 
 ## Export
 
-The **Export** tab's **Spreadsheet** card has the same columns as the import template, plus an `id` column.
+**What to export** on the **Export** tab lists the 16 kinds as spreadsheets, and the email and document templates and the emails as one file each, see [Templates](#templates) and [Emails](#emails) below.
 
-1. Pick **What to export**.
+### Spreadsheet
+
+The **Spreadsheet** card has the same columns as the import template, plus an `id` column.
+
+1. Pick **What to export** (one of the 16 kinds).
 2. Pick a **Format**.
 3. Press **Export**.
 
 The file is named like `Spools export.xlsx`. Edit it and upload it again on the **Import** tab: a row with an `id` updates that item. For a full copy of everything, take a [backup](Backups-and-Restore) instead.
 
 The brands, models, filament brands and materials tables in [Catalog](Catalog) have their own **Import** and **Export** buttons. They use the same flow. Export needs **Catalog** at **Read**, and Import **Catalog** at **Manage**.
+
+### Templates
+
+**Email templates** and **Document templates** are in the same **What to export** picker, but not in the table of kinds above: a template's sections and pictures don't fit a spreadsheet. Picking one turns the card into **File** — **Upload it on the Import tab, here or on another server. Your company logo isn't in the file.** — with no **Format**. **Export** then downloads one `.json` file with every template of that kind, the built-ins included, and the pictures the templates uploaded, in base64. The file is named like `Email templates export.json`.
+
+Your company logo isn't in the file: it belongs to the company, not to the templates, and each server keeps its own.
+
+### Emails
+
+**Emails** is in the same **What to export** picker, and not in the table of kinds above: an email's files don't fit a spreadsheet. Picking it turns the card into **File** — **One .zip file with every email you may see, its message and its attachments.** — with no **Format**. **Export** then downloads `Emails export.zip` with every email of the [history](Emails#email-history) you may read, oldest first: its message as it was sent, who it went to, the quote or order it was about, the template it came from and the files it carried. Each file is in it once, under the name of its own content, however many emails carried it; a file a [clean](Emails#cleaning) took out isn't in it, and its email says so.
+
+The file has your clients' addresses and the messages you sent, so keep it where you keep your mail. Which emails are in it is the same as what you see in the history: the **Emails** switch for an alert's and a test's, **Quotes, orders and clients** at **Read** for a quote's and an order's. Without one of them, the kind isn't in the picker.
+
+| Kind | Who may export |
+|---|---|
+| **Emails** | the role with the **Emails** switch, or **Quotes, orders and clients** at **Read** |
+| **Email templates** | the role with the **Emails** switch |
+| **Document templates** | **Quotes, orders and clients** at **Manage** |
 
 ## Source review
 
@@ -207,6 +251,9 @@ Only `.json` and `.png` files are read. The zip must be under 100 MB. **Upload a
 | What you see | What to do |
 |---|---|
 | **Couldn't read that file.** | Use the template, a CSV with a header row, or a JSON list |
+| **This isn't a file with these templates.** | Export one on the **Export** tab, then upload it |
+| **This isn't a file with emails.** | Export one on the **Export** tab, then upload it |
+| **The file is too large to import.** | The history is too big for one file: [clean](Emails#cleaning) older emails, then export and import again |
 | **Couldn't build the template. Is the server running?** | Check that the server is up, then try again |
 | **Not found, or matches more than one** | Give the number or the exact name of a thing that exists once |
 | **This spool was opened after the print started** | Pick another spool, or none |

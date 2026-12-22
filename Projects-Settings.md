@@ -28,7 +28,7 @@ The first card, **Project folders**, lists the folders the app watches for proje
 
 With no folder yet, only the buttons show. **Add folder** opens the folder's own page, see [Project folders](Project-Folders#add-or-edit-a-folder).
 
-Once there is a folder, a table appears. Click a column header to sort.
+Once there is a folder, a table appears. Search, filter and sort in **Filters & Order** above it.
 
 | Column | What it shows |
 |---|---|
@@ -36,7 +36,7 @@ Once there is a folder, a table appears. Click a column header to sort.
 | **Machine** | **This server**, or the name of the computer the folder is on |
 | **Projects** | How many projects live in this folder |
 | **Auto slice** | **On** or **Off**. See [Auto slice](Project-Folders#slicing) |
-| Trash button | **Remove** the folder from the app, after you confirm |
+| **Actions** | **Remove** the folder from the app, after you confirm |
 
 **Remove this project folder?** says **… stops being watched. Its files stay where they are.** Nothing on disk is deleted. If projects still use the folder, it says **Projects still use this folder, maybe archived ones. Unlink or delete them first, then remove it.**
 

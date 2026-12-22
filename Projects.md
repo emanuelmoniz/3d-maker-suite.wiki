@@ -38,41 +38,35 @@ With no projects yet, the page says **No projects yet** and **Add the folders th
 
 A project is named by its number and name, for example `001-Dragon`.
 
-### Grid and list
+### The list
 
-Two buttons at the right switch between **Grid view** and **List view**. The app remembers your choice on this device.
-
-The grid shows one card per project: its picture, its name, and under it the materials, with **Multicolor** when it uses more than one color. A card with no picture shows a folder icon. An **Archived** label shows on archived projects. Press a card to open the project.
-
-The list shows the same projects as a table.
+The projects show as one list of cards. A project's pictures are on its page. On a long list the **Filters & Order** card with the search, the filters and the order stays at the top of the window while you scroll.
 
 | Column | What it shows |
 |---|---|
-| **Project** | The picture, the name, which opens the project, and a link icon (**Open design page**) when the project has a design page. **Archived** and **Offline** labels show here too |
-| **Materials** | The materials of the project's models. A filter lists the materials found |
+| **Project** | The name, which opens the project, and a link icon (**Open design page**) when the project has a design page. **Archived** and **Offline** labels show here too |
+| **Materials** | The materials of the project's models, then **Multicolor** when it uses more than one color. A filter lists the materials found |
 | **Cost** | The estimated production cost of its print setup, as the slice results add up. **No print setup yet** when the project has no setup. Sorting by it puts those first going up, and last going down |
 | **Slicing** | **Needs slicing** (in orange) or **Sliced**. Empty when no print setup exists. The filter also has **Not set up** |
-| **Last print** | When the project was last printed |
 | **Tags** | The project's tags, when tags are on |
-| **Files** | How many files the project has, or **No folder** |
 | The last column | **Archive** or **Restore**, and the selection checkbox for people with **Manage** |
 
-Press a column header to sort, and use the filter in a header to narrow the rows. How the checkboxes, **Archive**, **Restore** and **Delete** work is on [Archive and delete](Archive-and-Delete).
+How the checkboxes, **Archive**, **Restore** and **Delete** work is on [Archive and delete](Archive-and-Delete).
 
 ### Filters
 
-Above the grid:
+As in every list, the search, the filters and the order are in the **Filters & Order** card above the table:
 
-| Filter | What it does |
+| Control | What it does |
 |---|---|
-| **Search projects** | Finds projects by name |
-| **Filter by tag** | Only projects with that tag. Shown when tags are on |
-| **Filter by material** | Only projects that use that material. Shown when any project has a material |
-| **Filter by slicing** | **Sliced or not**, **Needs slicing** or **Sliced** |
-| **Sort by** | **Name (A–Z)**, **Name (Z–A)**, **Last printed (newest)** or **Last printed (oldest)**. It starts at **Name (Z–A)**, so the highest number comes first |
-| **Show archived** | Adds archived projects to the list |
+| **Search by Project** | Finds projects by name |
+| **Materials** | Only projects that use the materials you tick |
+| **Slicing** | **Needs slicing**, **Sliced** or **Not set up** |
+| **Tags** | Only projects with that tag. Shown when tags are on |
+| **Order** | By **Project** or **Cost**. It starts at **Project**, descending, so the highest number comes first |
+| **Archived** | **Not archived** (the default), **Archived** for only the archived projects, or **All** for both |
 
-**Clear filters** resets them. When nothing matches, the page says **No projects match these filters.** In the list view, the filters sit in the column headers.
+**Clear** resets them. When nothing matches, the table says **No results**.
 
 The filters are kept in the address, so you can bookmark a filtered list.
 
@@ -474,12 +468,12 @@ If you leave the page without pressing **Save**, it asks **Leave without saving?
 | What you see | What to do |
 |---|---|
 | **No projects yet** | Add folders in Projects settings and scan, or press **New project** |
-| A project is missing from the list | Check **Show archived** and the filters. Without **See everyone's projects**, you only see your own |
+| A project is missing from the list | Check the **Archived** filter and the others. Without **See everyone's projects**, you only see your own |
 | **Folder not found:** and a path | The folder is gone or not mounted. Mount it, or fix the path in Projects settings. Its projects stay |
 | **1 folder could not be read.** | The app has no right to read it. Check the folder's permissions |
 | **The project folder was not found** | Use **Recreate folder**, **Link another folder…** or **Unlink folder** |
 | **Couldn't save the project. Check the folder path and the link.** | The folder path doesn't exist, or the design page isn't a web address |
-| **Another project already has this number. It may be archived.** | Pick another number, or look for the other project with **Show archived** |
+| **Another project already has this number. It may be archived.** | Pick another number, or look for the other project with the **Archived** filter |
 | No **Edit**, **Upload files** or **Rename** | You can't change this project: no **Write** on **Projects**, someone else owns it, or its folder is on a workstation |
 | The 3D preview shows a picture and a note | See [3D preview](#3d-preview) |
 | **No estimate yet.** | Set up and slice the print. See [Print setup](#print-setup) |

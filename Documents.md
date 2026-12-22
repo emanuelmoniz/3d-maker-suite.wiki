@@ -30,7 +30,7 @@ The tab is titled **Documents**. **New template** at the top right asks where to
 
 A template sets a document's paper, layout, title, colour and texts. Each template has a **type** (for now only **Quote**), and one template of each type is the **Default**. A [quote](Quotes#the-quote-document) uses the default template, unless it picks another in its **Document template** field.
 
-The table starts with the built-in **Quote** template, on A4. As in every list, the search and filters are in the column headers: the filter button next to **Name** finds templates by name, and the ones next to **Type**, **Paper** and **Layout** show only the templates you tick. **Clear filters** under the table shows them all again.
+The table starts with the built-in **Quote** template, on A4. As in every list, the search and the filters are in **Filters & Order** above the table: the search box finds templates by name, and the filter buttons next to it — **Type**, **Paper** and **Layout** — show only the templates you tick. **Clear** shows them all again. Every template exports as one `.json` file with its pictures, see [Import and export](Import-and-Export#templates).
 
 | Column | What it shows |
 |---|---|
@@ -42,7 +42,7 @@ The table starts with the built-in **Quote** template, on A4. As in every list, 
 | **Updated** | When the template last changed |
 | **Actions** | The buttons below |
 
-Click a column's header to sort by it.
+Sort with **Order** in **Filters & Order** above the list, or click a column's header.
 
 | Button | What it does |
 |---|---|
@@ -79,7 +79,7 @@ The settings fold into blocks, to keep the page compact: the first block is open
 | **Layout** | Where the client's address goes. **EU envelope (DL)** (the default): in the right window of a European DL envelope (110 mm from the left, 50 mm from the top, 85 × 40 mm). **US envelope (#10)**: in the left window of a US #10 envelope with the page folded in three (7/8 in from the left, 2 in from the top, 4 1/2 × 1 1/8 in). **Blank**: no window, and the most room for [placed sections](#placing-a-section). When you change it, a note behind the (i) icon next to the field says what happened to the window: between the envelopes it moves and keeps its text; to **Blank** its text becomes a **Text** section at the top of the header; from **Blank** an empty **Envelope window** section is added to the header | Yes | `US envelope (#10)` |
 | **Margins** | **Top**, **Right**, **Bottom** and **Left**, in mm, from 0 to 60 | Yes | `20` |
 | **Text size** | In points, from 6 to 16: the size of every text that doesn't set its own | Yes | `9.5` |
-| **Accent color** | The colour of headings, the line under the lines table's header and the line over the total | Yes | Blue |
+| **Accent color** | The colour of headings, the line under the lines table's header and the line over the total. **Use the default accent color** takes the accent of [Settings](Settings-General#appearance), or with user accounts the one in [Company branding](Settings-General#company-branding), and follows it when it changes; a document already made keeps its colour until **Generate again** | Yes | Blue |
 | **Generic client name** | Who the document is for when the quote has no client: the document names them where it names the client. Starts as `Final consumer` | Yes | `Walk-in` |
 | **Logo** | Your [company logo](Settings-General#company-branding), with a link to change it. Its size and place are set on the **Image** section | No | |
 | **Header on** | **The first page only** or **Every page**. Either way, [page numbers](#page-numbers) in it are the page's own | Yes | `Every page` |
@@ -260,6 +260,10 @@ A change to a template shows on the next document you make. Documents made befor
 
 1. Open **Settings**, then **Documents**.
 2. Press the reset arrow on **Quote**. It is the shipped template again, and stays the default if it was.
+
+### Bring your templates from another server
+
+Export them there and import them here, see [Import and export](Import-and-Export#templates-from-a-file).
 
 ## Related settings
 

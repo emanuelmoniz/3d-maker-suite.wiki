@@ -37,15 +37,12 @@ When imported prints have filament slots that no one has matched to a spool, a l
 | **Print** | The print's number and name. It opens [the print's page](#print-details) |
 | **Project** | The project, as a link, or **No project** |
 | **Started** | When the print began |
-| **Printer** | The printer, with an **Archived** label if it is archived |
+| **Printer** | The printer's name, which opens its page, with an **Archived** label if it is archived |
 | **Outcome** | **Success**, **Failed**, **Cancelled** or [**Unknown**](#a-print-with-an-unknown-outcome), and the failure reason if there is one. Failed and cancelled show in red, unknown in amber |
 | **Tags** | The print's tags, when tags are on |
-| **Duration** | How long it took. A duration that begins with `~` is an estimate, see [Estimated durations](#estimated-durations) |
-| **Filament** | The grams used, all spools together |
-| **Cost** | The total cost. Open it to see the breakdown |
 | The last column | **Archive** or **Restore** for the row, and the selection checkbox |
 
-Press a column header to sort. The list is sorted by **Print**, highest first. **Print**, **Project**, **Started**, **Printer**, **Outcome** and **Duration** have filters too. In the **Duration** filter, type minutes. **Show archived** finds archived prints. You can tick rows to archive, restore or delete many at once. How this works is on [Archive and delete](Archive-and-Delete).
+Search, filter and sort in **Filters & Order** above the list. The list is sorted by **Print**, highest first. **Print**, **Project**, **Started**, **Printer** and **Outcome** have filters too. To filter by part of a name, type it in the **Project** or **Printer** filter and press **Apply** without ticking any: the list shows every print whose project or printer has that text in its name. The **Archived** filter finds archived prints: **Archived** for only those, **All** for both. You can tick rows to archive, restore or delete many at once. How this works is on [Archive and delete](Archive-and-Delete).
 
 ## Add or edit a print
 
@@ -142,7 +139,7 @@ A slot with no spool says **Waiting for review** or, if you chose not to track i
 
 ### Cost card
 
-The breakdown of what the print cost: **Material**, **Energy**, **Printer wear** and **Maintenance** (the last two when they count in costs), then **Total cost**. When some filament has no price, a line says how much, because the material cost is then too low. A slot with unknown grams counts for nothing, and a line says how many there are. The same breakdown opens from the **Cost** column of the list. The figures come from [Quotes settings](Quotes-Settings).
+The breakdown of what the print cost: **Material**, **Energy**, **Printer wear** and **Maintenance** (the last two when they count in costs), then **Total cost**. When some filament has no price, a line says how much, because the material cost is then too low. A slot with unknown grams counts for nothing, and a line says how many there are. The figures come from [Quotes settings](Quotes-Settings).
 
 ## Common tasks
 

@@ -30,7 +30,9 @@ The page header has two buttons:
 
 Under the tabs, a line says where rows come from. A row of small buttons under it jumps to each table of the view, in page order.
 
-Every table has the same kind of controls. Press a column header to sort. Columns with a filter let you narrow the rows. **Show archived** finds archived rows. You can tick rows to archive, restore or delete many at once. How this works, and what blocks a delete, is on [Archive and delete](Archive-and-Delete).
+Every table has the same kind of controls. Above every list, **Filters & Order** opens the search, the filters and the order; it starts closed and counts the filters that are on, as **Filters & Order (2)**. The order it shows is the list's own at first, by name on most lists. Each row is a card: on one line under the column headers when the list has room, else, on a narrow screen, over several lines with the row's name on top and each other value under its label. A row you can tick has its box at the left of the card, and the values line up under the name. The **Archived** filter finds archived rows: **Archived** for only those, **All** for both. You can tick rows to archive, restore or delete many at once. How this works, and what blocks a delete, is on [Archive and delete](Archive-and-Delete).
+
+![The Prints list on a phone, its cards over several lines](images/wiki-list-phone.png)
 
 Each table has its own **Sync** button too. It runs only that table.
 
@@ -58,7 +60,7 @@ The printer brands. **Add brand** opens [the brand form](#printer-brand-form).
 
 | Column | What it shows |
 |---|---|
-| **Name** | The brand, with its logo. For roles that can manage, it opens the edit form |
+| **Name** | The brand. For roles that can manage, it opens the edit form |
 | **Website** | The address of the brand's website. It opens in a new tab |
 | **Slicer** | The slicers whose presets use this brand |
 | **Source** | Where the row came from |
@@ -70,7 +72,7 @@ The models of each brand. **Add model** opens [the model form](#printer-model-fo
 
 | Column | What it shows |
 |---|---|
-| **Model** | The model, with its picture. It opens the edit form |
+| **Model** | The model. It opens the edit form |
 | **Brand** | The model's brand |
 | **Typical power** | The power in watts that new printers of this model start with |
 | **Slicer** | The slicers whose presets use this model |
@@ -114,7 +116,7 @@ The slicer's filament presets. They have no add button. The columns are explaine
 
 A form opens from an **Add** button, or from a row's name. The back arrow goes back to the table the row is in. **Save** keeps your changes and **Cancel** goes back. Rows that exist already also have **Archive** and **Delete** in the header.
 
-If you save a name that is used already, the form says **An entry with this name already exists. It may be archived.** Look for it with **Show archived**.
+If you save a name that is used already, the form says **An entry with this name already exists. It may be archived.** Look for it with the **Archived** filter.
 
 ### Printer brand form
 
@@ -174,7 +176,7 @@ The same fields as the printer brand form: **Name**, **Website** and **Logo**.
 ### Hide something you don't use
 
 1. Find the row and press **Archive**.
-2. It no longer shows in the pickers. **Show archived** finds it again, and **Restore** brings it back.
+2. It no longer shows in the pickers. The **Archived** filter finds it again, and **Restore** brings it back.
 
 ## Related settings
 
@@ -195,7 +197,7 @@ The same fields as the printer brand form: **Name**, **Website** and **Logo**.
 | The add buttons don't show | Your role has no **Manage** on **Catalog** |
 | **Sync all** doesn't show | No source has a catalog table on **Auto**, or your role can't run syncs |
 | A name can't be changed | A slicer brought the row. Its name is locked |
-| **An entry with this name already exists** | Look for it with **Show archived**, then restore it |
+| **An entry with this name already exists** | Look for it with the **Archived** filter, then restore it |
 | A table is empty | Add rows by hand, or connect a slicer. See [Catalog settings](Catalog-Settings#sources) |
 
 ## Related pages

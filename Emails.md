@@ -67,7 +67,7 @@ Each email is built from a template: a **Subject** and a **Message** made of sec
 
 Each type has a **Built-in** template. You can edit it, but not remove it: the reset arrow brings back its shipped subject and message. The order types are sent from the **Emails** section on an order's page: one button per status opens that status's email, see [Orders](Orders#emails).
 
-As in every list, the search and filters are in the column headers: the filter button next to **Name** or **Subject** finds templates by what they contain, and the one next to **Type** shows only the types you tick. **Clear filters** under the table shows them all again.
+As in every list, the search and the filters are in **Filters & Order** above the table: the search box finds templates by name, the **Subject** filter finds them by what they contain, and **Type** shows only the types you tick. **Clear** shows them all again. Every template exports as one `.json` file with its pictures, see [Import and export](Import-and-Export#templates).
 
 | Column | What it shows |
 |---|---|
@@ -78,7 +78,7 @@ As in every list, the search and filters are in the column headers: the filter b
 | **Updated** | When the template last changed |
 | **Actions** | The buttons below |
 
-Click a column's header to sort by it. The buttons at the end of each row:
+Sort with **Order** in **Filters & Order** above the list, or click a column's header. The buttons at the end of each row:
 
 | Button | What it does |
 |---|---|
@@ -108,7 +108,7 @@ The settings fold into blocks, as in the [document editor](Documents#the-editor)
 | **Sender name** | The name the mailbox shows as the sender of this email. Empty uses the **Sender name** of the mail server above. Up to 100 characters, on one line; `{{app.name}}` and `{{company.name}}` are the only variables it takes | No |
 | **To**, **Cc**, **Bcc** | **Quote** and order templates only: who the send window starts with, see [Recipients](#recipients) | No |
 | **Subject** | The email's subject, on one line. The variables under it go in where the cursor is | No |
-| **Look** | **Width (px)** of the message on a large screen (400 to 800; phones use their own width), **Text size (pt)**, **Accent color** (links, and buttons without a color of their own) and **Background color** around the message | Yes |
+| **Look** | **Width (px)** of the message on a large screen (400 to 800; phones use their own width), **Text size (pt)**, **Accent color** (headings, links and buttons without a color of their own) and **Background color** around the message. **Use the default accent color** takes the accent of [Settings](Settings-General#appearance), or with user accounts the one in [Company branding](Settings-General#company-branding), and follows it when it changes; emails already sent stay as they were | Yes |
 
 **Message** lists the sections, top to bottom. **Add** lists the ones an email takes; the new section goes under the selected one, or last. The handle, the arrows, copy and bin work as in the [document editor](Documents#zones-and-sections).
 
@@ -169,12 +169,13 @@ Since version 6.6, every email the app sends is kept: alerts, tests and quotes, 
 - Deleting a quote keeps its emails.
 - The same attachment is stored once, however many emails carried it, such as your logo. The files are in the data folder (`email-files`), and [backups](Backups-and-Restore#what-a-backup-holds) hold the emails and their files.
 - The mail server's login and password are never part of it.
+- The emails you may read leave the app as one `.zip` file, each with its message and its files, and come back on the **Import** tab of [Import and export](Import-and-Export#emails-from-a-file), which adds them to the history without sending anything.
 
 You also see a quote's emails on its page, under **History**, see [Send a quote](Quotes#send-a-quote). An order's emails are on its page too, in its **Emails** section, with the status each was about, see [Orders](Orders#emails).
 
 ### The history table
 
-The **Email history** table lists every email, newest first. As in every list, the filters and sorting are in the column headers.
+The **Email history** table lists every email, newest first. The search box in **Filters & Order** above the table finds emails by their subject, and the other columns have filters (sent date, type, recipient, quote or order, sender, size).
 
 | Column | What it shows |
 |---|---|
@@ -275,6 +276,10 @@ A change typed in the **Send quote** window goes into that one email only.
 
 1. Press the copy button on a template, and edit the copy.
 2. Press the star on the one to use.
+
+### Bring your templates from another server
+
+Export them there and import them here, see [Import and export](Import-and-Export#templates-from-a-file).
 
 ## Limits and tips
 

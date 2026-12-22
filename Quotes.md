@@ -45,7 +45,7 @@ The table is called **Saved quotes**:
 | **Total** | What the client pays for all the prints, after discounts and with tax included, in your currency. A quote with tax shows **Net** under it |
 | **Status** | Where the quote stands, as a pill: **Open**, **Sent**, **Accepted**, **Canceled** or **Expired**; see [Quote status](#quote-status). Sorts in that order, and filters by one or more statuses |
 
-The list starts with the newest number first. Click a heading to sort. **Show archived**, archive, restore and delete work as on every list; see [Archive and delete](Archive-and-Delete). A quote can't be deleted while an order uses it. Archive it instead.
+The list starts with the newest number first. Search, filter and sort in **Filters & Order** above the list. To filter by part of a name, type it in the **Client** or **Projects** filter and press **Apply** without ticking any: the list shows every quote whose client or project has that text in its name. The **Archived** filter, archive, restore and delete work as on every list; see [Archive and delete](Archive-and-Delete). A quote can't be deleted while an order uses it. Archive it instead.
 
 The same table, with its own filter, also shows on a client's page and a [project's page](Projects#saved-quotes-and-orders). A section there only shows when there are quotes. A quote with several projects shows on each of their pages.
 
@@ -131,9 +131,9 @@ The **Pricing** card starts with **Prints** and its hint, **How many times the w
 |---|---|---|---|
 | **Prints** | How many prints the client wants. It multiplies everything above | Yes | `3` |
 | **Labor (hours per print)** | Your time for one print | No | `0.5` |
-| **Labor rate per hour** | Starts at the default of the settings | No | `12.00` |
+| **Labor rate per hour** | Starts at **Labor rate (per hour)** in [Quotes settings](Quotes-Settings#costs) | No | `12.00` |
 | **Project labor (hours)** | Work done once for the whole quote, such as design or setup. The number of prints doesn't multiply it; it is added to the labor per print | No | `1.5` |
-| **Project labor rate (per hour)** | Starts at the default of the settings | No | `12.00` |
+| **Project labor rate (per hour)** | Starts at **Project labor rate (per hour)** in [Quotes settings](Quotes-Settings#costs) | No | `12.00` |
 | **Failure margin (%)** | Covers failed prints. Added on production cost only, so a quote with nothing produced has none | No | `5` |
 | **Markup on production cost (%)** | Your profit. Added on production cost only | No | `30` |
 

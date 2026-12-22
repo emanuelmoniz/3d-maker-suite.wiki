@@ -75,7 +75,7 @@ The **Accounting** switch is for the Admin role and is on by default. It reads *
 
 Turned off:
 
-- The menu loses its **Accounting** group (**Quotes**, **Orders** and **Clients**), and Settings loses its [Accounting](Accounting-Settings) and [Documents](Documents) tabs.
+- The menu loses its **Accounting** group (**Quotes**, **Orders** and **Clients**), and Settings loses its [Accounting](Accounting-Settings) and [Documents](Documents) tabs. On a phone, the bottom bar loses **Quotes**.
 - An address of those pages opens the dashboard and says **Accounting is off. An admin can turn it on in Settings.**
 - A project's page loses its **Saved quotes** and **Orders** sections, and a print loses its **Order**. A print that is in an order stays in it.
 - The link **Cost settings: wear and pricing** appears under the switch, for people who may change the wear count and the pricing defaults. The currency and the energy price moved to **General** above; the wear count still counts in every print's cost, so [Quotes settings](Quotes-Settings) stays open.
@@ -87,9 +87,9 @@ Nothing is deleted. Turn it on again and everything is back.
 | Field | What it means | Example |
 |---|---|---|
 | **Theme** | **Light**, **Dark** or **System**, which follows your device | System |
-| **Accent colour** | The colour of buttons and highlights: **Teal**, **Blue**, **Violet**, **Rose** or **Amber** | Teal |
+| **Accent colour** | The colour of buttons, highlights and the app's own logo and favicon: **Teal**, **Blue**, **Violet**, **Rose**, **Amber** or **Custom**, which shows **Your own color** to pick any color | Teal |
 
-The theme and the accent are remembered in your browser, and saved to your account when you have one.
+The theme and the accent are remembered in your browser, and saved to your account when you have one. The app darkens or lightens your own color when it would be hard to read on the theme. Without user accounts, this accent is also the default of [emails](Emails) and documents; with accounts, [Company branding](#company-branding) sets one.
 
 ## App branding
 
@@ -102,7 +102,7 @@ For people with the **Branding** right. The card says **Applies to everyone who 
 | **Logo** | Replaces the icon in the sidebar. **Upload image** picks a file, **Reset to default** goes back | No | A PNG |
 | **Favicon** | The small icon in the browser tab. Same two buttons | No | A PNG |
 
-An image must be a PNG, JPEG or SVG of up to 5 MB — the same types as the [company logo](#company-branding) below. Otherwise the card says **Couldn't update the image. Use a PNG, JPEG or SVG up to 5 MB.** A WebP logo or favicon uploaded before 6.4.1 keeps showing until you replace or remove it. The sign-in page uses the same name and logo, so people see them before they sign in.
+An image must be a PNG, JPEG or SVG of up to 5 MB — the same types as the [company logo](#company-branding) below. Otherwise the card says **Couldn't update the image. Use a PNG, JPEG or SVG up to 5 MB.** A WebP logo or favicon uploaded before 6.4.1 keeps showing until you replace or remove it. The sign-in page uses the same name and logo, so people see them before they sign in. Until you upload a logo or a favicon, the app's own is drawn in your **Accent colour**, on the sign-in page too; an uploaded one keeps its own colours.
 
 ## Company branding
 
@@ -120,6 +120,7 @@ For people with the **Branding** right. Your company's details, shown at the top
 | **Phone** | The company's phone number | No | `+351 220 000 000` |
 | **Website** | The company's website | No | `www.example.com` |
 | **NIF** | The tax number | No | `500000000` |
+| **Accent color of emails and documents** | What a template uses when set to the default accent color. Shown only with user accounts, where the accent in [Appearance](#appearance) is each person's own | No | Blue |
 | **Company logo** | Separate from the app's logo. **Upload image** picks a file, **Remove image** takes it away | No | An SVG |
 
 The company logo must be a PNG, JPEG or SVG of up to 5 MB — the same types as the [app logo and favicon](#app-branding) above. On the quote document it fits a box at the top left; an SVG is drawn sharp at any size, but pictures linked from inside it are left out (pictures embedded in it are kept). Otherwise the card says **Couldn't update the image. Use a PNG, JPEG or SVG up to 5 MB.** The details and the logo are part of [backups](Backups-and-Restore).
