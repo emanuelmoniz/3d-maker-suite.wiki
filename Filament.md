@@ -35,7 +35,8 @@ The list starts on the spools in play: the **Status** filter is set to **New** a
 
 | Column | What it shows |
 |---|---|
-| **Spool** | A colour tile and the spool's number and colour, for example `012-Scarlet Red`. It opens the spool's page. Point at the tile, or Tab to it, for a card with the colour larger, its name and hex code; click or tap the tile to copy the hex code (the card then says **HEX copied**) |
+| **#** | The spool's number, for example `12`. It opens the spool's page |
+| **Color** | A colour tile and the colour's name, for example `Scarlet Red`. It opens the spool's page. Point at the tile, or Tab to it, for a card with the colour larger, its name and hex code; click or tap the tile to copy the hex code (the card then says **HEX copied**) |
 | **Brand** | The filament's brand |
 | **Name** | The filament's name, for example `PLA Matte`, or its material when it has none |
 | **Remaining** | The weight left. A **Low** label shows when it is at or under the low weight warning and the spool is not empty |
@@ -44,7 +45,7 @@ The list starts on the spools in play: the **Status** filter is set to **New** a
 | **Price** | What you paid. A grey price is an estimate from the material's **Default price per kg**, used when you gave no price paid |
 | The last column | **Archive** or **Restore** for the row, and the selection checkbox |
 
-Search, filter and sort in **Filters & Order** above the list. The list is sorted by **Remaining** at first; **Spool** sorts by the number, **Brand** by the brand, then the name and the colour, **Name** by the name and the colour. **Spool**, **Brand**, **Name**, **Remaining** and **Status** have filters; the **Spool** search finds a number such as `012` or a word of the whole name, such as `red` or `matte`.
+Search, filter and sort in **Filters & Order** above the list. The list is sorted by **Remaining** at first; **Color** sorts by the colour's name, **#** by the number, **Brand** by the brand, then the name and the colour, **Name** by the name and the colour. **Color**, **#**, **Brand**, **Name**, **Remaining** and **Status** have filters; **#** filters the number from one number to another, and the **Color** search finds a number such as `12` or a word of the whole name, such as `red` or `matte`.
 
 The **Archived** filter finds archived spools: **Archived** for only those, **All** for both. You can tick rows to archive, restore or delete many at once. How this works, and what blocks a delete, is on [Archive and delete](Archive-and-Delete).
 
@@ -59,12 +60,15 @@ The **Archived** filter finds archived spools: **Archived** for only those, **Al
 | Field | What it means | Required | Example |
 |---|---|---|---|
 | **Number** | The spool's number, shown before its name. Leave it empty for the next free number. Each number is used once, archived spools too | No | `12` |
+| **Filament** | A color from the [Catalog's Filament tab](Catalog#filament-colors). Picking one fills Brand, Material, Name, Color name and Color with its values; you can still change them by picking again, and the spool keeps its own values with a link saying where it came from. **None** clears only the link | No | `Bambu Lab · PLA Matte · Plum` |
 | **Brand** | The filament brand. **Add brand** next to it adds one | No | `Bambu Lab` |
 | **Material** | The material. **Add material** next to it adds one | Yes | `PLA` |
-| **Name** | The filament line. Leave it empty for the material alone | No | `PLA Basic` |
+| **Name** | The filament line: a list of the Catalog's names of the Brand and Material above. **Add filament name** beside it (with the right to manage the Catalog) adds one to the Catalog for that brand and material; a spool's own older name stays in the list. Leave it empty for the material alone | No | `PLA Basic` |
 | **Filament preset** | The slicer preset you print this spool with. The list shows the presets of the spool's material, grouped by slicer. **Automatic** (empty) lets the [slice setup](Projects#print-setup) find one from the brand, material and name, as it always did, and the (i) icon next to the field names what it finds. A preset you pick is offered first for this spool in the slice setup. Changing the material empties it, and deleting the preset sets it back to **Automatic** | No | `Bambu PLA Matte` |
 | **Color** | The colour, picked on a colour chooser. It starts grey | Yes | Red |
-| **Color name** | What you call the colour | No | `Jade White` |
+| **Color name** | What you call the colour: a list of the Catalog's colors of the Name above, with swatches; picking one sets **Color** too. **Add color** beside it adds one to the Catalog under that name, and needs a name from the Catalog | No | `Jade White` |
+| **Barcode** | The codes of the Catalog color picked above, filled in when it has them; greyed out without a Catalog color. A code the color doesn't have yet is offered on **Save spool**: **Add the codes to the Catalog?** with **Add codes** or **Not now** (the spool is saved either way; adding needs **Filament** with **Write**, as saving does) | No | `6977252427500` |
+| **Filament code** | The color's filament code, filled in and offered like the **Barcode** above | No | `11204` |
 | **Initial weight (g)** | The filament on a full spool. It starts at `1000`. Leave it empty if you don't know it yet: nothing is taken from the spool until you set it. Once you set it, it can't be emptied again | No | `1000` |
 | **Remaining weight (g)** | Only on a new spool. Leave it empty for a full spool | No | `640` |
 | **Status** | Only when editing: **New**, **In use** or **Empty** | Yes | **In use** |
@@ -82,6 +86,35 @@ Beside **Purchased** and **Opened**, **Use today** fills the field with today's 
 On an existing spool the remaining weight is not on the form. Change it with [**Adjust weight**](#adjust-the-weight) so the change is written in the history. If you change the initial weight, the remaining weight moves by the same amount.
 
 If the number is taken, the form says **Another spool already has this number. It may be archived.** Any other failure says **Couldn't save the spool.**
+
+## Scan codes to add spools
+
+![The scan page](images/wiki-scan.png)
+
+**Scan codes** opens a page where you type the codes on the boxes of several spools and save them all at once. It sits beside **Add spool** on the Filament page, and at the top of the add form (**Adding several? Scan their codes**). It needs **Filament** with **Write**, as adding a spool does.
+
+1. Type a code in **Code** — the barcode on the box, or the filament code printed on the label — and press **Add** (Enter adds too). The code is looked up in your Catalog's colors first, then in the [Open Filament Database](Open-Filament-Database) if you added it. Nothing about the code leaves your server.
+   Instead of typing, two buttons under the field read the code for you:
+   - **Scan with camera** opens the back camera with a frame: **Hold the barcode inside the frame**. A code read twice in a row is added, with a short vibration on phones that have it. One box adds one spool: the same code is ignored while it stays in view, and shown again once it has been out of view for a moment, it asks **Add one more spool?** as a typed code does. **Stop** closes the camera; it also stops when you leave the page or switch away. The button shows only on a secure address (HTTPS, or `localhost` on the server's own computer); on a plain LAN address such as `http://192.168.1.20:4300` the page says **The live camera needs a secure address (HTTPS). Here you can take a photo instead.** ([Public access](Public-Access) sets up an HTTPS address). If the browser blocks the camera, the page says **The camera couldn't start. Allow the camera for this site, or take a photo.**
+   - **Take a photo** works on every address: on a phone it opens the camera, on a computer it picks a picture. The photo is searched for a barcode or QR code. When none is found, the photo shows with **Drag a box around the barcode**: drag a box around it and press **Decode**. Still nothing: **No code found in the photo. Try again closer, or type the code.**
+
+   It reads EAN-13, EAN-8, UPC-A, UPC-E, Code 128 and QR codes. The barcode reader is part of the app and runs in your browser, so scanning works on a server with no internet too.
+2. One hit makes one line: the color's tile, its brand, name and color name, a **Quantity** field (1–50) and its **Weight**, which starts at `1,000 g` whatever the box says; when the box's weight differs, the line says **The box says …**.
+3. The same code again asks **This code is already in the list. Add one more spool?** — confirming adds one to that line's quantity.
+4. Several colors have the code: the **Which one is it?** dialog lists each color — its tile, brand, name, color name, and its weight and **Refill** when known; picking one adds the line as a single hit would. A wrong check digit says so under the field: **This barcode's check digit is wrong.**
+5. A code found nowhere opens a panel under the field, **Code not found**, which first shows the code the app read (a barcode as printed, without its leading 0), so you can check it against the box: **Check it against the box: if it's wrong, scan it again or type it.** **Tell the app what it is once; the next scan finds it.** Pick the **Brand** (the Catalog's and the database's brands, merged by name), then one of:
+   - the **Filament code** printed on the label (like `11204`) with **Find** — one hit adds the line, several open the **Which one is it?** dialog, none says **No color of this brand has this filament code.**;
+   - or **Pick the color**: the brand's **Name** and its **Color** (swatches), from the Catalog and the database;
+   - or, with the right to manage the Catalog, **Fill in by hand**: Material, Name, Color name and Color make the color and the line.
+
+   Without the right to manage the Catalog, the panel says nobody can add the color and offers **Add without a color**: the spool is saved without a color and its code is not remembered. The scanned code goes with the line in every case but that one, so Save adds it to the color and the next scan of it is automatic. A link at the panel's end opens Catalog → Filament colors, where the codes you taught the app are listed and can be corrected or forgotten.
+6. Without the Open Filament Database, the panel starts with **Add the Open Filament Database to find the codes of most brands.** and, with the right to manage integrations, a link **Add it in Integrations**; without that right it says **Ask an administrator to add the Open Filament Database integration.** The rest of the panel works from the Catalog alone.
+7. **Edit** on a line corrects its brand, material, name, color, color name and initial weight; with the right to manage the Catalog it also has **Save to the Catalog too** (on by default), which puts the change on the color. **Remove** drops the line.
+8. On a line whose code is a barcode or a filament code, when a filament database integration is on and the browser is online, the line also offers **Suggest to the database**. It opens a dialog that says contributions to the [Open Filament Database](Open-Filament-Database) are public, shows the details to copy (the barcode, the filament code, brand, material, name, color name, color, weight, and spool or refill — only what is known) with **Copy**, and **Open the database**, which opens the database's own editor page at the right brand, filament and color in a new tab. There you sign in (with GitHub, or without an account) and submit the filament yourself; the app never sends anything to it, and never suggests on its own. Pressing **Open the database** marks the code suggested, and the line stops offering it.
+9. **For all spools** sets the **Purchased** day, the **Price per spool** and the **Location** every spool of the list gets.
+10. **Save … spools** (the count is in the button) saves every line in one go, and the Filament page says how many spools were added. The list stays in the browser until you save or press **Clear list**, so a reload keeps it.
+
+A line that came from the database credits the Open Filament Database under the list. When an account can sync spools, a note next to the title says a Bambu Cloud or Spoolman sync may offer these spools again — link them to these ones in its review ([Sources and sync](Sources-and-Sync)).
 
 ## Spool details
 
@@ -101,7 +134,10 @@ The card is called **Spool details**, with an **Archived** label when it is arch
 
 | Row | What it shows |
 |---|---|
-| **Number**, **Brand**, **Material**, **Name**, **Color name**, **Color** | The values from the form. The colour is its hex code |
+| **Number**, **Brand**, **Material**, **Name** | The values from the form |
+| **Color name** | The color name. When the spool was made from a Catalog color and you can read the Catalog, it opens that color's page. **Not set** without one |
+| **Color** | The hex code, with **Copy hex** that copies it |
+| **Barcode**, **Filament code** | The codes of the spool's Catalog color: its barcodes as printed and its filament codes. **Not set** for a spool without a Catalog color, or without a code of that kind |
 | **Filament preset** | The preset picked in the form, linked to its page, or **Automatic** |
 | **Remaining** | The weight left of the initial weight, for example `640 g of 1000 g` |
 | **Empty spool weight**, **Price paid**, **Location**, **Purchased**, **Opened** | The values from the form |
@@ -134,10 +170,9 @@ The **History** list under the form has a line for each change with its date, th
 
 1. Open **Filament**.
 2. Press **Add spool**.
-3. Pick the **Material**, and the **Brand** if you know it.
-4. Pick the **Color**.
-5. Fill in the weights and the price if you want costs and a low warning.
-6. Press **Save spool**.
+3. Pick a **Filament** color from the Catalog: it fills the Brand, Material, Name, Color name and Color fields. Or pick the **Material**, the **Name** and the **Color name** from the Catalog lists, and the **Color** by hand.
+4. Fill in the weights and the price if you want costs and a low warning.
+5. Press **Save spool**.
 
 ### Use up a spool
 
@@ -183,6 +218,8 @@ The spool stays, with its weight and history, and stays linked to its other libr
 | **Couldn't load filament. Is the server running?** | Check that the app is running and reload |
 | The list is empty but you have spools | The **Status** filter hides **Empty** spools. Clear it. Archived spools need the **Archived** filter |
 | No **Add spool** button | Adding needs **Filament** with **Write** |
+| No **Add filament name** / **Add color** button | It needs **Catalog** with **Manage** |
+| **Add color** is greyed out | Pick a Name from the Catalog first |
 | A print is not taken from a spool | The spool is not loaded in the printer's slot. See [Printers](Printers#loaded-spools) |
 | **Another spool already has this number. It may be archived.** | Use another number, or leave the field empty |
 | **Couldn't save the spool.** | Check the required fields and try again. If it keeps failing, see [Troubleshooting](Troubleshooting) |

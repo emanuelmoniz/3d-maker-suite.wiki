@@ -1,6 +1,6 @@
 # Integrations
 
-The page where you connect other services to the app: a Bambu Cloud account, a printer on your network, a Spoolman, or a slicer. Each one is called an integration. You never have to use one. Everything can be typed in by hand.
+The page where you connect other services to the app: a Bambu Cloud account, a printer on your network, a Spoolman, a filament database, or a slicer. Each one is called an integration. You never have to use one. Everything can be typed in by hand.
 
 ![The Integrations page, with two cards open](images/wiki-integrations.png)
 
@@ -14,6 +14,7 @@ Open **Settings**, then the **Integrations** tab. This page explains the cards, 
 | **OctoPrint**: any printer behind OctoPrint, live | [OctoPrint](OctoPrint) |
 | **PrusaLink (Prusa)**: a Prusa printer, live | [PrusaLink](PrusaLink) |
 | **Spoolman**: your spool inventory, both ways | [Spoolman](Spoolman) |
+| **Open Filament Database**: a public filament database | [Open Filament Database](Open-Filament-Database) |
 | **Bambu Studio** and **OrcaSlicer**: slicers, on this server or on a computer | [Slicers](Slicers) |
 
 ## Who can use it
@@ -49,7 +50,7 @@ On the closed card you see:
 | **Default slicer** | On a slicer card, when you have more than one slicer. See [Slicers](Slicers#the-default-slicer) |
 | **⋯** | The card's menu: **Remove integration**, and **Make default slicer** on a slicer card |
 
-Open, the card adds a button on the right, **Add another account**, **Add another printer** or **Add another source**. A slicer card has **Add to this server** instead, until the slicer is on this server. Spoolman has no add button once it is set up.
+Open, the card adds a button on the right, **Add another account**, **Add another printer** or **Add another source**. A slicer card has **Add to this server** instead, until the slicer is on this server. Spoolman and the Open Filament Database have no add button once they are set up.
 
 ### Account and printer blocks
 
@@ -57,7 +58,7 @@ An account (Bambu Cloud), a printer on your network (Bambu LAN, Moonraker, Prusa
 
 | Part | What it means |
 |---|---|
-| The photo or initials, and the title | An account's name as the source reported it. A printer on your network shows the printer's number and name, as in the printers list (for example **02-A1**). Until there is a name (or for someone who can't see printers), the title is the integration's name followed by **account** |
+| The photo or initials, and the title | An account's name as the source reported it. A printer on your network shows the printer's number and name, as in the printers list (for example **2-A1**). Until there is a name (or for someone who can't see printers), the title is the integration's name followed by **account** |
 | The line under the title | The email and region of a Bambu Cloud account. **Reached through {machine}** when a computer on the printer's network reads it for the hub |
 | **Signed in** or **Signed out** | For an account that signs in. **Signed out** is a link to the **Edit** page, where you sign in again |
 | The state | **Synced** with a time, **Syncing…**, **Not synced yet** (not shown for a printer on your network, which is a live link, not a sync), the error, or **Switched off: nothing is synced from this account.** |

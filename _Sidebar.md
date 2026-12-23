@@ -77,6 +77,7 @@
 - [OctoPrint](OctoPrint)
 - [PrusaLink](PrusaLink)
 - [Spoolman](Spoolman)
+- [Open Filament Database](Open-Filament-Database)
 - [Slicers](Slicers)
 
 ### Help

@@ -18,10 +18,10 @@ The install folders are listed on the page for your system, for example [Install
 ### Turn on the app's log
 
 1. Open **Settings → Logs** and click the gear button.
-2. Choose the **Levels to keep**: debug, info, success, warn and error.
+2. Choose the **Types to keep**: info, success, warn and error (only error by default), and the **Detail** level (Minimum by default).
 3. Choose the **Modules to log**, such as printers, prints, import, integrations and backups.
 4. Set **Keep for (days)** (default 14) and **Maximum entries** (default 10,000). Older entries are removed every hour.
-5. Do the thing that fails, then reopen the tab and filter by time, level or module.
+5. Do the thing that fails, then reopen the tab and filter by time, type or module.
 
 The log is stored with your data, so a backup includes it. Passwords, tokens and keys are never written to it.
 
@@ -79,6 +79,9 @@ Before the first admin account exists, you don't get this page: every address op
 - **A printer shows Source error.** The source refuses the access code or key. Choose **Edit in Integrations** and enter it again.
 - **There is no Sync button.** No source has that data type on **Auto**, or your role can't run syncs.
 - **I can't delete something.** It is still in use. See [Archive and delete](Archive-and-Delete).
+- **A scanned code isn't found.** The panel under the field identifies it once: the brand and the filament code on the label, a picked color, or Fill in by hand — the app remembers the code and the next scan finds it. Most brands' codes are in the [Open Filament Database](Open-Filament-Database); add that integration to find them. If the barcode itself is rejected, check its digits. See [Scan codes](Filament#scan-codes-to-add-spools).
+- **The camera doesn't start, or there is no Scan with camera button.** The live camera needs a secure address: open the app at its HTTPS address ([Public access](Public-Access)), or on the server's own computer at `localhost`. On a plain LAN address, use **Take a photo**. If the page says **The camera couldn't start**, allow the camera for this site in the browser's site settings, and close other apps that use the camera.
+- **No code found in the photo.** Take it closer, with the barcode straight, sharp and well lit, then drag a box around just the barcode and press **Decode**. Or type the code. See [Scan codes](Filament#scan-codes-to-add-spools).
 
 ## The hub and computers
 
